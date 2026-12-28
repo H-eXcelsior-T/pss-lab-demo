@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>动态归档 · PSS、可持续运营 课题组</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" id="bcHome"></a> / <span id="bcCur"></span></div>
+      <h1 class="section-title" id="pageTitle"></h1>
+      <p class="section-desc" id="pageDesc"></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="tag-row" id="newsCats" style="margin-bottom:22px;"></div>
+      <div class="pub-list" id="newsListMount"></div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const D = window.LAB_DATA;
+      let activeCat = "all";
+
+      function renderNews() {
+        const lang = LabApp.getLang();
+        document.getElementById("bcHome").textContent = lang === "zh" ? "首页" : "Home";
+        document.getElementById("bcCur").textContent = lang === "zh" ? "动态归档" : "News Archive";
+        document.getElementById("pageTitle").textContent = lang === "zh" ? "新闻动态与学术活动归档" : "News & Academic Updates";
+        document.getElementById("pageDesc").textContent = lang === "zh"
+          ? "按论文发表、软件发布、招生宣讲、产学研交流分类展示课题组动态。"
+          : "Filterable archive of paper acceptances, software releases, openings, and workshops.";
+
+        const cats = ["all", ...new Set(D.news.map((n) => n.categoryEn))];
+        const catMapZh = { all: "全部动态", Paper: "论文", System: "系统", Opening: "招生", Event: "交流" };
+
+        document.getElementById("newsCats").innerHTML = cats.map((c) => `
+          <button type="button" class="btn btn-sm ${activeCat === c ? "btn-primary" : "btn-secondary"}" data-cat="${c}">
+            ${lang === "zh" ? (catMapZh[c] || c) : (c === "all" ? "All" : c)}
+          </button>
+        `).join("");
+
+        document.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.getAttribute("data-cat");
+            renderNews();
+          });
+        });
+
+        const list = D.news.filter((n) => activeCat === "all" || n.categoryEn === activeCat);
+        document.getElementById("newsListMount").innerHTML = list.map((n) => `
+          <div class="pub-item">
+            <div>
+              <div class="pub-badges">
+                <span class="tier-badge">${lang === "zh" ? n.categoryZh : n.categoryEn}</span>
+                <span class="tag-pill">${n.date}</span>
+              </div>
+              <h3 class="pub-title">${lang === "zh" ? n.titleZh : n.titleEn}</h3>
+              <p class="pub-authors">${lang === "zh" ? n.summaryZh : n.summaryEn}</p>
+            </div>
+            <div class="pub-actions">
+              <a class="btn btn-secondary btn-sm" href="${n.link}">${lang === "zh" ? "相关板块 →" : "Related →"}</a>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", renderNews);
+      document.addEventListener("lab:langchange", renderNews);
+    })();
+  </script>
+</body>
+</html>

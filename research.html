@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>研究与项目 · PSS、可持续运营 课题组</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" id="bcHome"></a> / <span id="bcCur"></span></div>
+      <h1 class="section-title" id="pageTitle"></h1>
+      <p class="section-desc" id="pageDesc"></p>
+    </div>
+  </div>
+
+  <!-- 1. 科研成果图谱：支持【全景图谱】与【方向树】双视图切换 -->
+  <section class="section">
+    <div class="container">
+      <div class="graph-toolbar">
+        <div>
+          <strong style="color:#1b2a4a;font-size:15px;" id="graphToolbarLabel"></strong>
+        </div>
+        <div class="view-switcher">
+          <button class="view-tab-btn active" id="viewPanoramaBtn" type="button"></button>
+          <button class="view-tab-btn" id="viewTreeBtn" type="button"></button>
+        </div>
+      </div>
+
+      <div id="panoramaViewWrap" class="panorama-layout">
+        <div class="graph-canvas-card">
+          <div id="knowledgeGraphCanvas"></div>
+          <div class="graph-legend" id="graphLegend"></div>
+        </div>
+        <div class="tree-detail-panel" id="panoramaDetail"></div>
+      </div>
+
+      <div id="treeViewWrap" class="tree-layout" style="display:none;">
+        <aside class="tree-sidebar" id="treeSidebar"></aside>
+        <main class="tree-detail-panel" id="treeDetail"></main>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 研究理念与方法总架构（从主页收敛至此，保持主页轻量化） -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">AIMS &amp; METHODOLOGY</div>
+          <h2 class="section-title" id="pillarsHeading"></h2>
+          <p class="section-desc" id="pillarsDesc"></p>
+        </div>
+      </div>
+      <div class="pillars-grid" id="pillarsGrid"></div>
+      <div class="framework-card">
+        <div class="framework-head">
+          <div>
+            <h3 style="margin:0;color:var(--brand-primary);font-size:17px;" id="fwTitle"></h3>
+            <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);" id="fwSub"></p>
+          </div>
+          <span class="tag-pill tag-pill-accent" id="fwBadge"></span>
+        </div>
+        <div class="framework-svg-box" id="fwSvgMount"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 各方向详细卡片与相关论文跳转 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">RESEARCH THEMES &amp; PROGRAMS</div>
+          <h2 class="section-title" id="allThemesTitle"></h2>
+        </div>
+      </div>
+      <div class="themes-list" id="allThemesList"></div>
+    </div>
+  </section>
+
+  <!-- 4. 基金资助与科研项目清单 (#projects) -->
+  <section class="section section-subtle" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">FUNDED GRANTS &amp; PROJECTS</div>
+          <h2 class="section-title" id="projectsTitle"></h2>
+          <p class="section-desc" id="projectsDesc"></p>
+        </div>
+      </div>
+      <div class="pub-list" id="projectsListMount"></div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var D = window.LAB_DATA;
+      var selectedNodeId = D.themes[0].treeNodes[0].id;
+      var viewMode = "panorama";
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function findNode(nodeId) {
+        for (var i = 0; i < D.themes.length; i++) {
+          var th = D.themes[i];
+          for (var j = 0; j < th.treeNodes.length; j++) {
+            if (th.treeNodes[j].id === nodeId) return { theme: th, node: th.treeNodes[j] };
+          }
+        }
+        return { theme: D.themes[0], node: D.themes[0].treeNodes[0] };
+      }
+
+      function renderDetailHtml(theme, node, lang) {
+        return '<div class="pub-badges">' +
+            '<span class="tier-badge">' + esc(lang === "zh" ? theme.shortZh : theme.shortEn) + '</span>' +
+            '<span class="tag-pill tag-pill-accent">' + esc(node.venue) + '</span>' +
+          '</div>' +
+          '<h2 style="margin:10px 0 12px;color:#1b3b6f;font-size:21px;">' + esc(lang === "zh" ? node.titleZh : node.titleEn) + '</h2>' +
+          '<p style="margin:0 0 16px;color:#334155;font-size:14.5px;line-height:1.72;">' + esc(lang === "zh" ? node.abstractZh : node.abstractEn) + '</p>' +
+          '<div style="background:#f5f7fb;border:1px solid #e2e8f0;border-radius:6px;padding:12px 16px;margin-bottom:18px;">' +
+            '<strong style="font-size:13px;color:#1b3b6f;">' + (lang === "zh" ? "关联科研软件 / 原型系统：" : "Linked Prototype System: ") + '</strong>' +
+            '<a href="system-detail.html?id=' + esc(node.relatedSystemId || "sys-1") + '" style="color:#1d6fa5;font-weight:600;font-size:13.5px;">' + esc(node.relatedSystem) + ' →</a>' +
+          '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<button class="btn btn-primary btn-sm" data-copy-bib-node="' + esc(node.id) + '" type="button">' + (lang === "zh" ? "一键复制 BibTeX" : "Copy BibTeX") + '</button>' +
+            '<button class="btn btn-secondary btn-sm" data-view-bib-node="' + esc(node.id) + '" type="button">' + (lang === "zh" ? "查看引用" : "View Citation") + '</button>' +
+            '<a class="btn btn-secondary btn-sm" href="publications.html?theme=' + esc(theme.id) + '">' + (lang === "zh" ? "该方向全部论文 →" : "All Papers in Theme →") + '</a>' +
+          '</div>';
+      }
+
+      function renderFrameworkSVG(lang) {
+        var zh = lang === "zh";
+        return '<svg viewBox="0 0 980 156" width="100%" style="display:block;font-family:inherit;">' +
+          '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d6fa5"/></marker></defs>' +
+          '<rect x="16" y="24" width="205" height="106" rx="8" fill="#ffffff" stroke="#1b3b6f" stroke-width="1.5"/>' +
+          '<text x="32" y="52" font-size="12" font-weight="700" fill="#1d6fa5">01 · ' + (zh ? "工业运营场景" : "Industrial Context") + '</text>' +
+          '<text x="32" y="76" font-size="13.5" font-weight="700" fill="#1b3b6f">' + (zh ? "复杂产品运维与服务需求" : "Complex PSS & Demand Data") + '</text>' +
+          '<text x="32" y="98" font-size="11.5" fill="#64748b">' + (zh ? "多源工单 / SLA 约束 / 文本挖掘" : "Logs / SLA / Requirement Texts") + '</text>' +
+          '<line x1="221" y1="77" x2="262" y2="77" stroke="#1d6fa5" stroke-width="2" marker-end="url(#arr)"/>' +
+          '<rect x="268" y="24" width="210" height="106" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>' +
+          '<text x="284" y="52" font-size="12" font-weight="700" fill="#0f766e">02 · ' + (zh ? "知识与机理建模" : "Knowledge & Theory") + '</text>' +
+          '<text x="284" y="76" font-size="13.5" font-weight="700" fill="#1b3b6f">' + (zh ? "知识图谱与决策机理" : "KG & Analytical Modeling") + '</text>' +
+          '<text x="284" y="98" font-size="11.5" fill="#64748b">' + (zh ? "事理抽取 / 不确定性刻画 / 博弈" : "Event Graph / Uncertainty / Game") + '</text>' +
+          '<line x1="478" y1="77" x2="519" y2="77" stroke="#1d6fa5" stroke-width="2" marker-end="url(#arr)"/>' +
+          '<rect x="525" y="24" width="205" height="106" rx="8" fill="#ffffff" stroke="#1d6fa5" stroke-width="1.5"/>' +
+          '<text x="541" y="52" font-size="12" font-weight="700" fill="#1d6fa5">03 · ' + (zh ? "运筹优化与智能" : "OR & AI Solvers") + '</text>' +
+          '<text x="541" y="76" font-size="13.5" font-weight="700" fill="#1b3b6f">' + (zh ? "稳健调度与风险评估" : "Robust Optimization & Risk") + '</text>' +
+          '<text x="541" y="98" font-size="11.5" fill="#64748b">' + (zh ? "多目标配置 / FMEA / ESG 权衡" : "Modular Config / FMEA / ESG") + '</text>' +
+          '<line x1="730" y1="77" x2="771" y2="77" stroke="#1d6fa5" stroke-width="2" marker-end="url(#arr)"/>' +
+          '<rect x="777" y="24" width="187" height="106" rx="8" fill="#1b3b6f"/>' +
+          '<text x="793" y="52" font-size="12" font-weight="700" fill="#93c5fd">04 · ' + (zh ? "软件与标准落地" : "Software & Impact") + '</text>' +
+          '<text x="793" y="76" font-size="13.5" font-weight="700" fill="#ffffff">' + (zh ? "科研决策平台与推广" : "Prototype Systems & Pilots") + '</text>' +
+          '<text x="793" y="98" font-size="11.5" fill="#cbd5e1">' + (zh ? "开源基准 / 顶刊发表 / 企业应用" : "Open Data / Papers / Industry") + '</text>' +
+        '</svg>';
+      }
+
+      function renderResearch() {
+        var lang = LabApp.getLang();
+        var zh = lang === "zh";
+        document.getElementById("bcHome").textContent = zh ? "首页" : "Home";
+        document.getElementById("bcCur").textContent = zh ? "研究与项目" : "Research & Projects";
+        document.getElementById("pageTitle").textContent = zh ? "研究图谱、方法体系与资助项目" : "Research Map, Methodology & Funded Projects";
+        document.getElementById("pageDesc").textContent = zh
+          ? "点击知识图谱节点或切换方向树查看成果关联，下方同步展示研究方法总架构、核心研究方向详述与在研资助项目列表。"
+          : "Explore our interactive knowledge graph, methodology pipeline, detailed research pillars, and funded grants.";
+
+        document.getElementById("graphToolbarLabel").textContent = zh
+          ? "点击图谱节点交互查看详情（当前已支持双视图联动）"
+          : "Click any node in the graph to inspect details";
+        document.getElementById("viewPanoramaBtn").textContent = zh ? "全景知识图谱" : "Knowledge Graph";
+        document.getElementById("viewTreeBtn").textContent = zh ? "方向树视图" : "Tree View";
+
+        document.getElementById("viewPanoramaBtn").classList.toggle("active", viewMode === "panorama");
+        document.getElementById("viewTreeBtn").classList.toggle("active", viewMode === "tree");
+        document.getElementById("panoramaViewWrap").style.display = viewMode === "panorama" ? "grid" : "none";
+        document.getElementById("treeViewWrap").style.display = viewMode === "tree" ? "grid" : "none";
+
+        var found = findNode(selectedNodeId);
+        var theme = found.theme;
+        var node = found.node;
+
+        document.getElementById("knowledgeGraphCanvas").innerHTML = LabApp.renderKnowledgeGraphSVG(selectedNodeId, lang);
+        document.getElementById("graphLegend").innerHTML =
+          '<span><i class="legend-dot" style="background:#1b3b6f;"></i>' + (zh ? "课题组核心" : "Group Core") + '</span>' +
+          '<span><i class="legend-dot" style="background:#1d6fa5;"></i>' + (zh ? "一级研究支柱" : "Research Pillar") + '</span>' +
+          '<span><i class="legend-dot" style="background:#c2592b;"></i>' + (zh ? "当前选中子课题" : "Selected Topic") + '</span>' +
+          '<span><i class="legend-dot" style="background:#eaf0f8;border:1px solid #1d6fa5;"></i>' + (zh ? "关联决策软件系统" : "Linked System") + '</span>';
+        document.getElementById("panoramaDetail").innerHTML = renderDetailHtml(theme, node, lang);
+
+        document.querySelectorAll("[data-graph-node]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            selectedNodeId = el.getAttribute("data-graph-node");
+            renderResearch();
+          });
+        });
+
+        var sidebarHtml = "";
+        D.themes.forEach(function (th) {
+          sidebarHtml += '<div class="tree-group-title">' + esc(zh ? th.zhTitle : th.enTitle) + '</div>';
+          th.treeNodes.forEach(function (nd) {
+            var active = nd.id === selectedNodeId;
+            sidebarHtml += '<button class="tree-node-btn ' + (active ? "active" : "") + '" data-node="' + esc(nd.id) + '" type="button">' +
+              esc(zh ? nd.titleZh : nd.titleEn) +
+            '</button>';
+          });
+        });
+        document.getElementById("treeSidebar").innerHTML = sidebarHtml;
+        document.getElementById("treeDetail").innerHTML = renderDetailHtml(theme, node, lang);
+
+        document.querySelectorAll("[data-node]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectedNodeId = btn.getAttribute("data-node");
+            renderResearch();
+          });
+        });
+
+        document.querySelectorAll("[data-copy-bib-node]").forEach(function (btn) {
+          btn.addEventListener("click", function () { LabApp.copyText(node.bibtex); });
+        });
+        document.querySelectorAll("[data-view-bib-node]").forEach(function (btn) {
+          btn.addEventListener("click", function () { LabApp.openBibtexModal(node.bibtex); });
+        });
+
+        /* Section 2: Pillars & Methodology Pipeline */
+        document.getElementById("pillarsHeading").textContent = zh ? "研究愿景与四阶段方法闭环" : "Vision & 4-Stage Methodology Loop";
+        document.getElementById("pillarsDesc").textContent = zh
+          ? "立足管理科学与工程学科特色，构建“场景需求抽象 → 知识机理建模 → 运筹与 AI 求解 → 决策平台落地”的闭环研究范式。"
+          : "An integrated MSE research paradigm connecting industrial demand, knowledge modeling, OR/AI solvers, and software impact.";
+        document.getElementById("pillarsGrid").innerHTML = D.pillars.map(function (pl) {
+          return '<div class="pillar-card">' +
+            '<div class="pillar-label">' + esc(pl.code) + '</div>' +
+            '<h3 class="pillar-title">' + esc(zh ? pl.zhTitle : pl.enTitle) + '</h3>' +
+            '<p class="pillar-text">' + esc(zh ? pl.zhDesc : pl.enDesc) + '</p>' +
+          '</div>';
+        }).join("");
+        document.getElementById("fwTitle").textContent = zh ? "数智化运营与 PSS 研究闭环架构" : "Research Methodology Pipeline";
+        document.getElementById("fwSub").textContent = zh ? "[占位：从产业实际问题到管理科学理论与决策软件原型]" : "[Placeholder: From industrial challenges to theory and software]";
+        document.getElementById("fwBadge").textContent = zh ? "管工方法论" : "MSE Pipeline";
+        document.getElementById("fwSvgMount").innerHTML = renderFrameworkSVG(lang);
+
+        /* Section 3: Themes Detail */
+        document.getElementById("allThemesTitle").textContent = zh ? "三大研究方向详细说明" : "Core Research Pillars";
+        document.getElementById("allThemesList").innerHTML = D.themes.map(function (t) {
+          return '<div class="theme-card" id="' + esc(t.id) + '">' +
+            '<div class="theme-num">' + esc(t.num) + '</div>' +
+            '<div>' +
+              '<h3 class="theme-title">' + esc(zh ? t.zhTitle : t.enTitle) + '</h3>' +
+              '<p class="theme-question">' + esc(zh ? t.zhQuestion : t.enQuestion) + '</p>' +
+              '<p class="theme-desc">' + esc(zh ? t.zhDesc : t.enDesc) + '</p>' +
+              '<div class="tag-row">' + t.tags.map(function (tg) { return '<span class="tag-pill">' + esc(tg) + '</span>'; }).join("") + '</div>' +
+            '</div>' +
+            '<div class="theme-actions">' +
+              '<a class="btn btn-secondary btn-sm" href="publications.html?theme=' + esc(t.id) + '">' + (zh ? "相关论文 ↗" : "Papers ↗") + '</a>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        /* Section 4: Funded Projects */
+        document.getElementById("projectsTitle").textContent = zh ? "科研项目与基金资助 [占位]" : "Funded Research Projects [Placeholder]";
+        document.getElementById("projectsDesc").textContent = zh
+          ? "展示国家级基金、省部级重点课题及高端装备企业横向研发项目清单占位。"
+          : "National grants, provincial programs, and industry collaborative R&D project slots.";
+        document.getElementById("projectsListMount").innerHTML = D.projects.map(function (prj) {
+          return '<article class="pub-item">' +
+            '<div>' +
+              '<div class="pub-badges">' +
+                '<span class="tier-badge">' + esc(zh ? prj.levelZh : prj.levelEn) + '</span>' +
+                '<span class="tag-pill tag-pill-accent">' + esc(zh ? prj.statusZh : prj.statusEn) + '</span>' +
+                '<span class="tag-pill">' + esc(prj.period) + '</span>' +
+                '<span class="tag-pill">' + esc(zh ? prj.roleZh : prj.roleEn) + '</span>' +
+              '</div>' +
+              '<h3 class="pub-title">' + esc(zh ? prj.zhTitle : prj.enTitle) + '</h3>' +
+              '<p class="pub-venue">' + esc(prj.code) + '</p>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("viewPanoramaBtn").addEventListener("click", function () {
+          viewMode = "panorama";
+          renderResearch();
+        });
+        document.getElementById("viewTreeBtn").addEventListener("click", function () {
+          viewMode = "tree";
+          renderResearch();
+        });
+        renderResearch();
+      });
+      document.addEventListener("lab:langchange", renderResearch);
+    })();
+  </script>
+</body>
+</html>

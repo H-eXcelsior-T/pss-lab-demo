@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>团队成员与毕业去向 · PSS、可持续运营 课题组</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" id="bcHome"></a> / <span id="bcCur"></span></div>
+      <h1 class="section-title" id="pageTitle"></h1>
+      <p class="section-desc" id="pageDesc"></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div id="piMount"></div>
+
+      <h2 style="margin:32px 0 16px;color:#163a5f;font-size:20px;" id="membersHeading"></h2>
+      <div class="members-grid" id="membersGrid"></div>
+
+      <h2 style="margin:40px 0 12px;color:#163a5f;font-size:20px;" id="placementHeading"></h2>
+      <div class="placement-grid" id="placementGrid"></div>
+
+      <div class="accordion-box" id="peopleHonorsAccordion" style="margin-top:28px;"></div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var D = window.LAB_DATA;
+      var honorsOpen = true;
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function openMemberModal(m, lang) {
+        var zh = lang === "zh";
+        var linkedSys = D.systems.find(function (s) { return s.id === m.linkedSystemId; });
+        var html =
+          '<div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;">' +
+            '<div class="member-avatar-sm" style="margin:0;flex-shrink:0;">' + (zh ? "头像" : "Photo") + '</div>' +
+            '<div>' +
+              '<div style="font-size:12px;color:var(--brand-secondary);font-weight:700;">' + esc(zh ? m.roleZh : m.roleEn) + ' · ' + esc(m.year || "") + '</div>' +
+              '<h3 style="margin:2px 0 4px;font-size:18px;color:var(--brand-primary);">' + esc(m.name) + '</h3>' +
+              '<div style="font-size:13px;color:var(--text-muted);">' + esc(zh ? m.topicZh : m.topicEn) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<p style="margin:0 0 14px;font-size:14px;color:var(--text-body);line-height:1.7;">' + esc(zh ? m.bioZh : m.bioEn) + '</p>' +
+          '<div style="background:var(--bg-subtle);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;font-size:13px;">' +
+            '<div style="margin-bottom:6px;"><strong>Email: </strong>' + esc(m.email || "[placeholder]") + ' <button type="button" class="btn btn-secondary btn-sm" id="modalCopyMemberEmail" style="margin-left:8px;padding:2px 8px;font-size:11.5px;">' + (zh ? "复制" : "Copy") + '</button></div>' +
+            '<div style="margin-bottom:6px;"><strong>' + (zh ? "学术主页槽位：" : "Profiles: ") + '</strong>Google Scholar / GitHub [占位]</div>' +
+            (linkedSys ? '<div><strong>' + (zh ? "参与核心系统：" : "Linked Prototype: ") + '</strong><a href="system-detail.html?id=' + esc(linkedSys.id) + '" style="color:var(--brand-secondary);font-weight:600;">' + esc(zh ? linkedSys.zhTitle : linkedSys.enTitle) + ' →</a></div>' : '') +
+          '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">' +
+            '<a class="btn btn-primary btn-sm" href="publications.html?author=' + encodeURIComponent(m.name) + '">' + (zh ? "查看该成员论文 →" : "View Member Papers →") + '</a>' +
+          '</div>';
+
+        LabApp.openModal(m.name, html);
+        var cpBtn = document.getElementById("modalCopyMemberEmail");
+        if (cpBtn) {
+          cpBtn.addEventListener("click", function () {
+            LabApp.copyText(m.email || "");
+          });
+        }
+      }
+
+      function renderHonors(lang) {
+        var acc = document.getElementById("peopleHonorsAccordion");
+        acc.innerHTML =
+          '<button class="accordion-trigger" type="button" id="peopleHonorsToggleBtn">' +
+            '<span>' + (lang === "zh" ? "科技奖励、知识产权与学生竞赛荣誉（" + D.honors.length + " 项占位 · 点击折叠/展开）" : "Awards, IP & Student Competitions (" + D.honors.length + " · Toggle)") + '</span>' +
+            '<span>' + (honorsOpen ? "▲" : "▼") + '</span>' +
+          '</button>' +
+          '<div class="accordion-panel ' + (honorsOpen ? "open" : "") + '">' +
+            D.honors.map(function (h) {
+              return '<div class="honor-row">' +
+                '<span style="font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + esc(h.year) + '</span>' +
+                '<span class="tag-pill tag-pill-accent" style="justify-content:center;">' + esc(lang === "zh" ? h.typeZh : h.typeEn) + '</span>' +
+                '<span style="color:var(--text-body);">' + esc(lang === "zh" ? h.titleZh : h.titleEn) + '</span>' +
+              '</div>';
+            }).join("") +
+          '</div>';
+
+        document.getElementById("peopleHonorsToggleBtn").addEventListener("click", function () {
+          honorsOpen = !honorsOpen;
+          renderHonors(lang);
+        });
+      }
+
+      function renderPeople() {
+        var lang = LabApp.getLang();
+        var zh = lang === "zh";
+        document.getElementById("bcHome").textContent = zh ? "首页" : "Home";
+        document.getElementById("bcCur").textContent = zh ? "团队成员" : "People";
+        document.getElementById("pageTitle").textContent = zh ? "团队成员、毕业去向与荣誉" : "Team Members, Alumni & Honors";
+        document.getElementById("pageDesc").textContent = zh
+          ? "点击任意成员卡片可查看其研究简介、参与的科研软件原型，并一键跳转筛选该成员发表论文。"
+          : "Click any member card for biography, linked prototype systems, and filtered publications.";
+        document.getElementById("membersHeading").textContent = zh ? "在读研究生与科研助理 [点击卡片查看详情]" : "Current Researchers [Click Card for Profile]";
+        document.getElementById("placementHeading").textContent = zh ? "历届毕业生主要去向 [占位结构]" : "Alumni Placement [Placeholder]";
+
+        var pi = D.people.pi;
+        document.getElementById("piMount").innerHTML =
+          '<div class="pi-card">' +
+            '<div class="avatar-placeholder">' + (zh ? "导师照片<br/>预留位" : "PI Photo<br/>Slot") + '</div>' +
+            '<div>' +
+              '<h2 style="margin:0 0 4px;color:#163a5f;font-size:22px;">' + esc(zh ? pi.nameZh : pi.nameEn) + '</h2>' +
+              '<p style="margin:0 0 10px;color:#0284c7;font-size:14px;font-weight:600;">' + esc(zh ? pi.titleZh : pi.titleEn) + '</p>' +
+              '<p style="margin:0 0 12px;color:#334155;font-size:14px;">' + esc(zh ? pi.bioZh : pi.bioEn) + '</p>' +
+              '<div class="tag-row">' +
+                '<span class="tag-pill">Email: ' + esc(pi.email) + '</span>' +
+                '<a class="tag-pill tag-pill-accent" href="publications.html">' + (zh ? "代表论文列表 →" : "Selected Papers →") + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        var grid = document.getElementById("membersGrid");
+        grid.innerHTML = D.people.members.map(function (m) {
+          return '<div class="member-card member-card-clickable" role="button" tabindex="0" data-member-id="' + esc(m.id) + '">' +
+            '<div class="member-avatar-sm">' + (zh ? "头像" : "Photo") + '</div>' +
+            '<div style="font-size:11.5px;color:#0284c7;font-weight:700;margin-bottom:4px;">' + esc(zh ? m.roleZh : m.roleEn) + ' · ' + esc(m.year || "") + '</div>' +
+            '<h3 style="margin:0 0 6px;font-size:16px;color:#163a5f;">' + esc(m.name) + '</h3>' +
+            '<p style="margin:0 0 10px;font-size:12.5px;color:#64748b;">' + esc(zh ? m.topicZh : m.topicEn) + '</p>' +
+            '<span style="font-size:12px;color:var(--brand-secondary);font-weight:600;">' + (zh ? "查看简历与论文 →" : "View Profile →") + '</span>' +
+          '</div>';
+        }).join("");
+
+        grid.querySelectorAll("[data-member-id]").forEach(function (card) {
+          var handler = function () {
+            var mid = card.getAttribute("data-member-id");
+            var member = D.people.members.find(function (item) { return item.id === mid; });
+            if (member) openMemberModal(member, lang);
+          };
+          card.addEventListener("click", handler);
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handler();
+            }
+          });
+        });
+
+        document.getElementById("placementGrid").innerHTML = D.people.placements.map(function (pl) {
+          return '<div class="placement-card">' +
+            '<h4 style="margin:0 0 8px;color:#163a5f;">' + esc(zh ? pl.zhTitle : pl.enTitle) + '</h4>' +
+            '<p style="margin:0;font-size:13px;color:#64748b;">' + esc(pl.items) + '</p>' +
+          '</div>';
+        }).join("");
+
+        renderHonors(lang);
+      }
+
+      document.addEventListener("DOMContentLoaded", renderPeople);
+      document.addEventListener("lab:langchange", renderPeople);
+    })();
+  </script>
+</body>
+</html>

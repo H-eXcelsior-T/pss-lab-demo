@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSS、可持续运营 课题组 | 产品服务系统与数智化运营</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- Hero Banner (CVEO-inspired clean left-to-right gradient, 5 guide buttons) -->
+    <section class="hero-banner">
+      <div class="hero-bg-layer" id="heroBgLayer" style="background-image: url('assets/images/hero-bg.jpg');"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-eyebrow" id="heroTagline"></div>
+            <h1 class="hero-title" id="heroTitle"></h1>
+            <div class="hero-subtitle" id="heroSubtitle"></div>
+            <p class="hero-desc" id="heroDesc"></p>
+            <div class="hero-actions" id="heroActions"></div>
+          </div>
+          <div class="hero-credit" id="heroCreditMount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column KPI Strip -->
+    <section class="kpi-strip">
+      <div class="container">
+        <div class="kpi-grid" id="kpiMount"></div>
+      </div>
+    </section>
+
+    <!-- Section 1 (White): 3-Column Research Directions (CVEO 01 | 02 | 03) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">RESEARCH DIRECTIONS</div>
+            <h2 class="section-title" id="sec1Title">核心研究方向</h2>
+            <p class="section-desc" id="sec1Sub"></p>
+          </div>
+          <a class="section-more" href="research.html" id="sec1Link">研究图谱 →</a>
+        </div>
+        <div class="themes-three-col" id="themesMount"></div>
+      </div>
+    </section>
+
+    <!-- Section 2 (Subtle): Compact News & Updates List -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">NEWS &amp; UPDATES</div>
+            <h2 class="section-title" id="sec2Title">新闻与近期动态</h2>
+            <p class="section-desc" id="sec2Sub"></p>
+          </div>
+          <a class="section-more" href="news.html" id="sec2Link">新闻归档 →</a>
+        </div>
+        <div class="compact-news-list" id="newsMount"></div>
+      </div>
+    </section>
+
+    <!-- Section 3 (White): Interactive Knowledge Graph -->
+    <section class="section" id="knowledge-graph-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">RESEARCH KNOWLEDGE GRAPH</div>
+            <h2 class="section-title" id="sec3Title">研究方向与科研成果图谱</h2>
+            <p class="section-desc" id="sec3Sub"></p>
+          </div>
+          <a class="section-more" href="research.html" id="sec3Link">图谱与方向树 →</a>
+        </div>
+        <div class="panorama-layout">
+          <div class="graph-canvas-card">
+            <div id="graphCanvasMount"></div>
+            <div class="graph-legend" id="graphLegendMount"></div>
+          </div>
+          <aside class="tree-detail-panel" id="graphDetailMount"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 (Subtle): Representative Publications (2 Featured Teasers + List) -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">REPRESENTATIVE PUBLICATIONS</div>
+            <h2 class="section-title" id="sec4Title">代表性学术成果</h2>
+            <p class="section-desc" id="sec4Sub"></p>
+          </div>
+          <a class="section-more" href="publications.html" id="sec4Link">浏览全部论文 →</a>
+        </div>
+        <div class="featured-pubs-grid" id="featuredPubsMount"></div>
+        <div class="pub-list" id="compactPubsMount"></div>
+      </div>
+    </section>
+
+    <!-- Section 5 (White): Software Systems & Open Benchmark Datasets -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">SOFTWARE &amp; DATASETS</div>
+            <h2 class="section-title" id="sec5Title">科研软件平台与开源基准</h2>
+            <p class="section-desc" id="sec5Sub"></p>
+          </div>
+          <a class="section-more" href="systems.html" id="sec5Link">全部软件与数据 →</a>
+        </div>
+        <div class="systems-grid" id="systemsMount"></div>
+        <div class="datasets-grid" id="datasetsMount" style="margin-top: 22px;"></div>
+      </div>
+    </section>
+
+    <!-- Section 6 (Subtle): Team, Placements & Collapsible Honors -->
+    <section class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">TEAM &amp; HONORS</div>
+            <h2 class="section-title" id="sec6Title">研究团队、培养去向与荣誉</h2>
+            <p class="section-desc" id="sec6Sub"></p>
+          </div>
+          <a class="section-more" href="people.html" id="sec6Link">全部成员 →</a>
+        </div>
+        <div id="piMount"></div>
+        <div class="placement-grid" id="placementMount" style="margin-top: 20px;"></div>
+        <div class="accordion-box" id="honorsAccordion"></div>
+      </div>
+    </section>
+
+    <!-- Section 7 (White): Industry Collaboration & Academic Exchange -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">INDUSTRY COLLABORATION</div>
+            <h2 class="section-title" id="sec7Title">产学研合作与学术交流</h2>
+            <p class="section-desc" id="sec7Sub"></p>
+          </div>
+          <a class="section-more" href="join.html#collab" id="sec7Link">合作咨询 →</a>
+        </div>
+        <div class="impact-grid" id="impactMount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var selectedNodeId = "pss-1";
+      var honorsOpen = false;
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderHero(lang) {
+        var D = window.LAB_DATA;
+        var b = D.brand[lang];
+        document.getElementById("heroTagline").textContent = b.tagline;
+        document.getElementById("heroTitle").textContent = b.heroTitle;
+        document.getElementById("heroSubtitle").textContent = b.heroSubtitle;
+        document.getElementById("heroDesc").textContent = b.heroDesc;
+        document.getElementById("heroCreditMount").textContent = b.photoCredit;
+
+        var btns = lang === "zh" ? [
+          { label: "论文目录", href: "publications.html", primary: true },
+          { label: "开源与数据", href: "systems.html#datasets", primary: false },
+          { label: "软件工具", href: "systems.html", primary: false },
+          { label: "加入我们", href: "join.html", primary: false },
+          { label: "合作咨询", href: "join.html#collab", primary: false }
+        ] : [
+          { label: "Publications", href: "publications.html", primary: true },
+          { label: "Open Datasets", href: "systems.html#datasets", primary: false },
+          { label: "Software Tools", href: "systems.html", primary: false },
+          { label: "Join Us", href: "join.html", primary: false },
+          { label: "Collaboration", href: "join.html#collab", primary: false }
+        ];
+
+        document.getElementById("heroActions").innerHTML = btns.map(function (btn) {
+          var cls = btn.primary ? "btn-hero-solid" : "btn-hero-glass";
+          return '<a class="' + cls + '" href="' + btn.href + '">' + esc(btn.label) + '</a>';
+        }).join("");
+      }
+
+      function renderSectionHeaders(lang) {
+        var zh = lang === "zh";
+        document.getElementById("sec1Title").textContent = zh ? "核心研究方向" : "Core Research Directions";
+        document.getElementById("sec1Sub").textContent = zh
+          ? "[占位：围绕智能产品服务系统、数智化知识管理与可持续质量运营管理三大主线开展基础理论与原型系统研究。]"
+          : "[Placeholder: Modeling and prototype systems across smart PSS configuration, knowledge engineering, and sustainable operations.]";
+        document.getElementById("sec1Link").textContent = zh ? "研究图谱 →" : "Research Graph →";
+
+        document.getElementById("sec2Title").textContent = zh ? "新闻与近期动态" : "News & Updates";
+        document.getElementById("sec2Sub").textContent = zh
+          ? "[占位：课题组最新论文录用、决策软件发布、科研项目立项及招生进展。]"
+          : "[Placeholder: Recent paper acceptances, software releases, grants, and recruitment notices.]";
+        document.getElementById("sec2Link").textContent = zh ? "新闻归档 →" : "All News →";
+
+        document.getElementById("sec3Title").textContent = zh ? "研究方向与科研成果图谱" : "Research Knowledge Graph";
+        document.getElementById("sec3Sub").textContent = zh
+          ? "点击图谱中的一级方向或子研究节点，右侧动态联展核心科学问题、代表性论文与对应决策软件原型。"
+          : "Click any cluster or sub-topic node to inspect research questions, key papers, and linked prototypes.";
+        document.getElementById("sec3Link").textContent = zh ? "图谱与方向树 →" : "Full Explorer →";
+
+        document.getElementById("sec4Title").textContent = zh ? "代表性学术成果" : "Representative Publications";
+        document.getElementById("sec4Sub").textContent = zh
+          ? "[占位：近五年管理科学与工程、工业工程领域高水平期刊论文与知识产权成果选粹。]"
+          : "[Placeholder: Selected high-impact journal articles and intellectual property from the past five years.]";
+        document.getElementById("sec4Link").textContent = zh ? "浏览全部论文 →" : "All Publications →";
+
+        document.getElementById("sec5Title").textContent = zh ? "科研软件平台与开源基准" : "Software Tools & Open Benchmarks";
+        document.getElementById("sec5Sub").textContent = zh
+          ? "[占位：点击软件卡片查看系统详情页与可复现接口，下方同步开放研究算例与知识图谱基准数据集。]"
+          : "[Placeholder: Click any software card for full details; open benchmark datasets are listed below.]";
+        document.getElementById("sec5Link").textContent = zh ? "全部软件与数据 →" : "All Tools & Data →";
+
+        document.getElementById("sec6Title").textContent = zh ? "研究团队、培养去向与荣誉" : "Team, Placements & Honors";
+        document.getElementById("sec6Sub").textContent = zh
+          ? "[占位：导师简介、毕业成员发展去向，以及可折叠展开的科研奖项与代表性竞赛获奖清单。]"
+          : "[Placeholder: Principal investigator, alumni placements, and expandable honors & competition awards.]";
+        document.getElementById("sec6Link").textContent = zh ? "全部成员 →" : "All Members →";
+
+        document.getElementById("sec7Title").textContent = zh ? "产学研合作与学术交流" : "Industry Collaboration & Exchange";
+        document.getElementById("sec7Sub").textContent = zh
+          ? "[占位：面向复杂装备制造与新能源运维场景，欢迎高校学者、企业研发团队洽谈课题联合申报与原型验证。]"
+          : "[Placeholder: Open for joint research proposals, benchmark evaluation, and enterprise decision system pilots.]";
+        document.getElementById("sec7Link").textContent = zh ? "合作咨询 →" : "Contact & Collab →";
+      }
+
+      function renderKPIs(lang) {
+        var D = window.LAB_DATA;
+        document.getElementById("kpiMount").innerHTML = D.kpis.map(function (k) {
+          return '<a class="kpi-card" href="' + esc(k.href) + '">' +
+            '<div class="kpi-value">' + esc(k.value) + '</div>' +
+            '<div class="kpi-label">' + esc(lang === "zh" ? k.zh : k.en) + '</div>' +
+          '</a>';
+        }).join("");
+      }
+
+      function renderThemes(lang) {
+        var D = window.LAB_DATA;
+        document.getElementById("themesMount").innerHTML = D.themes.map(function (t) {
+          return '<article class="theme-col-card">' +
+            '<div class="theme-col-head">' +
+              '<span class="theme-col-num">' + esc(t.num) + '</span>' +
+              '<h3 class="theme-title" style="margin:0;font-size:18px;">' + esc(lang === "zh" ? t.zhTitle : t.enTitle) + '</h3>' +
+            '</div>' +
+            '<a class="theme-question" href="research.html#' + esc(t.id) + '">' +
+              esc(lang === "zh" ? t.zhQuestion : t.enQuestion) + ' →' +
+            '</a>' +
+            '<p class="theme-desc">' + esc(lang === "zh" ? t.zhDesc : t.enDesc) + '</p>' +
+            '<div class="tag-row" style="margin-top:auto;">' +
+              t.tags.map(function (tag) { return '<span class="tag-pill">' + esc(tag) + '</span>'; }).join("") +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      function renderNews(lang) {
+        var D = window.LAB_DATA;
+        document.getElementById("newsMount").innerHTML = D.news.map(function (n) {
+          return '<a class="compact-news-row" href="' + esc(n.link) + '">' +
+            '<span style="font-size:13px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + esc(n.date) + '</span>' +
+            '<span class="tag-pill tag-pill-accent" style="justify-content:center;">' + esc(lang === "zh" ? n.categoryZh : n.categoryEn) + '</span>' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:14.5px;font-weight:700;color:var(--brand-primary);">' + esc(lang === "zh" ? n.titleZh : n.titleEn) + '</div>' +
+              '<div style="font-size:13px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(lang === "zh" ? n.summaryZh : n.summaryEn) + '</div>' +
+            '</div>' +
+            '<span style="color:var(--brand-secondary);font-weight:700;">→</span>' +
+          '</a>';
+        }).join("");
+      }
+
+      function findNodeById(nodeId) {
+        var themes = window.LAB_DATA.themes;
+        for (var i = 0; i < themes.length; i++) {
+          for (var j = 0; j < themes[i].treeNodes.length; j++) {
+            if (themes[i].treeNodes[j].id === nodeId) {
+              return { theme: themes[i], node: themes[i].treeNodes[j] };
+            }
+          }
+        }
+        return { theme: themes[0], node: themes[0].treeNodes[0] };
+      }
+
+      function renderKnowledgeGraph(lang) {
+        var canvas = document.getElementById("graphCanvasMount");
+        canvas.innerHTML = window.LabApp.renderKnowledgeGraphSVG(selectedNodeId, lang);
+
+        document.getElementById("graphLegendMount").innerHTML =
+          '<span><i class="legend-dot" style="background:#1b3b6f;"></i>' + (lang === "zh" ? "课题组核心" : "Group Core") + '</span>' +
+          '<span><i class="legend-dot" style="background:#1d6fa5;"></i>' + (lang === "zh" ? "一级研究支柱" : "Research Pillar") + '</span>' +
+          '<span><i class="legend-dot" style="background:#c2592b;"></i>' + (lang === "zh" ? "当前选中子课题" : "Selected Topic") + '</span>' +
+          '<span><i class="legend-dot" style="background:#eaf0f8;border:1px solid #1d6fa5;"></i>' + (lang === "zh" ? "关联决策软件系统" : "Linked System") + '</span>';
+
+        canvas.querySelectorAll("[data-graph-node]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            selectedNodeId = el.getAttribute("data-graph-node");
+            renderKnowledgeGraph(lang);
+          });
+        });
+
+        var found = findNodeById(selectedNodeId);
+        var theme = found.theme;
+        var node = found.node;
+        var detailMount = document.getElementById("graphDetailMount");
+        detailMount.innerHTML =
+          '<div class="pub-badges">' +
+            '<span class="tier-badge">' + esc(theme.num) + ' · ' + esc(lang === "zh" ? theme.shortZh : theme.shortEn) + '</span>' +
+            '<span class="tag-pill tag-pill-accent">' + esc(node.venue) + '</span>' +
+          '</div>' +
+          '<h3 style="margin:10px 0 10px;color:var(--brand-primary);font-size:19px;">' + esc(lang === "zh" ? node.titleZh : node.titleEn) + '</h3>' +
+          '<p style="margin:0 0 14px;color:var(--text-body);font-size:14px;line-height:1.7;">' + esc(lang === "zh" ? node.abstractZh : node.abstractEn) + '</p>' +
+          '<div style="background:var(--bg-subtle);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:16px;font-size:13px;">' +
+            '<div style="margin-bottom:4px;"><strong style="color:var(--brand-primary);">' + (lang === "zh" ? "所属方向：" : "Theme: ") + '</strong>' + esc(lang === "zh" ? theme.zhTitle : theme.enTitle) + '</div>' +
+            '<div><strong style="color:var(--brand-primary);">' + (lang === "zh" ? "支撑原型：" : "Prototype: ") + '</strong>' + esc(node.relatedSystem) + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<a class="btn btn-primary btn-sm" href="system-detail.html?id=' + esc(node.relatedSystemId || "sys-1") + '">' + (lang === "zh" ? "查看关联系统 →" : "View Prototype →") + '</a>' +
+            '<button class="btn btn-secondary btn-sm" type="button" id="graphBibBtn">' + (lang === "zh" ? "查看 BibTeX" : "BibTeX") + '</button>' +
+          '</div>';
+
+        document.getElementById("graphBibBtn").addEventListener("click", function () {
+          window.LabApp.openBibtexModal(node.bibtex);
+        });
+      }
+
+      function renderPublications(lang) {
+        var D = window.LAB_DATA;
+        var featured = D.publications.filter(function (p) { return p.featured; });
+        var rest = D.publications.filter(function (p) { return !p.featured; });
+
+        var featMount = document.getElementById("featuredPubsMount");
+        featMount.innerHTML = featured.map(function (p) {
+          return '<article class="featured-pub-card">' +
+            '<div class="pub-teaser-box">' + window.LabApp.renderSystemMockupSVG(p.teaserVariant || "graph", lang) + '</div>' +
+            '<div>' +
+              '<div class="pub-badges">' +
+                '<span class="tier-badge">' + esc(p.tier) + '</span>' +
+                '<span class="tag-pill tag-pill-accent">' + esc(p.year) + ' · ' + esc(lang === "zh" ? p.themeLabelZh : p.themeLabelEn) + '</span>' +
+              '</div>' +
+              '<h3 class="pub-title" style="font-size:15.5px;margin-bottom:6px;">' + esc(p.title) + '</h3>' +
+              '<p class="pub-authors">' + esc(p.authors) + '</p>' +
+              '<p class="pub-venue" style="margin-bottom:12px;">' + esc(p.venue) + '</p>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button class="btn btn-secondary btn-sm" type="button" data-bib-id="' + esc(p.id) + '">' + (lang === "zh" ? "BibTeX 引用" : "BibTeX") + '</button>' +
+                '<a class="btn btn-primary btn-sm" href="publications.html?theme=' + esc(p.theme) + '">' + (lang === "zh" ? "同方向成果 →" : "Related →") + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+
+        var listMount = document.getElementById("compactPubsMount");
+        listMount.innerHTML = rest.map(function (p) {
+          return '<article class="pub-item">' +
+            '<div>' +
+              '<div class="pub-badges">' +
+                '<span class="tier-badge">' + esc(p.tier) + '</span>' +
+                '<span class="tag-pill">' + esc(lang === "zh" ? p.pubTypeZh : p.pubTypeEn) + '</span>' +
+                '<span class="tag-pill tag-pill-accent">' + esc(p.year) + ' · ' + esc(lang === "zh" ? p.themeLabelZh : p.themeLabelEn) + '</span>' +
+              '</div>' +
+              '<h3 class="pub-title">' + esc(p.title) + '</h3>' +
+              '<p class="pub-authors">' + esc(p.authors) + '</p>' +
+              '<p class="pub-venue">' + esc(p.venue) + '</p>' +
+            '</div>' +
+            '<div class="pub-actions">' +
+              '<button class="btn btn-secondary btn-sm" type="button" data-bib-id="' + esc(p.id) + '">' + (lang === "zh" ? "BibTeX 引用" : "BibTeX") + '</button>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+
+        [featMount, listMount].forEach(function (container) {
+          container.querySelectorAll("[data-bib-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var pid = btn.getAttribute("data-bib-id");
+              var target = D.publications.find(function (item) { return item.id === pid; });
+              if (target) window.LabApp.openBibtexModal(target.bibtex);
+            });
+          });
+        });
+      }
+
+      function renderSystemsAndDatasets(lang) {
+        var D = window.LAB_DATA;
+        document.getElementById("systemsMount").innerHTML = D.systems.slice(0, 2).map(function (s) {
+          var statusCls = s.statusType === "public" ? "status-public" : (s.statusType === "campus" ? "status-campus" : "status-dev");
+          var feats = (lang === "zh" ? s.featuresZh : s.featuresEn).slice(0, 3);
+          return '<article class="system-card">' +
+            '<a class="system-preview" href="system-detail.html?id=' + esc(s.id) + '" style="display:block;">' +
+              window.LabApp.renderSystemMockupSVG(s.mockupVariant, lang) +
+              '<span class="system-preview-hint">' + (lang === "zh" ? "进入系统详情页 →" : "Open Detail Page →") + '</span>' +
+            '</a>' +
+            '<div class="system-body">' +
+              '<div class="system-head">' +
+                '<h3 class="system-title"><a href="system-detail.html?id=' + esc(s.id) + '">' + esc(lang === "zh" ? s.zhTitle : s.enTitle) + '</a></h3>' +
+                '<span class="status-badge ' + statusCls + '">' + esc(lang === "zh" ? s.statusZh : s.statusEn) + '</span>' +
+              '</div>' +
+              '<p class="system-desc">' + esc(lang === "zh" ? s.zhDesc : s.enDesc) + '</p>' +
+              '<ul class="system-features">' +
+                feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join("") +
+              '</ul>' +
+              '<div class="system-foot">' +
+                '<div class="tag-row">' + s.tags.slice(0, 3).map(function (t) { return '<span class="tag-pill tag-pill-accent">' + esc(t) + '</span>'; }).join("") + '</div>' +
+                '<a class="btn btn-primary btn-sm" href="system-detail.html?id=' + esc(s.id) + '">' + (lang === "zh" ? "查看详情 →" : "Details →") + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+
+        document.getElementById("datasetsMount").innerHTML = D.datasets.map(function (d) {
+          return '<article class="dataset-card">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;">' +
+              '<span class="tag-pill tag-pill-accent">' + esc(lang === "zh" ? d.typeZh : d.typeEn) + '</span>' +
+              '<span class="tag-pill">' + esc(d.size) + ' · ' + esc(d.license) + '</span>' +
+            '</div>' +
+            '<h4 style="margin:0;font-size:15.5px;color:var(--brand-primary);line-height:1.4;">' + esc(lang === "zh" ? d.zhTitle : d.enTitle) + '</h4>' +
+            '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.65;flex:1;">' + esc(lang === "zh" ? d.zhDesc : d.enDesc) + '</p>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-light);font-size:12.5px;">' +
+              '<span style="color:var(--text-muted);">Ref: ' + esc(d.relatedPub) + '</span>' +
+              '<a href="systems.html#datasets" style="color:var(--brand-secondary);font-weight:600;">' + (lang === "zh" ? "查看算例说明 →" : "Inspect →") + '</a>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      function renderTeamAndHonors(lang) {
+        var D = window.LAB_DATA;
+        var pi = D.people.pi;
+        document.getElementById("piMount").innerHTML =
+          '<div class="pi-card">' +
+            '<div class="avatar-placeholder">' + (lang === "zh" ? "导师照片<br/>预留位" : "PI Photo<br/>Slot") + '</div>' +
+            '<div>' +
+              '<h3 style="margin:0 0 4px;font-size:21px;color:var(--brand-primary);">' + esc(lang === "zh" ? pi.nameZh : pi.nameEn) + '</h3>' +
+              '<div style="margin:0 0 10px;font-size:13.5px;font-weight:600;color:var(--brand-secondary);">' + esc(lang === "zh" ? pi.titleZh : pi.titleEn) + '</div>' +
+              '<p style="margin:0 0 14px;font-size:14px;color:var(--text-body);line-height:1.7;">' + esc(lang === "zh" ? pi.bioZh : pi.bioEn) + '</p>' +
+              '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+                '<a class="btn btn-primary btn-sm" href="people.html">' + (lang === "zh" ? "查看完整团队 (" + D.people.members.length + "+ 成员占位)" : "All Members (" + D.people.members.length + "+)") + '</a>' +
+                '<a class="btn btn-secondary btn-sm" href="join.html">' + (lang === "zh" ? "2027 招生说明" : "2027 Admissions") + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById("placementMount").innerHTML = D.people.placements.map(function (pl) {
+          var content = Array.isArray(pl.items)
+            ? '<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text-muted);">' + pl.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join("") + '</ul>'
+            : '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.65;">' + esc(pl.items) + '</p>';
+          return '<div class="placement-card">' +
+            '<h4 style="margin:0 0 8px;color:var(--brand-primary);">' + esc(lang === "zh" ? pl.zhTitle : pl.enTitle) + '</h4>' +
+            content +
+          '</div>';
+        }).join("");
+
+        var acc = document.getElementById("honorsAccordion");
+        acc.innerHTML =
+          '<button class="accordion-trigger" type="button" id="honorsToggleBtn">' +
+            '<span>' + (lang === "zh" ? "科技奖励、知识产权与学生竞赛荣誉（" + D.honors.length + " 项占位 · 点击展开）" : "Awards, IP & Student Competitions (" + D.honors.length + " · Click to Expand)") + '</span>' +
+            '<span>' + (honorsOpen ? "▲" : "▼") + '</span>' +
+          '</button>' +
+          '<div class="accordion-panel ' + (honorsOpen ? "open" : "") + '" id="honorsPanel">' +
+            D.honors.map(function (h) {
+              return '<div class="honor-row">' +
+                '<span style="font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + esc(h.year) + '</span>' +
+                '<span class="tag-pill tag-pill-accent" style="justify-content:center;">' + esc(lang === "zh" ? h.typeZh : h.typeEn) + '</span>' +
+                '<span style="color:var(--text-body);">' + esc(lang === "zh" ? h.titleZh : h.titleEn) + '</span>' +
+              '</div>';
+            }).join("") +
+          '</div>';
+
+        document.getElementById("honorsToggleBtn").addEventListener("click", function () {
+          honorsOpen = !honorsOpen;
+          renderTeamAndHonors(lang);
+        });
+      }
+
+      function renderImpact(lang) {
+        var zh = lang === "zh";
+        var partners = zh
+          ? ["[合作单位占位 1：高端装备制造集团]", "[合作单位占位 2：能源运维与电网企业]", "[合作单位占位 3：工业互联网与智能制造研究院]", "[合作高校/国际联合实验室占位 4]"]
+          : ["[Partner Slot 1: Heavy Equipment Group]", "[Partner Slot 2: Energy & Grid Operations]", "[Partner Slot 3: Industrial Internet Institute]", "[Partner Slot 4: Academic Co-Lab]"];
+
+        document.getElementById("impactMount").innerHTML =
+          '<div class="card-box">' +
+            '<h3 style="margin:0 0 10px;color:var(--brand-primary);font-size:18px;">' + (zh ? "面向真实产业痛点的数智化决策支持" : "Decision Support for Real Industrial Pain Points") + '</h3>' +
+            '<p style="color:var(--text-body);font-size:14px;line-height:1.75;margin:0 0 16px;">' +
+              (zh
+                ? "[占位：课题组长期围绕复杂工业装备智能运维、产品服务系统协同配置与产业链绿色韧性，开展联合科研、基准评测与决策软件原型定制合作。]"
+                : "[Placeholder: Our group collaborates with manufacturing and energy enterprises on smart PSS configuration, predictive maintenance, and ESG analytics.]") +
+            '</p>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<a class="btn btn-primary btn-sm" href="join.html#collab">' + (zh ? "发起合作咨询 →" : "Inquire Collaboration →") + '</a>' +
+              '<a class="btn btn-secondary btn-sm" href="research.html#projects">' + (zh ? "查看在研项目 →" : "Funded Projects →") + '</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-box">' +
+            '<h3 style="margin:0 0 12px;color:var(--brand-primary);font-size:18px;">' + (zh ? "联合研发与合作单位占位" : "Industry & Academic Partner Slots") + '</h3>' +
+            '<div class="partner-logo-grid">' +
+              partners.map(function (p) { return '<div class="partner-slot">' + esc(p) + '</div>'; }).join("") +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderAll(lang) {
+        renderHero(lang);
+        renderSectionHeaders(lang);
+        renderKPIs(lang);
+        renderThemes(lang);
+        renderNews(lang);
+        renderKnowledgeGraph(lang);
+        renderPublications(lang);
+        renderSystemsAndDatasets(lang);
+        renderTeamAndHonors(lang);
+        renderImpact(lang);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        renderAll(window.LabApp.getLang());
+      });
+      document.addEventListener("lab:langchange", function (e) {
+        renderAll(e.detail.lang);
+      });
+    })();
+  </script>
+</body>
+</html>

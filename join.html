@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加入我们与合作联系 · PSS、可持续运营 课题组</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <div class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" id="bcHome"></a> / <span id="bcCur"></span></div>
+      <h1 class="section-title" id="pageTitle"></h1>
+      <p class="section-desc" id="pageDesc"></p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container join-grid" id="joinContent"></div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const D = window.LAB_DATA;
+
+      function renderJoin() {
+        const lang = LabApp.getLang();
+        const b = D.brand[lang];
+
+        document.getElementById("bcHome").textContent = lang === "zh" ? "首页" : "Home";
+        document.getElementById("bcCur").textContent = lang === "zh" ? "加入与合作" : "Join & Contact";
+        document.getElementById("pageTitle").textContent = lang === "zh" ? "加入课题组与产学研合作" : "Join the Group & Industry Collaboration";
+        document.getElementById("pageDesc").textContent = lang === "zh"
+          ? "欢迎对服务型制造、知识工程、运筹决策与智能系统感兴趣的同学及产业伙伴联系交流。"
+          : "Information for prospective graduate students, visiting scholars, and industry partners.";
+
+        document.getElementById("joinContent").innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card-box">
+              <h2 style="margin:0 0 10px;color:#163a5f;font-size:18px;">${lang === "zh" ? "一、研究生与科研助理招收要求 [占位]" : "1. Prospective Students [Placeholder]"}</h2>
+              <ul class="system-features" style="font-size:13.5px;">
+                <li>${lang === "zh" ? "学科背景：管理科学与工程、工业工程、计算机、人工智能、应用数学等。" : "Backgrounds: MSE, IE, CS, AI, Applied Mathematics."}</li>
+                <li>${lang === "zh" ? "培养特色：鼓励理论建模（顶刊发表）与工程原型（软件系统开发）并重。" : "Training: Balanced emphasis on theoretical rigor and software prototyping."}</li>
+                <li>${lang === "zh" ? "联系材料：请附个人简历、成绩单及代表性代码/论文/项目简介。" : "Materials: CV, transcripts, and representative projects or papers."}</li>
+              </ul>
+            </div>
+            <div class="card-box" id="collab">
+              <h2 style="margin:0 0 10px;color:#163a5f;font-size:18px;">${lang === "zh" ? "二、企业产学研合作与系统试用 [占位]" : "2. Industry Collaboration [Placeholder]"}</h2>
+              <p style="margin:0 0 10px;font-size:13.5px;color:#334155;">
+                ${lang === "zh"
+                  ? "[说明校企联合课题、智能制造服务化咨询、知识推荐平台及质量风险评估工具的试用合作方式。]"
+                  : "[Describe joint research grants, consulting, and software prototype pilot opportunities.]"}
+              </p>
+              <p style="margin:0;font-size:13px;color:#64748b;">
+                ${lang === "zh" ? "联系邮箱：" : "Email: "}<strong>${b.email}</strong><br/>
+                ${lang === "zh" ? "办公地点：" : "Office: "}${b.address}
+              </p>
+            </div>
+          </div>
+
+          <form class="card-box" id="fullJoinForm">
+            <h2 style="margin:0 0 14px;color:#163a5f;font-size:18px;">${lang === "zh" ? "在线生成联系邮件草稿" : "Inquiry Email Generator"}</h2>
+            <div class="form-group">
+              <label class="form-label">${lang === "zh" ? "姓名与当前身份" : "Name & Current Role"}</label>
+              <input class="form-input" id="jName" type="text" required placeholder="${lang === "zh" ? "例：李四 · 工业工程大三 / 某公司算法负责人" : "Your name and affiliation"}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">${lang === "zh" ? "意向类别" : "Category"}</label>
+              <select class="form-input" id="jType">
+                <option value="申请硕士/推免">${lang === "zh" ? "申请硕士 / 保研推免" : "Master / Recommended Admission"}</option>
+                <option value="申请博士">${lang === "zh" ? "申请博士研究生" : "PhD Application"}</option>
+                <option value="科研实习/助理">${lang === "zh" ? "本科科研实习 / 科研助理" : "Undergraduate Research / RA"}</option>
+                <option value="企业合作/系统试用">${lang === "zh" ? "企业产学研合作 / 软件系统试用" : "Industry Collaboration / Pilot"}</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">${lang === "zh" ? "感兴趣的研究方向" : "Area of Interest"}</label>
+              <select class="form-input" id="jTheme">
+                ${D.themes.map((t) => `<option value="${lang === "zh" ? t.zhTitle : t.enTitle}">${lang === "zh" ? t.zhTitle : t.enTitle}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">${lang === "zh" ? "个人背景或合作需求简述" : "Brief Introduction"}</label>
+              <textarea class="form-input" id="jNote" rows="4" placeholder="${lang === "zh" ? "可简述数学建模、编程技能、研究计划或企业合作场景..." : "Describe your skills, research plan, or collaboration need..."}"></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" type="submit">${lang === "zh" ? "唤起邮件客户端发送" : "Open Email App"}</button>
+              <button class="btn btn-secondary" id="jCopyBtn" type="button">${lang === "zh" ? "复制正文内容" : "Copy Message"}</button>
+            </div>
+          </form>
+        `;
+
+        function buildBody() {
+          const n = document.getElementById("jName").value.trim() || "[姓名]";
+          const t = document.getElementById("jType").value;
+          const th = document.getElementById("jTheme").value;
+          const nt = document.getElementById("jNote").value.trim() || "[个人背景说明]";
+          return `您好：\n\n我是${n}，希望联系咨询【${t}】。\n关注方向：${th}\n\n具体情况如下：\n${nt}\n\n感谢阅读，期待回复！`;
+        }
+
+        document.getElementById("fullJoinForm")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const t = document.getElementById("jType").value;
+          window.location.href = `mailto:${b.email}?subject=${encodeURIComponent("[课题组网站联系] " + t)}&body=${encodeURIComponent(buildBody())}`;
+        });
+
+        document.getElementById("jCopyBtn")?.addEventListener("click", () => {
+          LabApp.copyText(buildBody());
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", renderJoin);
+      document.addEventListener("lab:langchange", renderJoin);
+    })();
+  </script>
+</body>
+</html>
