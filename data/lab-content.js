@@ -10,24 +10,24 @@
 window.LAB_DATA = {
   meta: {
     zh: {
-      labName: "产业链韧性与智能服务实验室",
-      shortName: "韧性供应链与智能服务实验室",
+      labName: "产业链韧性与智能服务课题组",
+      shortName: "产业链韧性与智能服务课题组",
       affiliation: "北京航空航天大学经济管理学院",
-      department: "行为与运作管理系 · 管理科学与工程学科",
+      department: "管理科学与工程",
       heroLead: "帮助制造企业看清供应链风险、管好质量、用好 AI。",
       heroDesc: "围绕产业链供应链韧性与安全、数智化转型与智能产品服务系统（Smart PSS）、质量 4.0 与风险智能，开展管理科学机理建模与人机协同智能决策系统研究。",
       address: "北京市海淀区学院路 37 号 · 北京航空航天大学经济管理学院",
-      copyright: "© 2026 产业链韧性与智能服务实验室 · 北京航空航天大学经济管理学院"
+      copyright: "© 2026 产业链韧性与智能服务课题组 · 北京航空航天大学经济管理学院"
     },
     en: {
-      labName: "Resilient Supply Chain & Smart Service Lab",
-      shortName: "Resilient Supply Chain & Smart Service Lab",
+      labName: "Resilient Supply Chain & Smart Service Research Group",
+      shortName: "Resilient Supply Chain & Smart Service Group",
       affiliation: "School of Economics and Management, Beihang University",
-      department: "Department of Behavior and Operation Management · Management Science & Engineering",
+      department: "Management Science & Engineering",
       heroLead: "We study how manufacturers build resilient supply chains and create value from digital services.",
       heroDesc: "Advancing analytical modeling and human-AI collaborative decision systems across supply chain resilience, digital servitization & Smart PSS, and Quality 4.0 risk intelligence.",
       address: "School of Economics and Management, Beihang University, 37 Xueyuan Road, Beijing 100191, China",
-      copyright: "© 2026 Resilient Supply Chain & Smart Service Lab · Beihang University SEM"
+      copyright: "© 2026 Resilient Supply Chain & Smart Service Research Group · Beihang University SEM"
     },
     email: "songwenyan@buaa.edu.cn",
     emailAlt: "wenyansong@foxmail.com",
@@ -713,7 +713,7 @@ window.LAB_DATA = {
       { step: "01", timeZh: "半天", timeEn: "Half-Day", titleZh: "现场诊断研讨", titleEn: "Diagnostic Workshop", descZh: "梳理供应链、质量或排产核心痛点，盘点数据口径与可行边界。", descEn: "Pinpoint operational bottlenecks, audit available data, and scope measurable objectives." },
       { step: "02", timeZh: "4–8 周", timeEn: "4–8 Weeks", titleZh: "概念验证（PoC）", titleEn: "Proof-of-Concept Sprint", descZh: "基于脱敏历史样本运行智能体算法原型，交付评估简报与验证结论。", descEn: "Validate agent algorithms on desensitized company datasets with a structured diagnostic brief." },
       { step: "03", timeZh: "6–12 个月", timeEn: "6–12 Months", titleZh: "校企联合研发课题", titleEn: "Joint R&D Project", descZh: "定制化决策引擎开发、联合申请国家发明专利及一线技术团队赋能。", descEn: "Develop customized enterprise decision workflows, co-file patents, and train engineering teams." },
-      { step: "04", timeZh: "长期共建", timeEn: "Multi-Year", titleZh: "校企联合实验室", titleEn: "Joint Research Lab", descZh: "建立持续的产业链韧性监测、年度课题迭代与高端人才联合培养机制。", descEn: "Establish sustained research pipelines, continuous system updates, and joint talent cultivation." }
+      { step: "04", timeZh: "长期共建", timeEn: "Multi-Year", titleZh: "校企联合研发中心", titleEn: "Joint Research Center", descZh: "建立持续的产业链韧性监测、年度课题迭代与高端人才联合培养机制。", descEn: "Establish sustained research pipelines, continuous system updates, and joint talent cultivation." }
     ],
     modes: [
       {

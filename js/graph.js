@@ -41,7 +41,7 @@
       id: "core",
       kind: "core",
       cluster: "all",
-      label: en ? "RS Lab" : "实验室核心",
+      label: en ? "Research Group" : "课题组核心",
       sublabel: en ? "Beihang SEM" : "北航经管",
       title: D.meta[lang].labName,
       subtitle: D.meta[lang].affiliation,
@@ -57,7 +57,7 @@
       phase: 0,
       amp: 0,
       link: "songwenyan.html",
-      linkText: en ? "Director Profile →" : "实验室负责人 →"
+      linkText: en ? "Group Leader Profile →" : "课题组负责人 →"
     });
 
     var dirAngles = {
@@ -733,8 +733,8 @@
       function renderInspector() {
         var nd = nodeById[state.selectedId] || model.nodes[0];
         var kindLabelMap = en
-          ? { core: "Laboratory", direction: "Research Direction", paper: "Journal Article", book: "Springer Monograph", agent: "Decision Agent", grant: "Funded Grant", patent: "Invention Patent" }
-          : { core: "实验室核心", direction: "核心研究方向", paper: "代表性论文", book: "英文专著", agent: "决策智能体", grant: "国家级项目", patent: "国家发明专利" };
+          ? { core: "Research Group", direction: "Research Direction", paper: "Journal Article", book: "Springer Monograph", agent: "Decision Agent", grant: "Funded Grant", patent: "Invention Patent" }
+          : { core: "课题组核心", direction: "核心研究方向", paper: "代表性论文", book: "英文专著", agent: "决策智能体", grant: "国家级项目", patent: "国家发明专利" };
 
         var insp = document.getElementById(containerId + "-inspector");
         insp.innerHTML =

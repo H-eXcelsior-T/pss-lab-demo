@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>产业链韧性与智能服务实验室 | 北京航空航天大学经济管理学院</title>
-  <meta name="description" content="北京航空航天大学经济管理学院产业链韧性与智能服务实验室（宋文燕教授团队）：聚焦产业链供应链韧性与安全、数智化转型与智能产品服务系统、质量 4.0 与风险智能。" />
-  <meta property="og:title" content="产业链韧性与智能服务实验室 | 北京航空航天大学经济管理学院" />
+  <title>产业链韧性与智能服务课题组 | 北京航空航天大学经济管理学院</title>
+  <meta name="description" content="北京航空航天大学经济管理学院产业链韧性与智能服务课题组（宋文燕教授团队）：聚焦产业链供应链韧性与安全、数智化转型与智能产品服务系统、质量 4.0 与风险智能。" />
+  <meta property="og:title" content="产业链韧性与智能服务课题组 | 北京航空航天大学经济管理学院" />
   <meta property="og:description" content="帮助制造企业看清供应链风险、管好质量、用好 AI。" />
-  <link rel="stylesheet" href="css/style.css?v=6.2" />
+  <link rel="stylesheet" href="css/style.css?v=6.3" />
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -16,9 +16,9 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="data/lab-content.js?v=6.2"></script>
-  <script src="js/main.js?v=6.2"></script>
-  <script src="js/graph.js?v=6.2"></script>
+  <script src="data/lab-content.js?v=6.3"></script>
+  <script src="js/main.js?v=6.3"></script>
+  <script src="js/graph.js?v=6.3"></script>
   <script>
     (function () {
       function renderHome() {
@@ -33,11 +33,11 @@
         // 1. Editorial Hero + Integrated Metrics Ribbon
         var heroHtml =
           '<section class="hero-editorial">' +
-            '<div class="hero-bg" style="background-image:url(\'assets/images/hero-bg.jpg?v=6.2\');"></div>' +
+            '<div class="hero-bg" style="background-image:url(\'assets/images/hero-bg.jpg?v=6.3\');"></div>' +
             '<div class="hero-scrim"></div>' +
             '<div class="hero-stage">' +
               '<div class="container">' +
-                '<div class="hero-kicker">' + esc(m.affiliation) + ' · ' + esc(m.department) + '</div>' +
+                '<div class="hero-kicker">' + esc(m.affiliation) + '</div>' +
                 '<h1 class="hero-h1">' + esc(m.labName) + '</h1>' +
                 '<p class="hero-lead">' + esc(m.heroLead) + '</p>' +
                 '<p class="hero-sub">' + esc(m.heroDesc) + '</p>' +
@@ -89,7 +89,7 @@
                 '<div class="eyebrow">RESEARCH AGENDA</div>' +
                 '<h2 class="display-h2">' + (en ? "Three Core Directions in Complex Industrial Operations" : "核心研究方向与科学问题") + '</h2>' +
                 '<p class="lead-copy">' + (en
-                  ? "Rooted in Management Science & Engineering, our lab bridges rigorous modeling with actionable industrial decision intelligence."
+                  ? "Rooted in Management Science & Engineering, our research group bridges rigorous modeling with actionable industrial decision intelligence."
                   : "立足管理科学与工程学科，围绕高端制造供应链安全、服务化数智转型与质量风险控制开展体系化研究。") + '</p>' +
                 '<div style="margin-top:20px;"><a class="editorial-link" href="research.html">' + (en ? "Explore Research & Grants &rarr;" : "查看研究体系与在研项目 &rarr;") + '</a></div>' +
                 '<div class="crosscut-callout">' +
@@ -112,7 +112,7 @@
                   '<h2 class="display-h2">' + (en ? "Interactive Research Knowledge Graph" : "科研方向、成果与智能体知识图谱") + '</h2>' +
                   '<p class="lead-copy">' + (en
                     ? "Drag nodes, filter clusters, or click any publication, patent, grant, or agent to inspect its connections."
-                    : "动态映射实验室核心方向、代表论文、授权专利、在研项目与智能体系统之间的演化与支撑关系。") + '</p>' +
+                    : "动态映射课题组核心方向、代表论文、授权专利、在研项目与智能体系统之间的演化与支撑关系。") + '</p>' +
                 '</div>' +
                 '<a class="editorial-link" href="research.html">' + (en ? "Full Research View &rarr;" : "全屏研究图谱 &rarr;") + '</a>' +
               '</div>' +
@@ -131,7 +131,7 @@
                   '<div class="eyebrow">DECISION INTELLIGENCE</div>' +
                   '<h2 class="display-h2">' + (en ? "Industrial Decision Agents" : "工业智能决策体系统") + '</h2>' +
                 '</div>' +
-                '<a class="editorial-link" href="agents.html">' + (en ? "All Three Agents &rarr;" : "查看全部智能体 &rarr;") + '</a>' +
+                '<a class="editorial-link" href="agents.html">' + (en ? "Explore All Agents (" + D.agents.length + ") &rarr;" : "查看全部智能体（" + D.agents.length + "） &rarr;") + '</a>' +
               '</div>' +
               '<article class="agent-feature-lead">' +
                 '<div>' +
@@ -234,7 +234,7 @@
                 '<div class="eyebrow">INDUSTRY &amp; EXECUTIVE EDUCATION</div>' +
                 '<h2 class="display-h2">' + (en ? "Partnering With Manufacturing Leaders" : "产学研合作与高管课程体系") + '</h2>' +
                 '<p class="lead-copy">' + (en
-                  ? "From half-day diagnostic seminars to multi-year joint labs—connecting analytical rigor with aerospace, energy, and tech enterprises including Huawei, CAST Fifth Academy, and CGN."
+                  ? "From half-day diagnostic seminars to multi-year joint R&D centers—connecting analytical rigor with aerospace, energy, and tech enterprises including Huawei, CAST Fifth Academy, and CGN."
                   : "围绕联合研发、专项质量/供应链咨询与企业高管内训三类通道，已面向华为、航天五院、中广核等标杆机构开展专题授课与深度交流。") + '</p>' +
                 '<div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;">' +
                   '<a class="btn btn-primary" href="collaboration.html">' + (en ? "Collaboration Pathway &rarr;" : "了解合作路径与联系 &rarr;") + '</a>' +
@@ -258,9 +258,9 @@
           '<section class="band">' +
             '<div class="container split-7-5">' +
               '<div>' +
-                '<div class="eyebrow">LAB DIRECTOR &amp; OPENINGS</div>' +
+                '<div class="eyebrow">PRINCIPAL INVESTIGATOR &amp; OPENINGS</div>' +
                 '<div class="pi-editorial-card" style="margin-top:14px;">' +
-                  '<div class="portrait-photo-wrap"><img class="portrait-photo" src="assets/images/prof-song.jpg?v=6.2" alt="' + esc(en ? f.enName : f.zhName) + '" /></div>' +
+                  '<div class="portrait-photo-wrap"><img class="portrait-photo" src="assets/images/prof-song.jpg?v=6.3" alt="' + esc(en ? f.enName : f.zhName) + '" /></div>' +
                   '<div>' +
                     '<h2 style="margin:0 0 4px;font-family:var(--font-serif);font-size:24px;color:var(--ink-900);">' + esc(en ? f.enName : f.zhName) + ' <span style="font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--teal);">' + esc(en ? f.enTitle : f.zhTitle) + '</span></h2>' +
                     '<p style="margin:10px 0 16px;font-size:14px;color:var(--ink-600);">' + esc(en ? f.enShortBio : f.zhShortBio) + '</p>' +

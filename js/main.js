@@ -132,7 +132,6 @@
               '<div>' +
                 '<h4 class="footer-heading">' + esc(m.labName) + '</h4>' +
                 '<p style="margin:0 0 6px;font-size:13.5px;color:#e2e8f0;font-weight:600;">' + esc(m.affiliation) + '</p>' +
-                '<p style="margin:0 0 6px;font-size:13px;color:#94a3b8;">' + esc(m.department) + '</p>' +
                 '<p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">' + esc(m.address) + '</p>' +
                 '<p style="margin:0;font-size:13px;">Email: <a href="mailto:' + esc(D.meta.email) + '" style="color:#93c5fd;">' + esc(D.meta.email) + '</a></p>' +
               '</div>' +
@@ -140,7 +139,7 @@
                 '<h4 class="footer-heading">' + (en ? "Research" : "研究与成果") + '</h4>' +
                 '<ul class="footer-links">' +
                   '<li><a href="research.html">' + (en ? "Research Directions & Graph" : "核心方向与知识图谱") + '</a></li>' +
-                  '<li><a href="agents.html">' + (en ? "Decision Intelligence Agents" : "三大工业决策智能体") + '</a></li>' +
+                  '<li><a href="agents.html">' + (en ? "Decision Intelligence Agents" : "工业决策智能体系统") + '</a></li>' +
                   '<li><a href="publications.html">' + (en ? "Papers, Monograph & Patents" : "学术论文、专著与专利") + '</a></li>' +
                 '</ul>' +
               '</div>' +
@@ -366,7 +365,7 @@
       e.preventDefault();
       var en = getLang() === "en";
       var topic = (form.querySelector("[name=topic]") || {}).value || "";
-      var subject = en ? "[Lab Inquiry] " + topic : "[实验室联系] " + topic;
+      var subject = en ? "[Research Group Inquiry] " + topic : "[课题组联系] " + topic;
       window.location.href = "mailto:" + emailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildBody());
     });
 
