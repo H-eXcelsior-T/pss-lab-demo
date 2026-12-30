@@ -27,11 +27,13 @@
       .replace(/"/g, "&quot;");
   }
 
-  function buildGraphModel(lang) {
+  function buildGraphModel(lang, isMobile) {
     var D = window.LAB_DATA;
     var en = lang === "en";
-    var cx = 430;
-    var cy = 245;
+    var W = isMobile ? 420 : 860;
+    var H = isMobile ? 540 : 490;
+    var cx = isMobile ? 210 : 430;
+    var cy = isMobile ? 268 : 245;
 
     var nodes = [];
     var edges = [];
@@ -46,7 +48,7 @@
       title: D.meta[lang].labName,
       subtitle: D.meta[lang].affiliation,
       desc: D.meta[lang].heroDesc,
-      r: 34,
+      r: isMobile ? 31 : 34,
       color: "#002d5c",
       stroke: "#0052a3",
       textColor: "#ffffff",
@@ -60,7 +62,11 @@
       linkText: en ? "Group Leader Profile →" : "课题组负责人 →"
     });
 
-    var dirAngles = {
+    var dirAngles = isMobile ? {
+      resilience: (-118 * Math.PI) / 180,
+      "smart-pss": (-38 * Math.PI) / 180,
+      "quality-risk": (92 * Math.PI) / 180
+    } : {
       resilience: (-148 * Math.PI) / 180,
       "smart-pss": (-14 * Math.PI) / 180,
       "quality-risk": (118 * Math.PI) / 180
@@ -79,9 +85,10 @@
     var dirPos = {};
     D.directions.forEach(function (d, idx) {
       var ang = dirAngles[d.id] !== undefined ? dirAngles[d.id] : (idx * 2 * Math.PI) / 3;
-      var dist = 136;
-      var dx = cx + Math.cos(ang) * dist;
-      var dy = cy + Math.sin(ang) * dist * 0.84;
+      var distX = isMobile ? 102 : 136;
+      var distY = isMobile ? 132 : 114;
+      var dx = cx + Math.cos(ang) * distX;
+      var dy = cy + Math.sin(ang) * distY;
       dirPos[d.id] = { x: dx, y: dy, ang: ang };
 
       nodes.push({
@@ -95,7 +102,7 @@
         subtitle: en ? d.enQuestion : d.zhQuestion,
         desc: en ? d.enDesc : d.zhDesc,
         tags: en ? d.enTags : d.zhTags,
-        r: 31,
+        r: isMobile ? 28 : 31,
         color: dirColors[d.id] || "#1d4ed8",
         stroke: "#e2e8f0",
         baseX: dx,
@@ -104,7 +111,7 @@
         y: dy,
         fixedAnchor: true,
         phase: idx * 2.1,
-        amp: 1.8,
+        amp: 1.5,
         link: "research.html#" + d.id,
         linkText: en ? "Direction Details →" : "方向详述 →"
       });
@@ -119,14 +126,14 @@
       });
     });
 
-    // 3. Agents anchored between core & outer orbit
+    // 3. Agents anchored around each cluster
     D.agents.forEach(function (a, idx) {
       var dp = dirPos[a.direction] || { x: cx, y: cy, ang: 0 };
-      var aAng = dp.ang + (idx === 1 ? -0.52 : 0.48);
-      var ax = dp.x + Math.cos(aAng) * 108;
-      var ay = dp.y + Math.sin(aAng) * 86;
-      ax = Math.max(76, Math.min(784, ax));
-      ay = Math.max(54, Math.min(436, ay));
+      var aAng = dp.ang + (idx === 1 ? -0.55 : 0.52);
+      var ax = dp.x + Math.cos(aAng) * (isMobile ? 76 : 108);
+      var ay = dp.y + Math.sin(aAng) * (isMobile ? 74 : 86);
+      ax = Math.max(44, Math.min(W - 44, ax));
+      ay = Math.max(44, Math.min(H - 46, ay));
 
       nodes.push({
         id: "agent-" + a.id,
@@ -137,7 +144,7 @@
         title: en ? a.enName : a.zhName,
         subtitle: en ? a.enPain : a.zhPain,
         desc: en ? a.enDesc : a.zhDesc,
-        r: 20,
+        r: isMobile ? 19 : 20,
         color: "#0052a3",
         stroke: "#002d5c",
         baseX: ax,
@@ -145,7 +152,7 @@
         x: ax,
         y: ay,
         phase: idx * 1.7 + 0.8,
-        amp: 3.2,
+        amp: 2.6,
         link: "agent.html?id=" + a.id,
         linkText: en ? "Open Agent Specs →" : "进入智能体专页 →"
       });
@@ -160,7 +167,7 @@
       });
     });
 
-    // 4. Publications (auto-fan around parent direction!)
+    // 4. Publications (compact core set on mobile so every node stays spacious & crisp!)
     var groupedPubs = {};
     D.publications.forEach(function (p) {
       if (!groupedPubs[p.direction]) groupedPubs[p.direction] = [];
@@ -168,17 +175,17 @@
     });
 
     Object.keys(groupedPubs).forEach(function (dirId) {
-      var list = groupedPubs[dirId];
+      var list = isMobile ? groupedPubs[dirId].slice(0, 3) : groupedPubs[dirId];
       var dp = dirPos[dirId] || { x: cx, y: cy, ang: 0 };
-      var spread = Math.min(1.65, 0.42 * list.length);
+      var spread = Math.min(1.65, (isMobile ? 0.52 : 0.42) * list.length);
       list.forEach(function (p, i) {
         var frac = list.length === 1 ? 0 : (i / (list.length - 1)) - 0.5;
         var ang = dp.ang + frac * spread;
-        var dist = 122 + (i % 2) * 34;
+        var dist = (isMobile ? 86 : 122) + (i % 2) * (isMobile ? 22 : 34);
         var px = dp.x + Math.cos(ang) * dist;
-        var py = dp.y + Math.sin(ang) * dist * 0.86;
-        px = Math.max(66, Math.min(794, px));
-        py = Math.max(46, Math.min(444, py));
+        var py = dp.y + Math.sin(ang) * dist * (isMobile ? 0.92 : 0.86);
+        px = Math.max(44, Math.min(W - 44, px));
+        py = Math.max(38, Math.min(H - 44, py));
 
         nodes.push({
           id: "pub-" + p.id,
@@ -192,7 +199,7 @@
           finding: en ? p.findingsEn[0] : p.findingsZh[0],
           tier: en ? p.tierEn : p.tierZh,
           bibtex: p.bibtex,
-          r: p.featured || p.type === "book" ? 16 : 13,
+          r: p.featured || p.type === "book" ? (isMobile ? 14 : 16) : (isMobile ? 12 : 13),
           color: p.type === "book" ? "#1e4b7a" : "#ffffff",
           stroke: p.type === "book" ? "#002d5c" : "#0052a3",
           baseX: px,
@@ -200,7 +207,7 @@
           x: px,
           y: py,
           phase: i * 1.1 + 0.5,
-          amp: 3.4,
+          amp: 2.8,
           link: "paper.html?id=" + p.id,
           linkText: en ? "Read Paper Summary →" : "阅读论文深度解读 →"
         });
@@ -228,12 +235,12 @@
       });
     });
 
-    // 5. Key Grants & Patents (outer ring accent nodes)
-    D.grants.slice(0, 2).forEach(function (g, i) {
+    // 5. Key Grants & Patents
+    D.grants.slice(0, isMobile ? 1 : 2).forEach(function (g, i) {
       var dp = dirPos[g.direction] || { x: cx, y: cy, ang: 0 };
       var ang = dp.ang - 0.85 - i * 0.28;
-      var gx = Math.max(66, Math.min(794, dp.x + Math.cos(ang) * 118));
-      var gy = Math.max(46, Math.min(444, dp.y + Math.sin(ang) * 96));
+      var gx = Math.max(44, Math.min(W - 44, dp.x + Math.cos(ang) * (isMobile ? 88 : 118)));
+      var gy = Math.max(38, Math.min(H - 44, dp.y + Math.sin(ang) * (isMobile ? 80 : 96)));
 
       nodes.push({
         id: "grant-" + g.id,
@@ -244,7 +251,7 @@
         title: en ? g.enTitle : g.zhTitle,
         subtitle: (en ? g.enLevel : g.zhLevel) + " · " + (en ? (g.enPeriod || g.period) : g.period),
         desc: (en ? "Role: " : "承担角色：") + (en ? g.roleEn : g.roleZh),
-        r: 13,
+        r: 12,
         color: "#e8f1fb",
         stroke: "#3b6ea5",
         baseX: gx,
@@ -252,7 +259,7 @@
         x: gx,
         y: gy,
         phase: i * 2.3 + 1.2,
-        amp: 2.8,
+        amp: 2.2,
         link: "research.html#grants",
         linkText: en ? "All Funded Grants →" : "查看在研项目 →"
       });
@@ -267,11 +274,11 @@
       });
     });
 
-    D.patents.slice(0, 3).forEach(function (pt, i) {
+    D.patents.slice(0, isMobile ? 2 : 3).forEach(function (pt, i) {
       var dp = dirPos[pt.direction] || { x: cx, y: cy, ang: 0 };
-      var ang = dp.ang + 0.92 + i * 0.22;
-      var px = Math.max(66, Math.min(794, dp.x + Math.cos(ang) * 134));
-      var py = Math.max(46, Math.min(444, dp.y + Math.sin(ang) * 104));
+      var ang = dp.ang + 0.92 + i * 0.24;
+      var px = Math.max(44, Math.min(W - 44, dp.x + Math.cos(ang) * (isMobile ? 96 : 134)));
+      var py = Math.max(38, Math.min(H - 44, dp.y + Math.sin(ang) * (isMobile ? 86 : 104)));
 
       nodes.push({
         id: "pat-" + pt.id,
@@ -282,7 +289,7 @@
         title: en ? pt.enTitle : pt.zhTitle,
         subtitle: pt.id + " · " + pt.date,
         desc: (en ? "Inventors: " : "发明人：") + (en ? pt.inventorsEn : pt.inventorsZh),
-        r: 12,
+        r: 11,
         color: "#f1f5f9",
         stroke: "#64748b",
         baseX: px,
@@ -290,7 +297,7 @@
         x: px,
         y: py,
         phase: i * 1.9 + 0.4,
-        amp: 2.6,
+        amp: 2.2,
         link: "publications.html?type=patent",
         linkText: en ? "All Patents →" : "全部授权专利 →"
       });
@@ -305,8 +312,14 @@
       });
     });
 
-    // 6. Deterministic collision-repulsion pass so satellite nodes never overlap (even when new papers/patents are added!)
-    for (var iter = 0; iter < 140; iter++) {
+    // 6. Deterministic collision-repulsion pass
+    var padX = isMobile ? 46 : 66;
+    var padTop = isMobile ? 36 : 42;
+    var padBot = isMobile ? 46 : 56;
+    var minGap = isMobile ? 30 : 38;
+    var maxOrbit = isMobile ? 128 : 175;
+
+    for (var iter = 0; iter < 150; iter++) {
       for (var i = 0; i < nodes.length; i++) {
         for (var j = i + 1; j < nodes.length; j++) {
           var a = nodes[i];
@@ -314,7 +327,7 @@
           var dx = b.baseX - a.baseX;
           var dy = b.baseY - a.baseY;
           var d = Math.hypot(dx, dy) || 0.1;
-          var minD = a.r + b.r + 38;
+          var minD = a.r + b.r + minGap;
           if (d < minD) {
             var push = (minD - d) * 0.52;
             var ux = dx / d;
@@ -338,25 +351,24 @@
       }
       nodes.forEach(function (n) {
         if (n.kind === "core" || n.fixedAnchor) return;
-        // Soft spring pull toward parent direction cluster so nodes don't fly off
         var dp = dirPos[n.cluster];
         if (dp) {
           var toX = dp.x - n.baseX;
           var toY = dp.y - n.baseY;
           var dd = Math.hypot(toX, toY) || 1;
-          if (dd > 175) {
-            n.baseX += (toX / dd) * (dd - 175) * 0.08;
-            n.baseY += (toY / dd) * (dd - 175) * 0.08;
+          if (dd > maxOrbit) {
+            n.baseX += (toX / dd) * (dd - maxOrbit) * 0.08;
+            n.baseY += (toY / dd) * (dd - maxOrbit) * 0.08;
           }
         }
-        n.baseX = Math.max(66, Math.min(794, n.baseX));
-        n.baseY = Math.max(42, Math.min(434, n.baseY));
+        n.baseX = Math.max(padX, Math.min(W - padX, n.baseX));
+        n.baseY = Math.max(padTop, Math.min(H - padBot, n.baseY));
         n.x = n.baseX;
         n.y = n.baseY;
       });
     }
 
-    return { nodes: nodes, edges: edges };
+    return { nodes: nodes, edges: edges, W: W, H: H, cx: cx, cy: cy, isMobile: isMobile };
   }
 
   function mountKnowledgeGraph(containerId) {
@@ -368,6 +380,8 @@
       selectedId: "pub-ejor-2025-hidden-critical-elements",
       hoveredId: null,
       dragging: null,
+      mobileListMode: false,
+      lastIsMobile: window.innerWidth <= 768,
       rafId: null,
       startTime: performance.now(),
       model: null
@@ -384,7 +398,9 @@
       cleanup();
       var lang = window.LabApp.getLang();
       var en = lang === "en";
-      var model = buildGraphModel(lang);
+      var isMobile = window.innerWidth <= 768;
+      state.lastIsMobile = isMobile;
+      var model = buildGraphModel(lang, isMobile);
       state.model = model;
 
       var nodeById = {};
@@ -409,14 +425,17 @@
 
       root.innerHTML =
         '<div class="graph-studio-shell">' +
-          '<div class="graph-stage-card">' +
+          '<div class="graph-stage-card ' + (state.mobileListMode ? "mobile-list-mode" : "") + '" id="' + containerId + '-stage">' +
             '<div class="graph-toolbar">' +
               '<div class="graph-filters">' +
                 filters.map(function (f) {
                   return '<button type="button" class="graph-chip ' + (state.filter === f.id ? "active" : "") + '" data-kg-filter="' + f.id + '">' + esc(f.label) + '</button>';
                 }).join("") +
               '</div>' +
-              '<button type="button" class="graph-chip" data-kg-reset="1">' + (en ? "Reset Layout" : "重置节点") + '</button>' +
+              '<div style="display:flex;gap:6px;flex-shrink:0;">' +
+                '<button type="button" class="graph-chip graph-mode-btn" data-kg-mode="1">' + (state.mobileListMode ? (en ? "Graph View" : "图谱视图") : (en ? "List View" : "列表视图")) + '</button>' +
+                '<button type="button" class="graph-chip" data-kg-reset="1">' + (en ? "Reset" : "重置") + '</button>' +
+              '</div>' +
             '</div>' +
             '<div class="graph-canvas-wrap" id="' + containerId + '-canvas"></div>' +
             '<div class="graph-mobile-list" id="' + containerId + '-mobile"></div>' +
@@ -463,9 +482,19 @@
         });
       }
 
+      var modeBtn = root.querySelector("[data-kg-mode]");
+      if (modeBtn) {
+        modeBtn.addEventListener("click", function () {
+          state.mobileListMode = !state.mobileListMode;
+          var stageCard = document.getElementById(containerId + "-stage");
+          if (stageCard) stageCard.classList.toggle("mobile-list-mode", state.mobileListMode);
+          modeBtn.textContent = state.mobileListMode ? (en ? "Graph View" : "图谱视图") : (en ? "List View" : "列表视图");
+        });
+      }
+
       // Build SVG
       var canvasWrap = document.getElementById(containerId + "-canvas");
-      var svg = el("svg", { viewBox: "0 0 860 490", role: "group", "aria-label": en ? "Interactive Research Knowledge Graph" : "交互式科研知识图谱" });
+      var svg = el("svg", { viewBox: "0 0 " + model.W + " " + model.H, role: "group", "aria-label": en ? "Interactive Research Knowledge Graph" : "交互式科研知识图谱" });
 
       var defs = el("defs");
       var glow = el("filter", { id: containerId + "-glow", x: "-40%", y: "-40%", width: "180%", height: "180%" });
@@ -479,9 +508,9 @@
 
       // Subtle architectural orbital rings on bright academic canvas
       var guideG = el("g", { opacity: "0.45" });
-      [135, 235].forEach(function (rad) {
+      (model.isMobile ? [108, 186] : [135, 235]).forEach(function (rad) {
         guideG.appendChild(el("circle", {
-          cx: "430", cy: "245", r: String(rad),
+          cx: String(model.cx), cy: String(model.cy), r: String(rad),
           fill: "none", stroke: "#d4e2f2", "stroke-width": "1", "stroke-dasharray": "4 6"
         }));
       });
@@ -591,8 +620,8 @@
           if (Math.hypot(pt.x - state.dragging.startX, pt.y - state.dragging.startY) > 3) {
             state.dragging.moved = true;
           }
-          nd.x = Math.max(44, Math.min(816, pt.x));
-          nd.y = Math.max(38, Math.min(452, pt.y));
+          nd.x = Math.max(36, Math.min(model.W - 36, pt.x));
+          nd.y = Math.max(36, Math.min(model.H - 36, pt.y));
           nd.baseX = nd.x;
           nd.baseY = nd.y;
         });
@@ -633,8 +662,8 @@
       function clientToSvg(svgEl, cxPx, cyPx) {
         var rect = svgEl.getBoundingClientRect();
         return {
-          x: ((cxPx - rect.left) / (rect.width || 1)) * 860,
-          y: ((cyPx - rect.top) / (rect.height || 1)) * 490
+          x: ((cxPx - rect.left) / (rect.width || 1)) * model.W,
+          y: ((cyPx - rect.top) / (rect.height || 1)) * model.H
         };
       }
 
@@ -786,6 +815,10 @@
 
     render();
     document.addEventListener("lab:langchange", render);
+    window.addEventListener("resize", function () {
+      var nowMob = window.innerWidth <= 768;
+      if (nowMob !== state.lastIsMobile) render();
+    });
   }
 
   window.LabGraph = {
