@@ -55,7 +55,7 @@ html {
 
 body {
   margin: 0;
-  padding: 0;
+  padding: 72px 0 0;
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.7;
@@ -64,6 +64,12 @@ body {
   overflow-x: clip;
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
+}
+
+section[id],
+article[id],
+div[id] {
+  scroll-margin-top: 88px;
 }
 
 a {
@@ -88,15 +94,21 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   1. Clean Pure-White Header
+   1. Frozen Fixed Pure-White Header (Always accessible while scrolling)
    ========================================================================== */
-.site-header {
-  position: sticky;
+#site-header-mount {
+  position: fixed;
   top: 0;
-  z-index: 120;
+  left: 0;
+  right: 0;
+  z-index: 160;
+}
+
+.site-header {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line-subtle);
+  box-shadow: 0 2px 12px rgba(0, 45, 92, 0.05);
 }
 
 .header-inner {
@@ -297,7 +309,14 @@ button, input, select, textarea {
 .hero-stage {
   position: relative;
   z-index: 2;
-  padding: 88px 0 74px;
+  min-height: 560px;
+  padding: 72px 0 68px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-stage > .container {
+  width: 100%;
 }
 
 .hero-kicker {
@@ -1329,6 +1348,9 @@ button, input, select, textarea {
 }
 
 @media (max-width: 768px) {
+  body {
+    padding-top: 62px;
+  }
   .container {
     padding: 0 16px;
   }
@@ -1343,7 +1365,8 @@ button, input, select, textarea {
     display: none;
   }
   .hero-stage {
-    padding: 52px 0 42px;
+    min-height: 410px;
+    padding: 46px 0 40px;
   }
   .band {
     padding: 48px 0;
