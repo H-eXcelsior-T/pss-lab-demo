@@ -1,7 +1,7 @@
-# 产业链韧性与智能服务课题组官网
+# 韧性系统与智能决策课题组（RSID）官网
 
 - **所属单位**：北京航空航天大学经济管理学院
-- **英文名称**：Resilient Supply Chain & Smart Service Research Group
+- **英文名称**：Resilient Systems & Intelligent Decisions (RSID) Research Group
 - **技术架构**：纯静态 HTML + CSS + JS，单套网址支持一键实时中英文切换（并支持 `?lang=en` 直达英文视图）
 
 ---

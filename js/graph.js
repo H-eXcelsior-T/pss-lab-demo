@@ -41,7 +41,7 @@
       id: "core",
       kind: "core",
       cluster: "all",
-      label: en ? "Research Group" : "课题组核心",
+      label: en ? "RSID Core" : "RSID 课题组",
       sublabel: en ? "Beihang SEM" : "北航经管",
       title: D.meta[lang].labName,
       subtitle: D.meta[lang].affiliation,

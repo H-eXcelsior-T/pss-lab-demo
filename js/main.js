@@ -48,10 +48,11 @@
   function brandSVG() {
     return (
       '<svg class="brand-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<rect x="2" y="2" width="36" height="36" rx="6" fill="#003d79"/>' +
-        '<path d="M11 28V12h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2.1-1.2 3.6-3.2 4.2l3.8 7.3h-3.6l-3.3-6.6h-3V28H11zm3.2-9.2h3.7c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1h-3.7v4.2z" fill="#ffffff"/>' +
-        '<circle cx="29.5" cy="14" r="3" fill="#60a5fa"/>' +
-        '<path d="M26 28c1.9 0 4.5-.8 4.5-3.4 0-1.9-1.5-2.7-3.4-3.2l-1.4-.4" fill="none" stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="#003d79"/>' +
+        '<rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>' +
+        '<text x="20" y="19.5" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" letter-spacing="0.8" font-family="system-ui,-apple-system,sans-serif">RS</text>' +
+        '<line x1="10" y1="22.5" x2="30" y2="22.5" stroke="#60a5fa" stroke-width="1.2"/>' +
+        '<text x="20" y="32" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-weight="700" letter-spacing="1.4" font-family="system-ui,-apple-system,sans-serif">ID</text>' +
       '</svg>'
     );
   }
@@ -88,7 +89,7 @@
             '<a class="brand-wrap" href="index.html">' +
               brandSVG() +
               '<div class="brand-text">' +
-                '<span class="brand-name">' + esc(m.labName) + '</span>' +
+                '<span class="brand-name">' + esc(m.shortName) + '</span>' +
                 '<span class="brand-sub">' + esc(m.affiliation) + '</span>' +
               '</div>' +
             '</a>' +
@@ -365,7 +366,7 @@
       e.preventDefault();
       var en = getLang() === "en";
       var topic = (form.querySelector("[name=topic]") || {}).value || "";
-      var subject = en ? "[Research Group Inquiry] " + topic : "[课题组联系] " + topic;
+      var subject = en ? "[RSID Inquiry] " + topic : "[RSID 课题组联系] " + topic;
       window.location.href = "mailto:" + emailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildBody());
     });
 
