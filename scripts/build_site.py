@@ -6,6 +6,7 @@ Generates pure static, SEO-indexed, zero-dependency HTML pages for:
   - English mirror (./en/*.html, ./en/papers/*.html)
 Run: python scripts/build_site.py
 """
+import hashlib
 import html
 import json
 import os
@@ -13,6 +14,18 @@ import sys
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE_DIR, "data"))
+
+
+def compute_asset_version():
+    h = hashlib.sha256()
+    for rel_asset in ("css/style.css", "js/main.js"):
+        ap = os.path.join(BASE_DIR, rel_asset.replace("/", os.sep))
+        if os.path.exists(ap):
+            h.update(open(ap, "rb").read())
+    return h.hexdigest()[:10]
+
+
+ASSET_VER = compute_asset_version()
 
 from lab_data import (
     AGENTS,
@@ -254,7 +267,7 @@ def render_shell(rel_path, lang, active_id, title, description, body_html, extra
   <link rel="alternate" hreflang="zh-CN" href="{esc(zh_alt)}" />
   <link rel="alternate" hreflang="en" href="{esc(en_alt)}" />
   {extra_head}
-  <link rel="stylesheet" href="{esc(prefix)}css/style.css" />
+  <link rel="stylesheet" href="{esc(prefix)}css/style.css?v={ASSET_VER}" />
 </head>
 <body>
   <header class="site-header">
@@ -287,7 +300,7 @@ def render_shell(rel_path, lang, active_id, title, description, body_html, extra
   </main>
 
 {footer_html}
-  <script src="{esc(prefix)}js/main.js"></script>
+  <script src="{esc(prefix)}js/main.js?v={ASSET_VER}"></script>
   {extra_scripts}
 </body>
 </html>
