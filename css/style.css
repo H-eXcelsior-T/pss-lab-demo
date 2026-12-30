@@ -1,26 +1,39 @@
 /* ==========================================================================
-   产业链韧性与智能服务实验室 · Editorial Asymmetric Design System (v6.0)
-   Resilient Supply Chain & Smart Service Lab · Beihang University SEM
-   Typography-led, asymmetric editorial layouts inspired by top research labs
+   产业链韧性与智能服务实验室 · Beihang Blue Monochromatic Editorial System (v6.1)
+   Palette logic: Airy pure white + whisper-light slate surfaces anchored by
+   a single authoritative Beihang Blue family (#002a5c / #003d79 / #005bb5 / #edf4fc)
    ========================================================================== */
 
 :root {
-  --ink-900: #0c1829;
-  --ink-800: #16263d;
-  --ink-600: #3a4a61;
-  --ink-500: #5c6c82;
-  --ink-400: #8796ab;
+  /* Beihang Blue Monochromatic Brand Ramp */
+  --buaa-950: #001f42;
+  --buaa-900: #002d5c;
+  --buaa-800: #003d79;   /* Official Beihang Blue Primary */
+  --buaa-700: #0052a3;   /* Interactive Hover / Secondary Accent */
+  --buaa-600: #1a6cc4;   /* Highlight / Links */
+  --buaa-200: #c8dcf2;   /* Soft Accent Border */
+  --buaa-100: #e8f1fb;   /* Soft Accent Pill / Tint */
+  --buaa-50:  #f4f8fd;   /* Whisper Blue Feature Surface */
 
-  --navy: #0f2c59;
-  --navy-deep: #091b38;
-  --teal: #145369;
-  --bronze: #9a441e;
-  --ivory: #f8f6f2;
-  --surface-tint: #f3f6fa;
+  /* Neutral Editorial Inks & Surfaces */
+  --ink-900: #111827;
+  --ink-800: #1f2937;
+  --ink-600: #374151;
+  --ink-500: #5c6b7f;
+  --ink-400: #8796aa;
+
   --white: #ffffff;
+  --bg-subtle: #f8fafc;
+  --line-subtle: #e5ebf3;
+  --line-strong: #cdd7e5;
 
-  --line-subtle: #e4e9f0;
-  --line-strong: #c8d3e0;
+  /* Compatibility aliases */
+  --navy: var(--buaa-800);
+  --navy-deep: var(--buaa-900);
+  --teal: var(--buaa-700);
+  --bronze: var(--buaa-800);
+  --ivory: var(--buaa-50);
+  --surface-tint: var(--bg-subtle);
 
   --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -75,13 +88,13 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   1. Header & Responsive Navigation (Zero overflow 375px – 1920px)
+   1. Clean Pure-White Header
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 120;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line-subtle);
 }
@@ -91,7 +104,7 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 74px;
+  min-height: 72px;
 }
 
 .brand-wrap {
@@ -103,8 +116,8 @@ button, input, select, textarea {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   display: block;
 }
@@ -118,7 +131,7 @@ button, input, select, textarea {
 .brand-name {
   font-size: 15.5px;
   font-weight: 700;
-  color: var(--ink-900);
+  color: var(--buaa-900);
   letter-spacing: -0.01em;
   line-height: 1.25;
   white-space: nowrap;
@@ -152,12 +165,12 @@ button, input, select, textarea {
 }
 
 .nav-link:hover {
-  color: var(--navy);
-  background: var(--surface-tint);
+  color: var(--buaa-800);
+  background: var(--buaa-50);
 }
 
 .nav-link.active {
-  color: var(--navy);
+  color: var(--buaa-800);
   font-weight: 700;
   position: relative;
 }
@@ -169,7 +182,7 @@ button, input, select, textarea {
   right: 12px;
   bottom: 2px;
   height: 2px;
-  background: var(--bronze);
+  background: var(--buaa-800);
 }
 
 .header-actions {
@@ -184,7 +197,7 @@ button, input, select, textarea {
   border-radius: 4px;
   border: 1px solid var(--line-strong);
   background: var(--white);
-  color: var(--ink-900);
+  color: var(--buaa-900);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -193,14 +206,14 @@ button, input, select, textarea {
 }
 
 .lang-btn:hover {
-  border-color: var(--navy);
-  background: var(--surface-tint);
+  border-color: var(--buaa-800);
+  background: var(--buaa-50);
 }
 
 .nav-cta {
-  padding: 7px 15px;
+  padding: 7px 16px;
   border-radius: 4px;
-  background: var(--navy);
+  background: var(--buaa-800);
   color: var(--white);
   font-size: 13.5px;
   font-weight: 600;
@@ -209,7 +222,7 @@ button, input, select, textarea {
 }
 
 .nav-cta:hover {
-  background: var(--navy-deep);
+  background: var(--buaa-900);
 }
 
 .mobile-menu-btn {
@@ -221,7 +234,7 @@ button, input, select, textarea {
   border-radius: 4px;
   border: 1px solid var(--line-strong);
   background: var(--white);
-  color: var(--ink-900);
+  color: var(--buaa-900);
   font-size: 18px;
   cursor: pointer;
   flex-shrink: 0;
@@ -254,12 +267,12 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   2. Editorial Hero + Integrated Architectural Metrics Bar
+   2. Beihang Blue Gradient Hero + Crisp White Architectural Metrics Strip
    ========================================================================== */
 .hero-editorial {
   position: relative;
   width: 100%;
-  background: var(--navy-deep);
+  background: var(--buaa-900);
   color: var(--white);
   overflow: hidden;
 }
@@ -269,7 +282,6 @@ button, input, select, textarea {
   inset: 0;
   background-size: cover;
   background-position: 74% 46%;
-  transform: scale(1.01);
   z-index: 0;
 }
 
@@ -277,39 +289,39 @@ button, input, select, textarea {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(100deg, rgba(9, 27, 56, 0.96) 0%, rgba(15, 44, 89, 0.88) 44%, rgba(15, 44, 89, 0.48) 76%, rgba(9, 27, 56, 0.28) 100%),
-    linear-gradient(180deg, rgba(9, 27, 56, 0.1) 0%, rgba(9, 27, 56, 0.58) 100%);
+    linear-gradient(96deg, rgba(0, 42, 92, 0.96) 0%, rgba(0, 61, 121, 0.88) 42%, rgba(0, 61, 121, 0.45) 75%, rgba(0, 42, 92, 0.16) 100%),
+    linear-gradient(180deg, rgba(0, 31, 66, 0.18) 0%, rgba(0, 31, 66, 0.42) 100%);
   z-index: 1;
 }
 
 .hero-stage {
   position: relative;
   z-index: 2;
-  padding: 86px 0 64px;
+  padding: 88px 0 74px;
 }
 
 .hero-kicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: #cbd5e1;
-  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(232, 241, 251, 0.9);
+  margin-bottom: 16px;
 }
 
 .hero-kicker::before {
   content: "";
-  width: 24px;
-  height: 2px;
-  background: #d97745;
+  width: 22px;
+  height: 1.5px;
+  background: #8ab8e6;
 }
 
 .hero-h1 {
-  margin: 0 0 18px;
+  margin: 0 0 16px;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 3.8vw, 50px);
+  font-size: clamp(30px, 3.8vw, 48px);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.015em;
@@ -318,18 +330,18 @@ button, input, select, textarea {
 }
 
 .hero-lead {
-  margin: 0 0 14px;
-  font-size: clamp(17px, 1.8vw, 22px);
+  margin: 0 0 12px;
+  font-size: clamp(17px, 1.75vw, 21px);
   font-weight: 500;
-  color: #e2efff;
+  color: #e8f1fb;
   line-height: 1.5;
   max-width: 680px;
 }
 
 .hero-sub {
   margin: 0 0 32px;
-  font-size: 15px;
-  color: rgba(226, 232, 240, 0.85);
+  font-size: 14.5px;
+  color: rgba(232, 241, 251, 0.84);
   max-width: 620px;
   line-height: 1.75;
 }
@@ -344,17 +356,17 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 26px;
-  border-radius: 3px;
+  padding: 11px 24px;
+  border-radius: 4px;
   background: var(--white);
-  color: var(--navy-deep);
+  color: var(--buaa-800);
   font-size: 14.5px;
   font-weight: 700;
   transition: transform 0.2s var(--ease), background 0.2s ease;
 }
 
 .btn-hero-primary:hover {
-  background: #eef4fb;
+  background: var(--buaa-50);
   transform: translateY(-1px);
 }
 
@@ -362,10 +374,10 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 26px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.38);
+  padding: 11px 24px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   color: var(--white);
   font-size: 14.5px;
   font-weight: 600;
@@ -374,16 +386,15 @@ button, input, select, textarea {
 }
 
 .btn-hero-outline:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.2);
 }
 
-/* Integrated Metrics Hairline Ribbon */
+/* Crisp Pure-White Metrics Ribbon Directly Below Hero (Restrained Single-Hue) */
 .metrics-ribbon {
   position: relative;
   z-index: 2;
-  background: rgba(9, 27, 56, 0.72);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--white);
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .metrics-grid {
@@ -392,11 +403,11 @@ button, input, select, textarea {
 }
 
 .metric-cell {
-  padding: 20px 22px;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 24px 22px;
+  border-right: 1px solid var(--line-subtle);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   transition: background 0.2s ease;
 }
 
@@ -409,50 +420,50 @@ button, input, select, textarea {
 }
 
 .metric-cell:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--buaa-50);
 }
 
 .metric-num {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
-  color: var(--white);
+  color: var(--buaa-800);
   line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .metric-title {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
-  color: #dbeafe;
+  color: var(--ink-900);
 }
 
 .metric-note {
-  font-size: 11.5px;
-  color: rgba(203, 213, 225, 0.78);
+  font-size: 12px;
+  color: var(--ink-500);
 }
 
 /* ==========================================================================
-   3. Section Cadence, Hairline Typography & Buttons
+   3. Section Cadence, Single-Hue Typography & Buttons
    ========================================================================== */
 .band {
-  padding: 76px 0;
+  padding: 72px 0;
+  background: var(--white);
 }
 
-.band-ivory {
-  background: var(--ivory);
-  border-top: 1px solid #e9e4da;
-  border-bottom: 1px solid #e9e4da;
-}
-
+.band-ivory,
 .band-tint {
-  background: var(--surface-tint);
+  background: var(--bg-subtle);
   border-top: 1px solid var(--line-subtle);
   border-bottom: 1px solid var(--line-subtle);
 }
 
+/* Restrained Soft Beihang-Blue Architectural Band (No heavy black blocks mid-page) */
 .band-dark {
-  background: var(--navy-deep);
-  color: var(--white);
+  background: var(--buaa-50);
+  color: var(--ink-800);
+  border-top: 1px solid var(--buaa-200);
+  border-bottom: 1px solid var(--buaa-200);
 }
 
 .eyebrow {
@@ -461,9 +472,9 @@ button, input, select, textarea {
   gap: 8px;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--bronze);
+  color: var(--buaa-700);
   margin-bottom: 10px;
 }
 
@@ -471,29 +482,17 @@ button, input, select, textarea {
   content: "";
   width: 18px;
   height: 1.5px;
-  background: var(--bronze);
-}
-
-.band-dark .eyebrow {
-  color: #e69d73;
-}
-
-.band-dark .eyebrow::before {
-  background: #e69d73;
+  background: var(--buaa-700);
 }
 
 .display-h2 {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(24px, 2.4vw, 34px);
+  font-size: clamp(24px, 2.3vw, 32px);
   font-weight: 700;
-  color: var(--ink-900);
-  line-height: 1.25;
+  color: var(--buaa-900);
+  line-height: 1.28;
   letter-spacing: -0.015em;
-}
-
-.band-dark .display-h2 {
-  color: var(--white);
 }
 
 .lead-copy {
@@ -503,16 +502,12 @@ button, input, select, textarea {
   max-width: 660px;
 }
 
-.band-dark .lead-copy {
-  color: #cbd5e1;
-}
-
 .section-bar {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .editorial-link {
@@ -521,8 +516,8 @@ button, input, select, textarea {
   gap: 6px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--navy);
-  border-bottom: 1.5px solid var(--navy);
+  color: var(--buaa-800);
+  border-bottom: 1.5px solid var(--buaa-200);
   padding-bottom: 3px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -530,13 +525,8 @@ button, input, select, textarea {
 }
 
 .editorial-link:hover {
-  color: var(--bronze);
-  border-color: var(--bronze);
-}
-
-.band-dark .editorial-link {
-  color: #e2efff;
-  border-color: rgba(226, 239, 255, 0.55);
+  color: var(--buaa-700);
+  border-color: var(--buaa-700);
 }
 
 .btn {
@@ -545,7 +535,7 @@ button, input, select, textarea {
   justify-content: center;
   gap: 6px;
   padding: 9px 18px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
@@ -554,23 +544,23 @@ button, input, select, textarea {
 }
 
 .btn-primary {
-  background: var(--navy);
+  background: var(--buaa-800);
   color: var(--white);
 }
 
 .btn-primary:hover {
-  background: var(--navy-deep);
+  background: var(--buaa-900);
 }
 
 .btn-secondary {
   background: var(--white);
-  color: var(--ink-900);
+  color: var(--buaa-900);
   border-color: var(--line-strong);
 }
 
 .btn-secondary:hover {
-  border-color: var(--navy);
-  background: var(--surface-tint);
+  border-color: var(--buaa-800);
+  background: var(--buaa-50);
 }
 
 .btn-sm {
@@ -589,30 +579,30 @@ button, input, select, textarea {
   align-items: center;
   padding: 3px 9px;
   font-size: 11.5px;
-  font-weight: 600;
-  border-radius: 2px;
-  background: var(--surface-tint);
+  font-weight: 500;
+  border-radius: 3px;
+  background: var(--bg-subtle);
   color: var(--ink-600);
   border: 1px solid var(--line-subtle);
 }
 
 .tag-tier {
-  background: var(--navy);
+  background: var(--buaa-800);
   color: var(--white);
-  border-color: var(--navy);
+  border-color: var(--buaa-800);
+  font-weight: 600;
 }
 
 .tag-bronze {
-  background: #fdf2ec;
-  color: var(--bronze);
-  border-color: #f3d2bf;
+  background: var(--buaa-100);
+  color: var(--buaa-800);
+  border-color: var(--buaa-200);
+  font-weight: 600;
 }
 
 /* ==========================================================================
-   4. Asymmetric Layout Primitives (Breaks Monotonous 3-Col AI Cards)
+   4. Asymmetric Editorial Primitives (Monochromatic Beihang Blue Discipline)
    ========================================================================== */
-
-/* Pattern A: 5 : 7 Asymmetric Split (Directions Index) */
 .split-5-7 {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -630,64 +620,69 @@ button, input, select, textarea {
 .split-6-6 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 28px;
 }
 
 .crosscut-callout {
   margin-top: 28px;
   padding: 22px 24px;
-  background: var(--navy-deep);
-  color: var(--white);
-  border-left: 4px solid var(--bronze);
+  background: var(--buaa-50);
+  color: var(--ink-800);
+  border: 1px solid var(--buaa-200);
+  border-left: 3px solid var(--buaa-800);
 }
 
 .crosscut-callout h3 {
   margin: 0 0 8px;
   font-size: 16px;
-  color: var(--white);
+  color: var(--buaa-900);
 }
 
 .crosscut-callout p {
   margin: 0 0 14px;
   font-size: 13.5px;
-  color: #cbd5e1;
+  color: var(--ink-600);
   line-height: 1.7;
 }
 
-/* Numbered Editorial Index Rows (NO boxy cards) */
+.crosscut-callout .editorial-link {
+  color: var(--buaa-800) !important;
+  border-color: var(--buaa-800) !important;
+}
+
+/* Numbered Hairline Research Index */
 .editorial-index {
-  border-top: 1.5px solid var(--ink-900);
+  border-top: 1.5px solid var(--buaa-800);
 }
 
 .editorial-row {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr);
   gap: 20px;
   padding: 26px 0;
-  border-bottom: 1px solid var(--line-strong);
-  transition: background 0.2s ease;
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .editorial-num {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
-  color: var(--bronze);
-  line-height: 1.1;
+  color: var(--buaa-700);
+  line-height: 1.15;
 }
 
 .editorial-row h3 {
   margin: 0 0 8px;
-  font-size: 20px;
-  color: var(--ink-900);
-  line-height: 1.3;
+  font-size: 19.5px;
+  color: var(--buaa-900);
+  line-height: 1.35;
 }
 
 .editorial-q {
   margin: 0 0 10px;
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--teal);
+  color: var(--buaa-700);
 }
 
 .editorial-meta-links {
@@ -700,23 +695,23 @@ button, input, select, textarea {
 }
 
 .editorial-meta-links a {
-  color: var(--navy);
+  color: var(--buaa-800);
 }
 
 .editorial-meta-links a:hover {
-  color: var(--bronze);
+  color: var(--buaa-600);
   text-decoration: underline;
 }
 
-/* Pattern B: 1 + 2 Bento Feature Layout (Agents Showcase) */
+/* 1 + 2 Asymmetric Bento Agents Showcase */
 .agent-feature-lead {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: 36px;
   align-items: center;
   background: var(--white);
   border: 1px solid var(--line-subtle);
-  border-left: 4px solid var(--navy);
+  border-top: 2.5px solid var(--buaa-800);
   padding: 32px;
   margin-bottom: 24px;
 }
@@ -737,28 +732,38 @@ button, input, select, textarea {
 }
 
 .agent-schematic {
-  background: var(--surface-tint);
+  background: var(--buaa-50);
   border: 1px solid var(--line-subtle);
   padding: 14px;
 }
 
-/* Pattern C: Publications Spotlight + Academic Reading List */
+/* Publications Feature Panel + Academic Reading List */
 .pub-spotlight-box {
-  background: var(--navy-deep);
-  color: var(--white);
-  padding: 32px;
+  background: var(--buaa-50);
+  color: var(--ink-800);
+  border: 1px solid var(--buaa-200);
+  border-top: 3px solid var(--buaa-800);
+  padding: 30px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-.pub-spotlight-box .tag-tier {
-  background: var(--bronze);
-  border-color: var(--bronze);
+.pub-spotlight-box h3,
+.pub-spotlight-box h3 a {
+  color: var(--buaa-900) !important;
+}
+
+.pub-spotlight-box .pub-sp-authors {
+  color: var(--ink-500) !important;
+}
+
+.pub-spotlight-box .pub-sp-finding {
+  color: var(--ink-600) !important;
 }
 
 .pub-reading-list {
-  border-top: 1.5px solid var(--ink-900);
+  border-top: 1.5px solid var(--buaa-800);
 }
 
 .pub-reading-row {
@@ -778,83 +783,74 @@ button, input, select, textarea {
 }
 
 .pub-reading-row h3 a:hover {
-  color: var(--teal);
+  color: var(--buaa-700);
 }
 
-/* Pattern D: Dark Architectural Collaboration Band */
+/* Clean Architectural 4-Stage Ladder (Light Beihang Blue Grid) */
 .ladder-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--buaa-200);
+  border: 1px solid var(--buaa-200);
 }
 
 .ladder-cell {
-  background: var(--navy-deep);
+  background: var(--white);
   padding: 24px 26px;
 }
 
 .ladder-cell-num {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: #e69d73;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--buaa-700);
+  letter-spacing: 0.06em;
   margin-bottom: 8px;
 }
 
 .ladder-cell h3 {
   margin: 0 0 8px;
   font-size: 17px;
-  color: var(--white);
+  color: var(--buaa-900);
 }
 
 .ladder-cell p {
   margin: 0;
   font-size: 13.5px;
-  color: #cbd5e1;
+  color: var(--ink-600);
   line-height: 1.65;
 }
 
-/* Pattern E: PI Portrait Monogram & Minimal News Ledger */
+/* Real Portrait Photo & Minimal News Ledger */
 .pi-editorial-card {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr);
-  gap: 26px;
+  grid-template-columns: 142px minmax(0, 1fr);
+  gap: 28px;
   align-items: start;
   padding-right: 16px;
 }
 
-.portrait-monogram {
-  width: 128px;
-  height: 160px;
-  background: linear-gradient(145deg, var(--navy) 0%, var(--teal) 100%);
-  color: var(--white);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  position: relative;
-  border-bottom: 4px solid var(--bronze);
+.portrait-photo-wrap {
+  width: 142px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-subtle);
+  box-shadow: 0 4px 14px rgba(0, 45, 92, 0.08);
 }
 
-.portrait-monogram span {
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.portrait-monogram small {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.8);
-  margin-top: 6px;
-  letter-spacing: 0.08em;
+.portrait-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .news-ledger {
-  border-top: 1.5px solid var(--ink-900);
+  border-top: 1.5px solid var(--buaa-800);
 }
 
 .news-ledger-row {
@@ -878,7 +874,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   5. Live Animated Knowledge Graph Studio (Desktop Physics + Mobile List)
+   5. Bright Academic Animated Knowledge Graph Studio (Beihang Blue Family)
    ========================================================================== */
 .graph-studio-shell {
   display: grid;
@@ -888,20 +884,20 @@ button, input, select, textarea {
 }
 
 .graph-stage-card {
-  background: #081427;
-  color: var(--white);
+  background: var(--white);
+  color: var(--ink-900);
   border-radius: 4px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  border: 1px solid #162d4d;
+  border: 1px solid var(--line-strong);
   min-width: 0;
 }
 
 .graph-toolbar {
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--line-subtle);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -917,10 +913,10 @@ button, input, select, textarea {
 
 .graph-chip {
   padding: 4px 10px;
-  border-radius: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
+  border-radius: 3px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  color: var(--ink-600);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -928,13 +924,13 @@ button, input, select, textarea {
 }
 
 .graph-chip:hover {
-  border-color: rgba(255, 255, 255, 0.45);
-  color: var(--white);
+  border-color: var(--buaa-800);
+  color: var(--buaa-800);
 }
 
 .graph-chip.active {
-  background: var(--bronze);
-  border-color: var(--bronze);
+  background: var(--buaa-800);
+  border-color: var(--buaa-800);
   color: var(--white);
 }
 
@@ -943,9 +939,7 @@ button, input, select, textarea {
   width: 100%;
   height: 490px;
   background:
-    radial-gradient(circle at 28% 30%, rgba(20, 83, 105, 0.25), transparent 55%),
-    radial-gradient(circle at 75% 70%, rgba(154, 68, 30, 0.18), transparent 50%),
-    #081427;
+    radial-gradient(circle at 50% 50%, #f4f8fd 0%, #ffffff 74%);
   overflow: hidden;
   user-select: none;
 }
@@ -958,19 +952,19 @@ button, input, select, textarea {
 
 .graph-edge {
   fill: none;
-  stroke: rgba(148, 163, 184, 0.34);
+  stroke: #c4d5e8;
   stroke-width: 1.4;
   transition: stroke 0.25s ease, stroke-opacity 0.25s ease, stroke-width 0.25s ease;
 }
 
 .graph-edge.highlighted {
-  stroke: #7dd3fc;
-  stroke-opacity: 0.9;
-  stroke-width: 2.1;
+  stroke: var(--buaa-700);
+  stroke-opacity: 0.95;
+  stroke-width: 2.2;
 }
 
 .graph-edge.dimmed {
-  stroke-opacity: 0.08;
+  stroke-opacity: 0.16;
 }
 
 .graph-pulse-dot {
@@ -988,12 +982,12 @@ button, input, select, textarea {
 }
 
 .kg-node.dimmed {
-  opacity: 0.22;
+  opacity: 0.24;
 }
 
 .kg-node-ring {
   fill: none;
-  stroke-width: 1.6;
+  stroke-width: 2;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -1001,32 +995,32 @@ button, input, select, textarea {
 .kg-node.selected .kg-node-ring,
 .kg-node:hover .kg-node-ring,
 .kg-node:focus-visible .kg-node-ring {
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(1); opacity: 0.85; }
-  70% { transform: scale(1.42); opacity: 0; }
-  100% { transform: scale(1.42); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.65; }
+  75% { transform: scale(1.38); opacity: 0; }
+  100% { transform: scale(1.38); opacity: 0; }
 }
 
 .kg-pulse-ring {
   transform-box: fill-box;
   transform-origin: center;
-  animation: pulseRing 2.6s ease-out infinite;
+  animation: pulseRing 2.8s ease-out infinite;
 }
 
 .graph-legend-bar {
   padding: 10px 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--line-subtle);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
   font-size: 11.5px;
-  color: #94a3b8;
+  color: var(--ink-500);
 }
 
 .legend-dot {
@@ -1040,8 +1034,8 @@ button, input, select, textarea {
 
 .graph-inspector {
   background: var(--white);
-  border: 1px solid var(--line-subtle);
-  border-top: 3px solid var(--navy);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--buaa-800);
   padding: 26px;
   display: flex;
   flex-direction: column;
@@ -1053,7 +1047,7 @@ button, input, select, textarea {
   flex-direction: column;
   gap: 8px;
   padding: 14px;
-  background: #0c1c34;
+  background: var(--bg-subtle);
 }
 
 .graph-mobile-item {
@@ -1061,24 +1055,24 @@ button, input, select, textarea {
   text-align: left;
   padding: 11px 14px;
   border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--white);
+  border: 1px solid var(--line-subtle);
+  background: var(--white);
+  color: var(--ink-900);
   cursor: pointer;
 }
 
 .graph-mobile-item.active {
-  border-color: #e69d73;
-  background: rgba(154, 68, 30, 0.28);
+  border-color: var(--buaa-800);
+  background: var(--buaa-50);
 }
 
 /* ==========================================================================
-   6. Subpage Banners, Tables, Filters, Forms, Modals & Footer
+   6. Subpages, Filters, Tables, Forms, Modals & Footer
    ========================================================================== */
 .page-header-band {
-  padding: 48px 0 38px;
-  background: var(--ivory);
-  border-bottom: 1px solid #e6e0d5;
+  padding: 46px 0 36px;
+  background: var(--buaa-50);
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .breadcrumb {
@@ -1088,7 +1082,7 @@ button, input, select, textarea {
 }
 
 .breadcrumb a:hover {
-  color: var(--navy);
+  color: var(--buaa-800);
   text-decoration: underline;
 }
 
@@ -1109,7 +1103,7 @@ button, input, select, textarea {
   width: 100%;
   min-width: 0;
   padding: 9px 12px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid var(--line-strong);
   background: var(--white);
   font-size: 13.5px;
@@ -1139,7 +1133,7 @@ button, input, select, textarea {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink-500);
-  border-bottom: 1.5px solid var(--ink-900);
+  border-bottom: 1.5px solid var(--buaa-800);
 }
 
 .findings-list {
@@ -1165,7 +1159,7 @@ button, input, select, textarea {
 .form-input {
   width: 100%;
   padding: 9px 12px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid var(--line-strong);
   font-size: 14px;
   color: var(--ink-900);
@@ -1173,7 +1167,7 @@ button, input, select, textarea {
 }
 
 .code-block {
-  background: var(--surface-tint);
+  background: var(--bg-subtle);
   border: 1px solid var(--line-subtle);
   padding: 14px;
   font-family: var(--font-mono);
@@ -1187,7 +1181,7 @@ button, input, select, textarea {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(9, 27, 56, 0.6);
+  background: rgba(0, 31, 66, 0.56);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1220,7 +1214,7 @@ button, input, select, textarea {
 
 .modal-close {
   border: none;
-  background: var(--surface-tint);
+  background: var(--bg-subtle);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -1233,10 +1227,10 @@ button, input, select, textarea {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%) translateY(16px);
-  background: var(--ink-900);
+  background: var(--buaa-900);
   color: var(--white);
   padding: 10px 18px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 13px;
   opacity: 0;
   pointer-events: none;
@@ -1249,18 +1243,18 @@ button, input, select, textarea {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Footer */
+/* Deep Beihang Blue Footer */
 .site-footer {
-  background: var(--navy-deep);
-  color: #cbd5e1;
-  padding: 56px 0 30px;
+  background: var(--buaa-950);
+  color: #c8dcf2;
+  padding: 54px 0 28px;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 32px;
-  padding-bottom: 32px;
+  padding-bottom: 30px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -1288,13 +1282,13 @@ button, input, select, textarea {
 }
 
 .footer-bottom {
-  padding-top: 22px;
+  padding-top: 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
   font-size: 12.5px;
-  color: #94a3b8;
+  color: #8ea9c9;
 }
 
 /* ==========================================================================
@@ -1313,7 +1307,7 @@ button, input, select, textarea {
   }
   .metric-cell {
     padding: 16px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid var(--line-subtle);
   }
   .metric-cell:first-child {
     padding-left: 18px;
@@ -1381,9 +1375,8 @@ button, input, select, textarea {
     grid-template-columns: minmax(0, 1fr);
     padding-right: 0;
   }
-  .portrait-monogram {
-    width: 96px;
-    height: 112px;
+  .portrait-photo-wrap {
+    width: 112px;
   }
   .news-ledger-row {
     grid-template-columns: minmax(0, 1fr);

@@ -48,10 +48,10 @@
   function brandSVG() {
     return (
       '<svg class="brand-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<rect x="2" y="2" width="36" height="36" rx="4" fill="#0f2c59"/>' +
+        '<rect x="2" y="2" width="36" height="36" rx="6" fill="#003d79"/>' +
         '<path d="M11 28V12h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2.1-1.2 3.6-3.2 4.2l3.8 7.3h-3.6l-3.3-6.6h-3V28H11zm3.2-9.2h3.7c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1h-3.7v4.2z" fill="#ffffff"/>' +
-        '<circle cx="29.5" cy="14" r="3" fill="#9a441e"/>' +
-        '<path d="M26 28c1.9 0 4.5-.8 4.5-3.4 0-1.9-1.5-2.7-3.4-3.2l-1.4-.4" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="29.5" cy="14" r="3" fill="#60a5fa"/>' +
+        '<path d="M26 28c1.9 0 4.5-.8 4.5-3.4 0-1.9-1.5-2.7-3.4-3.2l-1.4-.4" fill="none" stroke="#dbeafe" stroke-width="2.4" stroke-linecap="round"/>' +
       '</svg>'
     );
   }
@@ -261,71 +261,71 @@
     if (variant === "chainmind") {
       return (
         '<svg viewBox="0 0 560 190" width="100%" role="img" aria-label="ChainMind Architecture">' +
-          '<rect width="560" height="190" fill="#f3f6fa"/>' +
-          '<line x1="138" y1="95" x2="205" y2="54" stroke="#94a3b8" stroke-width="1.6"/>' +
-          '<line x1="138" y1="95" x2="205" y2="136" stroke="#9a441e" stroke-width="2.2"/>' +
-          '<line x1="342" y1="54" x2="404" y2="95" stroke="#145369" stroke-width="1.6"/>' +
-          '<line x1="342" y1="136" x2="404" y2="95" stroke="#9a441e" stroke-width="2.2" stroke-dasharray="5 3"/>' +
-          '<rect x="24" y="70" width="114" height="50" fill="#0f2c59"/>' +
+          '<rect width="560" height="190" fill="#f4f8fd"/>' +
+          '<line x1="138" y1="95" x2="205" y2="54" stroke="#9dbce0" stroke-width="1.6"/>' +
+          '<line x1="138" y1="95" x2="205" y2="136" stroke="#0052a3" stroke-width="2"/>' +
+          '<line x1="342" y1="54" x2="404" y2="95" stroke="#0052a3" stroke-width="1.6"/>' +
+          '<line x1="342" y1="136" x2="404" y2="95" stroke="#003d79" stroke-width="2" stroke-dasharray="5 3"/>' +
+          '<rect x="24" y="70" width="114" height="50" rx="3" fill="#002d5c"/>' +
           '<text x="81" y="92" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">' + (en ? "Tier-N Network" : "多级配套网络") + '</text>' +
-          '<text x="81" y="109" text-anchor="middle" fill="#cbd5e1" font-size="10">' + (en ? "BOM & Capacity" : "BOM 与产能网") + '</text>' +
-          '<rect x="205" y="28" width="137" height="52" fill="#fff" stroke="#145369" stroke-width="1.5"/>' +
-          '<text x="273" y="51" text-anchor="middle" fill="#0c1829" font-size="11.5" font-weight="700">' + (en ? "Constraint Model" : "结构约束建模") + '</text>' +
-          '<text x="273" y="68" text-anchor="middle" fill="#5c6c82" font-size="10">' + (en ? "Lead-Time / SLA" : "交期与替代弹性") + '</text>' +
-          '<rect x="205" y="110" width="137" height="52" fill="#9a441e"/>' +
+          '<text x="81" y="109" text-anchor="middle" fill="#c8dcf2" font-size="10">' + (en ? "BOM & Capacity" : "BOM 与产能网") + '</text>' +
+          '<rect x="205" y="28" width="137" height="52" rx="3" fill="#fff" stroke="#0052a3" stroke-width="1.5"/>' +
+          '<text x="273" y="51" text-anchor="middle" fill="#002d5c" font-size="11.5" font-weight="700">' + (en ? "Constraint Model" : "结构约束建模") + '</text>' +
+          '<text x="273" y="68" text-anchor="middle" fill="#5c6b7f" font-size="10">' + (en ? "Lead-Time / SLA" : "交期与替代弹性") + '</text>' +
+          '<rect x="205" y="110" width="137" height="52" rx="3" fill="#003d79"/>' +
           '<text x="273" y="133" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">' + (en ? "Hidden Hub Alert" : "隐性瓶颈预警") + '</text>' +
-          '<text x="273" y="150" text-anchor="middle" fill="#fde68a" font-size="10">' + (en ? "Cascade Dynamics" : "级联风险排序") + '</text>' +
-          '<rect x="404" y="70" width="134" height="50" fill="#145369"/>' +
+          '<text x="273" y="150" text-anchor="middle" fill="#dbeafe" font-size="10">' + (en ? "Cascade Dynamics" : "级联风险排序") + '</text>' +
+          '<rect x="404" y="70" width="134" height="50" rx="3" fill="#0052a3"/>' +
           '<text x="471" y="92" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">' + (en ? "Mitigation Plan" : "韧性重构预案") + '</text>' +
-          '<text x="471" y="109" text-anchor="middle" fill="#e0f2fe" font-size="10">' + (en ? "Sourcing & Buffer" : "多源替代与缓冲") + '</text>' +
+          '<text x="471" y="109" text-anchor="middle" fill="#e8f1fb" font-size="10">' + (en ? "Sourcing & Buffer" : "多源替代与缓冲") + '</text>' +
         '</svg>'
       );
     }
     if (variant === "fmea") {
       return (
         '<svg viewBox="0 0 560 190" width="100%" role="img" aria-label="FMEA Agent Architecture">' +
-          '<rect width="560" height="190" fill="#f3f6fa"/>' +
-          '<rect x="24" y="30" width="144" height="54" fill="#fff" stroke="#0f2c59" stroke-width="1.5"/>' +
-          '<text x="96" y="53" text-anchor="middle" fill="#0c1829" font-size="11.5" font-weight="700">' + (en ? "Field Logs & Reviews" : "运维台账与评论") + '</text>' +
-          '<text x="96" y="70" text-anchor="middle" fill="#5c6c82" font-size="10">' + (en ? "Semantic Mining" : "隐患语义抽取") + '</text>' +
-          '<rect x="24" y="106" width="144" height="54" fill="#fff" stroke="#145369" stroke-width="1.5"/>' +
-          '<text x="96" y="129" text-anchor="middle" fill="#0c1829" font-size="11.5" font-weight="700">' + (en ? "Cloud Uncertainty" : "云模型不确定性") + '</text>' +
-          '<text x="96" y="146" text-anchor="middle" fill="#5c6c82" font-size="10">' + (en ? "Fuzziness & Variance" : "模糊与随机刻画") + '</text>' +
-          '<line x1="168" y1="57" x2="218" y2="95" stroke="#145369" stroke-width="1.6"/>' +
-          '<line x1="168" y1="133" x2="218" y2="95" stroke="#145369" stroke-width="1.6"/>' +
-          '<rect x="218" y="60" width="142" height="70" fill="#0f2c59"/>' +
+          '<rect width="560" height="190" fill="#f4f8fd"/>' +
+          '<rect x="24" y="30" width="144" height="54" rx="3" fill="#fff" stroke="#003d79" stroke-width="1.5"/>' +
+          '<text x="96" y="53" text-anchor="middle" fill="#002d5c" font-size="11.5" font-weight="700">' + (en ? "Field Logs & Reviews" : "运维台账与评论") + '</text>' +
+          '<text x="96" y="70" text-anchor="middle" fill="#5c6b7f" font-size="10">' + (en ? "Semantic Mining" : "隐患语义抽取") + '</text>' +
+          '<rect x="24" y="106" width="144" height="54" rx="3" fill="#fff" stroke="#1a6cc4" stroke-width="1.5"/>' +
+          '<text x="96" y="129" text-anchor="middle" fill="#002d5c" font-size="11.5" font-weight="700">' + (en ? "Cloud Uncertainty" : "云模型不确定性") + '</text>' +
+          '<text x="96" y="146" text-anchor="middle" fill="#5c6b7f" font-size="10">' + (en ? "Fuzziness & Variance" : "模糊与随机刻画") + '</text>' +
+          '<line x1="168" y1="57" x2="218" y2="95" stroke="#0052a3" stroke-width="1.6"/>' +
+          '<line x1="168" y1="133" x2="218" y2="95" stroke="#0052a3" stroke-width="1.6"/>' +
+          '<rect x="218" y="60" width="142" height="70" rx="3" fill="#002d5c"/>' +
           '<text x="289" y="89" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">' + (en ? "Propagation Graph" : "风险传播图引擎") + '</text>' +
-          '<text x="289" y="108" text-anchor="middle" fill="#cbd5e1" font-size="10">' + (en ? "Coupling & Decay" : "耦合交互与衰减") + '</text>' +
-          '<line x1="360" y1="95" x2="398" y2="95" stroke="#9a441e" stroke-width="2"/>' +
-          '<rect x="398" y="52" width="138" height="86" fill="#9a441e"/>' +
+          '<text x="289" y="108" text-anchor="middle" fill="#c8dcf2" font-size="10">' + (en ? "Coupling & Decay" : "耦合交互与衰减") + '</text>' +
+          '<line x1="360" y1="95" x2="398" y2="95" stroke="#003d79" stroke-width="2"/>' +
+          '<rect x="398" y="52" width="138" height="86" rx="3" fill="#0052a3"/>' +
           '<text x="467" y="86" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">' + (en ? "Action Priority" : "动态风险重排") + '</text>' +
-          '<text x="467" y="105" text-anchor="middle" fill="#fde68a" font-size="10">' + (en ? "Tie-Free Ranking" : "消除 RPN 盲区") + '</text>' +
-          '<text x="467" y="121" text-anchor="middle" fill="#fde68a" font-size="10">' + (en ? "Root Interception" : "阻断连锁失效") + '</text>' +
+          '<text x="467" y="105" text-anchor="middle" fill="#e8f1fb" font-size="10">' + (en ? "Tie-Free Ranking" : "消除 RPN 盲区") + '</text>' +
+          '<text x="467" y="121" text-anchor="middle" fill="#e8f1fb" font-size="10">' + (en ? "Root Interception" : "阻断连锁失效") + '</text>' +
         '</svg>'
       );
     }
     return (
       '<svg viewBox="0 0 560 190" width="100%" role="img" aria-label="MAS-APS Architecture">' +
-        '<rect width="560" height="190" fill="#f3f6fa"/>' +
-        '<rect x="24" y="24" width="126" height="40" fill="#0f2c59"/>' +
+        '<rect width="560" height="190" fill="#f4f8fd"/>' +
+        '<rect x="24" y="24" width="126" height="40" rx="3" fill="#002d5c"/>' +
         '<text x="87" y="48" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + (en ? "Order Agent" : "订单需求智能体") + '</text>' +
-        '<rect x="24" y="75" width="126" height="40" fill="#145369"/>' +
+        '<rect x="24" y="75" width="126" height="40" rx="3" fill="#003d79"/>' +
         '<text x="87" y="99" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + (en ? "Resource Agent" : "产线资源智能体") + '</text>' +
-        '<rect x="24" y="126" width="126" height="40" fill="#9a441e"/>' +
+        '<rect x="24" y="126" width="126" height="40" rx="3" fill="#0052a3"/>' +
         '<text x="87" y="150" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + (en ? "Supply Agent" : "供应链协同智能体") + '</text>' +
-        '<line x1="150" y1="44" x2="210" y2="95" stroke="#64748b" stroke-width="1.5"/>' +
-        '<line x1="150" y1="95" x2="210" y2="95" stroke="#64748b" stroke-width="1.5"/>' +
-        '<line x1="150" y1="146" x2="210" y2="95" stroke="#64748b" stroke-width="1.5"/>' +
-        '<rect x="210" y="48" width="146" height="94" fill="#fff" stroke="#0f2c59" stroke-width="1.8"/>' +
-        '<text x="283" y="84" text-anchor="middle" fill="#0c1829" font-size="12" font-weight="700">' + (en ? "Human-AI Loop" : "人机协同谈判排程") + '</text>' +
-        '<text x="283" y="103" text-anchor="middle" fill="#5c6c82" font-size="10">' + (en ? "Planner Overrides" : "人工锁定 + 帕累托寻优") + '</text>' +
-        '<text x="283" y="120" text-anchor="middle" fill="#145369" font-size="10">' + (en ? "Rush-Order Pivot" : "急单插单动态重排") + '</text>' +
-        '<line x1="356" y1="95" x2="394" y2="95" stroke="#0f2c59" stroke-width="2"/>' +
-        '<rect x="394" y="40" width="142" height="110" fill="#eef3f8" stroke="#145369" stroke-width="1.5"/>' +
-        '<text x="465" y="64" text-anchor="middle" fill="#0c1829" font-size="11.5" font-weight="700">' + (en ? "Executable Gantt" : "可执行排程甘特图") + '</text>' +
-        '<rect x="410" y="78" width="70" height="12" fill="#0f2c59"/>' +
-        '<rect x="434" y="98" width="84" height="12" fill="#145369"/>' +
-        '<rect x="416" y="118" width="60" height="12" fill="#9a441e"/>' +
+        '<line x1="150" y1="44" x2="210" y2="95" stroke="#8ab8e6" stroke-width="1.6"/>' +
+        '<line x1="150" y1="95" x2="210" y2="95" stroke="#8ab8e6" stroke-width="1.6"/>' +
+        '<line x1="150" y1="146" x2="210" y2="95" stroke="#8ab8e6" stroke-width="1.6"/>' +
+        '<rect x="210" y="48" width="146" height="94" rx="3" fill="#fff" stroke="#003d79" stroke-width="1.8"/>' +
+        '<text x="283" y="84" text-anchor="middle" fill="#002d5c" font-size="12" font-weight="700">' + (en ? "Human-AI Loop" : "人机协同谈判排程") + '</text>' +
+        '<text x="283" y="103" text-anchor="middle" fill="#5c6b7f" font-size="10">' + (en ? "Planner Overrides" : "人工锁定 + 帕累托寻优") + '</text>' +
+        '<text x="283" y="120" text-anchor="middle" fill="#0052a3" font-size="10">' + (en ? "Rush-Order Pivot" : "急单插单动态重排") + '</text>' +
+        '<line x1="356" y1="95" x2="394" y2="95" stroke="#003d79" stroke-width="2"/>' +
+        '<rect x="394" y="40" width="142" height="110" rx="3" fill="#e8f1fb" stroke="#0052a3" stroke-width="1.5"/>' +
+        '<text x="465" y="64" text-anchor="middle" fill="#002d5c" font-size="11.5" font-weight="700">' + (en ? "Executable Gantt" : "可执行排程甘特图") + '</text>' +
+        '<rect x="410" y="78" width="70" height="12" rx="2" fill="#002d5c"/>' +
+        '<rect x="434" y="98" width="84" height="12" rx="2" fill="#0052a3"/>' +
+        '<rect x="416" y="118" width="60" height="12" rx="2" fill="#4f88c6"/>' +
       '</svg>'
     );
   }

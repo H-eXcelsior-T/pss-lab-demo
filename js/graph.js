@@ -36,7 +36,7 @@
     var nodes = [];
     var edges = [];
 
-    // 1. Core hub
+    // 1. Core hub (Beihang Blue Monochromatic Family)
     nodes.push({
       id: "core",
       kind: "core",
@@ -47,8 +47,9 @@
       subtitle: D.meta[lang].affiliation,
       desc: D.meta[lang].heroDesc,
       r: 34,
-      color: "#1e40af",
-      stroke: "#93c5fd",
+      color: "#002d5c",
+      stroke: "#0052a3",
+      textColor: "#ffffff",
       baseX: cx,
       baseY: cy,
       x: cx,
@@ -59,16 +60,15 @@
       linkText: en ? "Director Profile →" : "实验室负责人 →"
     });
 
-    // 2. Three Research Directions positioned at clean 120-degree sectors
     var dirAngles = {
       resilience: (-148 * Math.PI) / 180,
       "smart-pss": (-14 * Math.PI) / 180,
       "quality-risk": (118 * Math.PI) / 180
     };
     var dirColors = {
-      resilience: "#2563eb",
-      "smart-pss": "#0e7490",
-      "quality-risk": "#c25928"
+      resilience: "#003d79",
+      "smart-pss": "#0d559c",
+      "quality-risk": "#2b6cb0"
     };
     var dirLabels2Line = {
       resilience: en ? ["Supply Chain", "Resilience"] : ["供应链韧性", "与安全"],
@@ -138,8 +138,8 @@
         subtitle: en ? a.enPain : a.zhPain,
         desc: en ? a.enDesc : a.zhDesc,
         r: 20,
-        color: "#f59e0b",
-        stroke: "#fef3c7",
+        color: "#0052a3",
+        stroke: "#002d5c",
         baseX: ax,
         baseY: ay,
         x: ax,
@@ -156,7 +156,7 @@
         target: "agent-" + a.id,
         cluster: a.direction,
         animated: true,
-        color: "#fbbf24"
+        color: "#0052a3"
       });
     });
 
@@ -193,8 +193,8 @@
           tier: en ? p.tierEn : p.tierZh,
           bibtex: p.bibtex,
           r: p.featured || p.type === "book" ? 16 : 13,
-          color: p.type === "book" ? "#a855f7" : "#38bdf8",
-          stroke: "#e0f2fe",
+          color: p.type === "book" ? "#1e4b7a" : "#ffffff",
+          stroke: p.type === "book" ? "#002d5c" : "#0052a3",
           baseX: px,
           baseY: py,
           x: px,
@@ -211,7 +211,7 @@
           target: "pub-" + p.id,
           cluster: dirId,
           animated: !!p.featured,
-          color: "#7dd3fc"
+          color: "#1a6cc4"
         });
 
         if (p.agentId) {
@@ -222,7 +222,7 @@
             cluster: dirId,
             animated: false,
             dashed: true,
-            color: "rgba(251, 191, 36, 0.35)"
+            color: "#9dbce0"
           });
         }
       });
@@ -245,8 +245,8 @@
         subtitle: (en ? g.enLevel : g.zhLevel) + " · " + (en ? (g.enPeriod || g.period) : g.period),
         desc: (en ? "Role: " : "承担角色：") + (en ? g.roleEn : g.roleZh),
         r: 13,
-        color: "#10b981",
-        stroke: "#d1fae5",
+        color: "#e8f1fb",
+        stroke: "#3b6ea5",
         baseX: gx,
         baseY: gy,
         x: gx,
@@ -263,7 +263,7 @@
         target: "grant-" + g.id,
         cluster: g.direction,
         animated: false,
-        color: "#34d399"
+        color: "#9dbce0"
       });
     });
 
@@ -283,8 +283,8 @@
         subtitle: pt.id + " · " + pt.date,
         desc: (en ? "Inventors: " : "发明人：") + (en ? pt.inventorsEn : pt.inventorsZh),
         r: 12,
-        color: "#34d399",
-        stroke: "#ecfdf5",
+        color: "#f1f5f9",
+        stroke: "#64748b",
         baseX: px,
         baseY: py,
         x: px,
@@ -301,7 +301,7 @@
         target: "pat-" + pt.id,
         cluster: pt.direction,
         animated: false,
-        color: "#34d399"
+        color: "#9dbce0"
       });
     });
 
@@ -422,11 +422,11 @@
             '<div class="graph-mobile-list" id="' + containerId + '-mobile"></div>' +
             '<div class="graph-legend-bar">' +
               '<div>' +
-                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#2563eb;"></i>' + (en ? "Directions" : "研究方向") + '</span>' +
-                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#38bdf8;"></i>' + (en ? "Papers" : "代表论文") + '</span>' +
-                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#a855f7;"></i>' + (en ? "Monograph" : "专著") + '</span>' +
-                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#f59e0b;"></i>' + (en ? "Agents" : "智能体") + '</span>' +
-                '<span><i class="legend-dot" style="background:#34d399;"></i>' + (en ? "Grants / Patents" : "项目 / 专利") + '</span>' +
+                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#003d79;"></i>' + (en ? "Directions" : "研究方向") + '</span>' +
+                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#ffffff;border:1.5px solid #0052a3;"></i>' + (en ? "Papers" : "代表论文") + '</span>' +
+                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#1e4b7a;"></i>' + (en ? "Monograph" : "专著") + '</span>' +
+                '<span style="margin-right:12px;"><i class="legend-dot" style="background:#0052a3;"></i>' + (en ? "Agents" : "智能体") + '</span>' +
+                '<span><i class="legend-dot" style="background:#e8f1fb;border:1px solid #3b6ea5;"></i>' + (en ? "Grants / Patents" : "项目 / 专利") + '</span>' +
               '</div>' +
               '<span>' + (en ? "Drag nodes · Click to inspect" : "支持拖拽节点 · 悬停聚焦 · 点击查看详情") + '</span>' +
             '</div>' +
@@ -477,12 +477,12 @@
       defs.appendChild(glow);
       svg.appendChild(defs);
 
-      // Subtle architectural orbital rings
-      var guideG = el("g", { opacity: "0.14" });
-      [130, 235].forEach(function (rad) {
+      // Subtle architectural orbital rings on bright academic canvas
+      var guideG = el("g", { opacity: "0.45" });
+      [135, 235].forEach(function (rad) {
         guideG.appendChild(el("circle", {
           cx: "430", cy: "245", r: String(rad),
-          fill: "none", stroke: "#94a3b8", "stroke-width": "0.8", "stroke-dasharray": "4 6"
+          fill: "none", stroke: "#d4e2f2", "stroke-width": "1", "stroke-dasharray": "4 6"
         }));
       });
       svg.appendChild(guideG);
@@ -532,18 +532,15 @@
           g.appendChild(pr);
         }
 
-        var ring = el("circle", { r: String(nd.r + 5), class: "kg-node-ring", stroke: "#fde68a" });
+        var ring = el("circle", { r: String(nd.r + 5), class: "kg-node-ring", stroke: "#0052a3" });
         g.appendChild(ring);
 
         var bodyCircle = el("circle", {
           r: String(nd.r),
           fill: nd.color,
           stroke: nd.stroke,
-          "stroke-width": nd.kind === "core" ? "2.4" : "1.5"
+          "stroke-width": nd.kind === "core" ? "2.4" : "1.8"
         });
-        if (nd.kind === "core" || nd.kind === "agent") {
-          bodyCircle.setAttribute("filter", "url(#" + containerId + "-glow)");
-        }
         g.appendChild(bodyCircle);
 
         if (nd.labelLines && nd.labelLines.length === 2) {
@@ -564,14 +561,15 @@
           lbl2.appendChild(ts2);
           g.appendChild(lbl2);
         } else {
-          var lblY = nd.kind === "core" ? 4 : (nd.r + 14);
+          var lblY = nd.kind === "core" || nd.kind === "agent" ? 4 : (nd.r + 14);
+          var lblFill = nd.kind === "core" || nd.kind === "agent" ? "#ffffff" : "#1f2937";
           var lbl = el("text", {
             x: "0",
             y: String(lblY),
             "text-anchor": "middle",
-            fill: nd.kind === "core" ? "#ffffff" : "#e2e8f0",
+            fill: lblFill,
             "font-size": nd.kind === "core" ? "11.5" : "10",
-            "font-weight": nd.kind === "core" || nd.kind === "agent" ? "700" : "500",
+            "font-weight": nd.kind === "core" || nd.kind === "agent" ? "700" : "600",
             "pointer-events": "none"
           });
           lbl.textContent = nd.label;
@@ -767,8 +765,8 @@
         var filtered = model.nodes.filter(function (n) { return n.kind !== "core" && nodeMatchesFilter(n); });
         mob.innerHTML = filtered.map(function (nd) {
           return '<button type="button" class="graph-mobile-item ' + (nd.id === state.selectedId ? "active" : "") + '" data-mob-id="' + esc(nd.id) + '">' +
-            '<div style="font-size:11px;color:#93c5fd;font-weight:700;">' + esc(nd.label) + (nd.sublabel ? ' · ' + esc(nd.sublabel) : '') + '</div>' +
-            '<div style="font-size:13.5px;font-weight:600;margin-top:2px;">' + esc(nd.title) + '</div>' +
+            '<div style="font-size:11px;color:#0052a3;font-weight:700;">' + esc(nd.label) + (nd.sublabel ? ' · ' + esc(nd.sublabel) : '') + '</div>' +
+            '<div style="font-size:13.5px;font-weight:600;margin-top:2px;color:#111827;">' + esc(nd.title) + '</div>' +
           '</button>';
         }).join("");
         mob.querySelectorAll("[data-mob-id]").forEach(function (btn) {
