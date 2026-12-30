@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>研究方向与知识图谱 | 韧性系统与智能决策课题组（RSID）</title>
   <meta name="description" content="产业链供应链韧性与安全、数智化转型与智能产品服务系统、质量 4.0 与风险智能交互图谱及国家级科研项目。" />
-  <link rel="stylesheet" href="css/style.css?v=6.5" />
+  <link rel="stylesheet" href="css/style.css?v=6.6" />
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -14,9 +14,9 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="data/lab-content.js?v=6.5"></script>
-  <script src="js/main.js?v=6.5"></script>
-  <script src="js/graph.js?v=6.5"></script>
+  <script src="data/lab-content.js?v=6.6"></script>
+  <script src="js/main.js?v=6.6"></script>
+  <script src="js/graph.js?v=6.6"></script>
   <script>
     (function () {
       function renderResearch() {
@@ -49,11 +49,11 @@
 
         var grantsRows = D.grants.map(function (g) {
           return '<tr>' +
-            '<td style="font-family:var(--font-mono);font-weight:700;color:var(--navy);white-space:nowrap;">' + esc(g.code) + '</td>' +
-            '<td><span class="tag-pill tag-tier">' + esc(en ? g.enLevel : g.zhLevel) + '</span></td>' +
-            '<td style="font-weight:600;color:var(--ink-900);">' + esc(en ? g.enTitle : g.zhTitle) + '</td>' +
-            '<td style="white-space:nowrap;color:var(--ink-500);">' + esc(en ? (g.enPeriod || g.period) : g.period) + '</td>' +
-            '<td style="white-space:nowrap;">' + esc(en ? g.roleEn : g.roleZh) + '</td>' +
+            '<td class="grant-badge-cell"><span class="tag-pill tag-tier">' + esc(en ? g.enLevel : g.zhLevel) + '</span></td>' +
+            '<td class="grant-title-cell" style="font-weight:600;color:var(--ink-900);">' + esc(en ? g.enTitle : g.zhTitle) + '</td>' +
+            '<td class="grant-meta-inline" data-label="' + (en ? "Grant No." : "编号") + '" style="font-family:var(--font-mono);font-weight:700;color:var(--navy);white-space:nowrap;">' + esc(g.code) + '</td>' +
+            '<td class="grant-meta-inline" data-label="' + (en ? "Period" : "周期") + '" style="white-space:nowrap;color:var(--ink-500);">' + esc(en ? (g.enPeriod || g.period) : g.period) + '</td>' +
+            '<td class="grant-meta-inline" data-label="' + (en ? "Role" : "角色") + '" style="white-space:nowrap;">' + esc(en ? g.roleEn : g.roleZh) + '</td>' +
           '</tr>';
         }).join("");
 
@@ -105,9 +105,9 @@
               '<div class="card-editorial data-table-wrap">' +
                 '<table class="data-table">' +
                   '<thead><tr>' +
-                    '<th>' + (en ? "Grant No." : "项目编号") + '</th>' +
                     '<th>' + (en ? "Program" : "项目类别") + '</th>' +
                     '<th>' + (en ? "Project Title" : "项目名称") + '</th>' +
+                    '<th>' + (en ? "Grant No." : "项目编号") + '</th>' +
                     '<th>' + (en ? "Period" : "周期") + '</th>' +
                     '<th>' + (en ? "Role" : "角色") + '</th>' +
                   '</tr></thead>' +

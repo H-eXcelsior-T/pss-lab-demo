@@ -1167,6 +1167,11 @@ button, input, select, textarea {
   letter-spacing: 0.05em;
   color: var(--ink-500);
   border-bottom: 1.5px solid var(--buaa-800);
+  white-space: nowrap;
+}
+
+.data-table .tag-pill {
+  white-space: nowrap;
 }
 
 .findings-list {
@@ -1511,6 +1516,59 @@ button, input, select, textarea {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
     padding: 13px 0;
+  }
+  /* Mobile responsive tables -> clean stacked academic cards (no vertical 1-char squeeze!) */
+  .data-table-wrap {
+    overflow-x: visible;
+  }
+  .data-table thead {
+    display: none;
+  }
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+  .data-table tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+  .data-table tr:first-child {
+    padding-top: 4px;
+  }
+  .data-table tr:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+  .data-table td {
+    padding: 3px 0 !important;
+    border-bottom: none;
+    width: auto !important;
+    white-space: normal !important;
+  }
+  .data-table td[data-label]::before {
+    content: attr(data-label) "：";
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-500);
+    margin-right: 4px;
+  }
+  .data-table td.grant-title-cell {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 6px 0 4px;
+  }
+  .data-table td.grant-badge-cell {
+    margin-bottom: 4px;
+  }
+  .data-table td.grant-meta-inline {
+    display: inline-block;
+    width: auto;
+    font-size: 12.5px;
+    color: var(--ink-500);
+    margin-right: 14px;
   }
   /* Mobile Knowledge Graph: Show real portrait visual graph by default + optional List toggle */
   .graph-toolbar {
