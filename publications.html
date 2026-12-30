@@ -3,273 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>学术成果与专利 | 产业链韧性与智能服务实验室</title>
-  <meta name="description" content="FT50 / ABS 4 / IEEE 等代表论文、Springer 2026 英文专著及 5 项授权国家发明专利。" />
-  <meta property="og:title" content="学术成果与专利 | 产业链韧性与智能服务实验室" />
-  <meta property="og:description" content="FT50 / ABS 4 / IEEE 等代表论文、Springer 2026 英文专著及 5 项授权国家发明专利。" />
-  <meta property="og:type" content="website" />
-  <link rel="alternate" hreflang="zh-CN" href="publications.html" />
-  <link rel="alternate" hreflang="en" href="en/publications.html" />
-  
-  <link rel="stylesheet" href="css/style.css?v=b4a2448d13" />
+  <title>学术论文、专著与专利 | 产业链韧性与智能服务实验室</title>
+  <meta name="description" content="FT50、ABS 4、IEEE Trans. 期刊代表作、Springer 2026 英文专著及 5 项国家发明专利检索库。" />
+  <link rel="stylesheet" href="css/style.css?v=6.0" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-wrap" href="index.html">
-        <svg class="brand-logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="#102a4e"/><path d="M11 28V12h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2.1-1.2 3.6-3.2 4.2l3.8 7.3h-3.6l-3.3-6.6h-3V28H11zm3.2-9.2h3.7c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1h-3.7v4.2z" fill="#ffffff"/><circle cx="29.5" cy="14" r="3" fill="#9e4722"/><path d="M26 28c1.9 0 4.5-.8 4.5-3.4 0-1.9-1.5-2.7-3.4-3.2l-1.4-.4" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <div class="brand-text">
-          <span class="brand-name">产业链韧性与智能服务实验室</span>
-          <span class="brand-sub">北京航空航天大学经济管理学院</span>
-        </div>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html">首页</a><a class="nav-link" href="research.html">研究方向</a><a class="nav-link" href="agents.html">智能体产品</a><a class="nav-link active" href="publications.html">学术成果</a><a class="nav-link" href="observatory.html">韧性观察</a><a class="nav-link" href="songwenyan.html">导师主页</a><a class="nav-link" href="collaboration.html">企业合作</a>
-      </nav>
-      <div class="header-actions">
-        <a class="lang-link" href="en/publications.html" aria-label="Switch language">EN</a>
-        <a class="nav-cta" href="join.html">招贤纳新</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
-      </div>
-    </div>
-    <div class="mobile-drawer" id="mobileDrawer">
-      <div class="mobile-drawer-links">
-        <a class="nav-link" href="index.html">首页</a><a class="nav-link" href="research.html">研究方向</a><a class="nav-link" href="agents.html">智能体产品</a><a class="nav-link active" href="publications.html">学术成果</a><a class="nav-link" href="observatory.html">韧性观察</a><a class="nav-link" href="songwenyan.html">导师主页</a><a class="nav-link" href="collaboration.html">企业合作</a><a class="nav-link" href="join.html" style="font-weight:700;color:#102a4e;">招贤纳新</a>
-      </div>
-    </div>
-  </header>
+  <div id="site-header-mount"></div>
 
-  <main>
+  <main id="pubsMain"></main>
 
-    <div class="page-banner">
-      <div class="container">
-        <div class="breadcrumb"><a href="index.html">首页</a> / <span>学术成果</span></div>
-        <h1 class="section-title">代表论文、学术专著与授权专利</h1>
-        <p class="section-desc">精选 8 篇核心期刊代表作与 2026 年 Springer 专著提供独立深度解读网页，完整展示 5 项官网公告国家发明专利；完整 80 余篇论文列表可前往 Google Scholar 与 ResearchGate 查阅。</p>
-      </div>
-    </div>
+  <div id="site-footer-mount"></div>
 
-    <section class="section">
-      <div class="container">
-        <div class="filter-bar">
-          <input class="filter-control" id="pubSearchInput" type="text" placeholder="搜索标题、作者、期刊或专利号..." />
-          <select class="filter-control" id="pubDirFilter">
-            <option value="all">全部研究方向</option>
-            <option value="resilience">产业链供应链韧性与安全</option><option value="smart-pss">数智化转型与智能产品服务系统</option><option value="quality-risk">质量 4.0 与风险智能</option>
-          </select>
-          <select class="filter-control" id="pubTypeFilter">
-            <option value="all">全部成果类型</option>
-            <option value="journal">期刊论文</option>
-            <option value="book">英文学术专著</option>
-            <option value="patent">授权发明专利</option>
-          </select>
-          <select class="filter-control" id="pubYearFilter">
-            <option value="all">全部年份</option>
-            <option value="2026">2026</option><option value="2025">2025</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2017">2017</option>
-          </select>
-          <button class="btn btn-secondary btn-sm" id="pubResetFilterBtn" type="button">重置</button>
-          <button class="btn btn-primary btn-sm" id="pubExportBibBtn" type="button">导出筛选 BibTeX</button>
-        </div>
-        <div id="pubCountInfo" style="margin-bottom:14px;font-size:13px;color:#5b697c;"></div>
-        <div class="pub-list">
-          <article class="pub-item" data-pub-item="1" data-dir="resilience" data-type="journal" data-year="2025" data-search="Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints Caibo Zhou, Wenyan Song*, Huiwen Wang, Lihong Wang European Journal of Operational Research 2025 ABS 4 期刊" data-bibtex="@article{zhou2025identifying,
-  title={Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints},
-  author={Zhou, Caibo and Song, Wenyan and Wang, Huiwen and Wang, Lihong},
-  journal={European Journal of Operational Research},
-  volume={327},
-  number={2},
-  pages={592--605},
-  year={2025}
-}"><div><div class="pub-badges"><span class="tier-badge">ABS 4 期刊</span><span class="tag-pill tag-pill-accent">2025</span></div><h3 class="pub-title"><a href="papers/ejor-2025-hidden-critical-elements.html">Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints</a></h3><p class="pub-authors">Caibo Zhou, Wenyan Song*, Huiwen Wang, Lihong Wang</p><p class="pub-venue" style="margin-bottom:6px;">EJOR (2025) · Vol. 327, Issue 2, pp. 592–605</p><p style="margin:0;font-size:13px;color:#5b697c;">在存在复杂相互关联与物理/组织结构约束的系统（如多层供应链）中，表面看似非核心、却能在级联冲击下引发系统崩溃的“隐性关键要素”如何准确识别？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/ejor-2025-hidden-critical-elements.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{zhou2025identifying,
-  title={Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints},
-  author={Zhou, Caibo and Song, Wenyan and Wang, Huiwen and Wang, Lihong},
-  journal={European Journal of Operational Research},
-  volume={327},
-  number={2},
-  pages={592--605},
-  year={2025}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="smart-pss" data-type="journal" data-year="2026" data-search="When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms Wenyan Song, Yue Zhu, Caibo Zhou Journal of the Academy of Marketing Science 2026 FT50 · ABS 4* 期刊" data-bibtex="@article{song2026when,
-  title={When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms},
-  author={Song, Wenyan and Zhu, Yue and Zhou, Caibo},
-  journal={Journal of the Academy of Marketing Science},
-  volume={54},
-  number={5},
-  pages={1508--1529},
-  year={2026}
-}"><div><div class="pub-badges"><span class="tier-badge">FT50 · ABS 4* 期刊</span><span class="tag-pill tag-pill-accent">2026</span></div><h3 class="pub-title"><a href="papers/jams-2026-configurational-fit.html">When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms</a></h3><p class="pub-authors">Wenyan Song, Yue Zhu, Caibo Zhou</p><p class="pub-venue" style="margin-bottom:6px;">JAMS (2026) · Vol. 54, Issue 5, pp. 1508–1529</p><p style="margin:0;font-size:13px;color:#5b697c;">制造企业在推进服务化与数智化转型时，产品能力、服务模块与数字技术是否“堆得越多越好”？三者之间存在怎样的组态适配规律？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/jams-2026-configurational-fit.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{song2026when,
-  title={When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms},
-  author={Song, Wenyan and Zhu, Yue and Zhou, Caibo},
-  journal={Journal of the Academy of Marketing Science},
-  volume={54},
-  number={5},
-  pages={1508--1529},
-  year={2026}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="quality-risk" data-type="journal" data-year="2021" data-search="A new approach for risk assessment of failure modes considering risk interaction and propagation effects Qun Wang, Guozhu Jia, Yuning Jia, Wenyan Song* Reliability Engineering &amp; System Safety 2021 SCI Q1 权威期刊" data-bibtex="@article{wang2021new,
-  title={A new approach for risk assessment of failure modes considering risk interaction and propagation effects},
-  author={Wang, Qun and Jia, Guozhu and Jia, Yuning and Song, Wenyan},
-  journal={Reliability Engineering \&amp; System Safety},
-  volume={216},
-  pages={108044},
-  year={2021}
-}"><div><div class="pub-badges"><span class="tier-badge">SCI Q1 权威期刊</span><span class="tag-pill tag-pill-accent">2021</span></div><h3 class="pub-title"><a href="papers/ress-2021-fmea-propagation.html">A new approach for risk assessment of failure modes considering risk interaction and propagation effects</a></h3><p class="pub-authors">Qun Wang, Guozhu Jia, Yuning Jia, Wenyan Song*</p><p class="pub-venue" style="margin-bottom:6px;">RESS (2021) · Vol. 216, Article 108044</p><p style="margin:0;font-size:13px;color:#5b697c;">传统 FMEA 假设各失效模式彼此独立且用简单乘积求 RPN，在复杂系统存在风险交互与级联传播时，如何给出更符合实际后果的风险评估排序？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/ress-2021-fmea-propagation.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{wang2021new,
-  title={A new approach for risk assessment of failure modes considering risk interaction and propagation effects},
-  author={Wang, Qun and Jia, Guozhu and Jia, Yuning and Song, Wenyan},
-  journal={Reliability Engineering \&amp; System Safety},
-  volume={216},
-  pages={108044},
-  year={2021}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="smart-pss" data-type="journal" data-year="2026" data-search="Strategic configurations of digital technologies and servitization business model components Wenyan Song, Yue Zhu Journal of Information Technology 2026 ABS 4 期刊" data-bibtex="@article{song2026strategic,
-  title={Strategic configurations of digital technologies and servitization business model components},
-  author={Song, Wenyan and Zhu, Yue},
-  journal={Journal of Information Technology},
-  volume={41},
-  number={2},
-  pages={126--147},
-  year={2026}
-}"><div><div class="pub-badges"><span class="tier-badge">ABS 4 期刊</span><span class="tag-pill tag-pill-accent">2026</span></div><h3 class="pub-title"><a href="papers/jit-2026-digital-servitization.html">Strategic configurations of digital technologies and servitization business model components</a></h3><p class="pub-authors">Wenyan Song, Yue Zhu</p><p class="pub-venue" style="margin-bottom:6px;">JIT (2026) · Vol. 41, Issue 2, pp. 126–147</p><p style="margin:0;font-size:13px;color:#5b697c;">不同类型的数字技术战略应如何与服务化商业模式的核心要素组合配套，才能支撑企业成功实现数字化服务化转型？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/jit-2026-digital-servitization.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{song2026strategic,
-  title={Strategic configurations of digital technologies and servitization business model components},
-  author={Song, Wenyan and Zhu, Yue},
-  journal={Journal of Information Technology},
-  volume={41},
-  number={2},
-  pages={126--147},
-  year={2026}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="resilience" data-type="journal" data-year="2026" data-search="Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework Wenyan Song, T. Zhang, Caibo Zhou International Journal of Production Research 2026 ABS 3 期刊" data-bibtex="@article{song2026towards,
-  title={Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework},
-  author={Song, Wenyan and Zhang, T. and Zhou, Caibo},
-  journal={International Journal of Production Research},
-  volume={64},
-  number={13},
-  pages={5315--5337},
-  year={2026}
-}"><div><div class="pub-badges"><span class="tier-badge">ABS 3 期刊</span><span class="tag-pill tag-pill-accent">2026</span></div><h3 class="pub-title"><a href="papers/ijpr-2026-resilient-pss.html">Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework</a></h3><p class="pub-authors">Wenyan Song, T. Zhang, Caibo Zhou</p><p class="pub-venue" style="margin-bottom:6px;">IJPR (2026) · Vol. 64, Issue 13, pp. 5315–5337</p><p style="margin:0;font-size:13px;color:#5b697c;">面向工业 5.0“以人为本、可持续、强韧性”的要求，复杂产品服务系统（PSS）如何构建动态自适应韧性管理框架？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/ijpr-2026-resilient-pss.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{song2026towards,
-  title={Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework},
-  author={Song, Wenyan and Zhang, T. and Zhou, Caibo},
-  journal={International Journal of Production Research},
-  volume={64},
-  number={13},
-  pages={5315--5337},
-  year={2026}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="smart-pss" data-type="journal" data-year="2022" data-search="Substitution and complementarity dynamics in configurations of sustainable management practices Wenyan Song, Y. H. Han, R. Sroufe International Journal of Operations &amp; Production Management 2022 ABS 4 期刊" data-bibtex="@article{song2022substitution,
-  title={Substitution and complementarity dynamics in configurations of sustainable management practices},
-  author={Song, Wenyan and Han, Y. H. and Sroufe, R.},
-  journal={International Journal of Operations \&amp; Production Management},
-  volume={42},
-  number={11},
-  pages={1711--1731},
-  year={2022},
-  doi={10.1108/IJOPM-10-2021-0647}
-}"><div><div class="pub-badges"><span class="tier-badge">ABS 4 期刊</span><span class="tag-pill tag-pill-accent">2022</span></div><h3 class="pub-title"><a href="papers/ijopm-2022-sustainable-practices.html">Substitution and complementarity dynamics in configurations of sustainable management practices</a></h3><p class="pub-authors">Wenyan Song, Y. H. Han, R. Sroufe</p><p class="pub-venue" style="margin-bottom:6px;">IJOPM (2022) · Vol. 42, Issue 11, pp. 1711–1731</p><p style="margin:0;font-size:13px;color:#5b697c;">企业推行的各类可持续运营管理实践之间，究竟是彼此互补增强还是在特定条件下相互替代？不同实践组合如何影响综合绩效？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/ijopm-2022-sustainable-practices.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{song2022substitution,
-  title={Substitution and complementarity dynamics in configurations of sustainable management practices},
-  author={Song, Wenyan and Han, Y. H. and Sroufe, R.},
-  journal={International Journal of Operations \&amp; Production Management},
-  volume={42},
-  number={11},
-  pages={1711--1731},
-  year={2022},
-  doi={10.1108/IJOPM-10-2021-0647}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="resilience" data-type="journal" data-year="2022" data-search="Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation Qun Wang, Guozhu Jia, Wenyan Song* European Journal of Operational Research 2022 ABS 4 期刊" data-bibtex="@article{wang2022identifying,
-  title={Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation},
-  author={Wang, Qun and Jia, Guozhu and Song, Wenyan},
-  journal={European Journal of Operational Research},
-  year={2022},
-  doi={10.1016/j.ejor.2022.02.012}
-}"><div><div class="pub-badges"><span class="tier-badge">ABS 4 期刊</span><span class="tag-pill tag-pill-accent">2022</span></div><h3 class="pub-title"><a href="papers/ejor-2022-critical-factors.html">Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation</a></h3><p class="pub-authors">Qun Wang, Guozhu Jia, Wenyan Song*</p><p class="pub-venue" style="margin-bottom:6px;">EJOR (2022) · DOI: 10.1016/j.ejor.2022.02.012</p><p style="margin:0;font-size:13px;color:#5b697c;">在要素存在异质关联且影响随路径不断衰减的复杂系统中，如何精准排序真正主导系统行为的关键因素？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/ejor-2022-critical-factors.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{wang2022identifying,
-  title={Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation},
-  author={Wang, Qun and Jia, Guozhu and Song, Wenyan},
-  journal={European Journal of Operational Research},
-  year={2022},
-  doi={10.1016/j.ejor.2022.02.012}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="quality-risk" data-type="journal" data-year="2017" data-search="Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method Hu-Chen Liu, Jian-Xin You, Wenyan Song* IEEE Transactions on Reliability 2017 IEEE 权威期刊" data-bibtex="@article{liu2017failure,
-  title={Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method},
-  author={Liu, Hu-Chen and You, Jian-Xin and Song, Wenyan},
-  journal={IEEE Transactions on Reliability},
-  volume={66},
-  number={4},
-  pages={1058--1072},
-  year={2017}
-}"><div><div class="pub-badges"><span class="tier-badge">IEEE 权威期刊</span><span class="tag-pill tag-pill-accent">2017</span></div><h3 class="pub-title"><a href="papers/ieee-tr-2017-fmea-cloud.html">Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method</a></h3><p class="pub-authors">Hu-Chen Liu, Jian-Xin You, Wenyan Song*</p><p class="pub-venue" style="margin-bottom:6px;">IEEE Trans. Reliability (2017) · Vol. 66, No. 4, pp. 1058–1072</p><p style="margin:0;font-size:13px;color:#5b697c;">专家评估失效模式时往往同时存在主观模糊性与随机波动，如何将其严谨转化为可靠的风险优先排序？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/ieee-tr-2017-fmea-cloud.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{liu2017failure,
-  title={Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method},
-  author={Liu, Hu-Chen and You, Jian-Xin and Song, Wenyan},
-  journal={IEEE Transactions on Reliability},
-  volume={66},
-  number={4},
-  pages={1058--1072},
-  year={2017}
-}">BibTeX</button></div></article><article class="pub-item" data-pub-item="1" data-dir="smart-pss" data-type="book" data-year="2026" data-search="Smart Product-Service Systems and Sustainable Supply Chains Co-design Lingdi Liu, Wenyan Song Springer (Singapore) 2026 国际学术专著" data-bibtex="@book{liu2026smart,
-  title={Smart Product-Service Systems and Sustainable Supply Chains Co-design},
-  author={Liu, Lingdi and Song, Wenyan},
-  publisher={Springer},
-  year={2026},
-  isbn={978-981-95-5266-5}
-}"><div><div class="pub-badges"><span class="tier-badge">国际学术专著</span><span class="tag-pill tag-pill-accent">2026</span></div><h3 class="pub-title"><a href="papers/springer-2026-smart-pss-ssc.html">Smart Product-Service Systems and Sustainable Supply Chains Co-design</a></h3><p class="pub-authors">Lingdi Liu, Wenyan Song</p><p class="pub-venue" style="margin-bottom:6px;">Springer Monograph (2026) · ISBN 978-981-95-5266-5</p><p style="margin:0;font-size:13px;color:#5b697c;">智能产品服务系统（Smart PSS）前端个性化配置，如何与后端可持续供应商网络实现真正的双层协同设计？</p></div><div class="pub-actions"><a class="btn btn-primary btn-sm" href="papers/springer-2026-smart-pss-ssc.html">单页解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@book{liu2026smart,
-  title={Smart Product-Service Systems and Sustainable Supply Chains Co-design},
-  author={Liu, Lingdi and Song, Wenyan},
-  publisher={Springer},
-  year={2026},
-  isbn={978-981-95-5266-5}
-}">BibTeX</button></div></article>
-          <article class="pub-item" data-pub-item="1" data-dir="quality-risk" data-type="patent" data-year="2025" data-search="基于互联网评论挖掘的失效模式风险评估方法及系统 ZL202111210448.2 宋文燕，汤宇琦，周才博，牛子璇，郑嘉宁"><div><div class="pub-badges"><span class="tier-badge">授权国家发明专利</span><span class="tag-pill tag-pill-accent">ZL202111210448.2</span><span class="tag-pill">2025-07-21</span></div><h3 class="pub-title">基于互联网评论挖掘的失效模式风险评估方法及系统</h3><p class="pub-authors">宋文燕，汤宇琦，周才博，牛子璇，郑嘉宁</p></div></article><article class="pub-item" data-pub-item="1" data-dir="smart-pss" data-type="patent" data-year="2023" data-search="智能产品服务系统与供应商协同配置方法 ZL202210227233.X 宋文燕，刘羚迪，朱玥，周才博，郑嘉宁"><div><div class="pub-badges"><span class="tier-badge">授权国家发明专利</span><span class="tag-pill tag-pill-accent">ZL202210227233.X</span><span class="tag-pill">2023-04-28</span></div><h3 class="pub-title">智能产品服务系统与供应商协同配置方法</h3><p class="pub-authors">宋文燕，刘羚迪，朱玥，周才博，郑嘉宁</p></div></article><article class="pub-item" data-pub-item="1" data-dir="smart-pss" data-type="patent" data-year="2022" data-search="一种基于用户画像和情境的科技资源推荐方法及系统 ZL202110271266.X 宋文燕，汤宇琦，李姗姗，周才博，郑嘉宁，张辉"><div><div class="pub-badges"><span class="tier-badge">授权国家发明专利</span><span class="tag-pill tag-pill-accent">ZL202110271266.X</span><span class="tag-pill">2022-10-28</span></div><h3 class="pub-title">一种基于用户画像和情境的科技资源推荐方法及系统</h3><p class="pub-authors">宋文燕，汤宇琦，李姗姗，周才博，郑嘉宁，张辉</p></div></article><article class="pub-item" data-pub-item="1" data-dir="smart-pss" data-type="patent" data-year="2022" data-search="一种识别产品相关服务需求间交互关联关系的方法 ZL202010568648.4 黄琳，宋文燕，王丽亚"><div><div class="pub-badges"><span class="tier-badge">授权国家发明专利</span><span class="tag-pill tag-pill-accent">ZL202010568648.4</span><span class="tag-pill">2022-05-20</span></div><h3 class="pub-title">一种识别产品相关服务需求间交互关联关系的方法</h3><p class="pub-authors">黄琳，宋文燕，王丽亚</p></div></article><article class="pub-item" data-pub-item="1" data-dir="quality-risk" data-type="patent" data-year="2022" data-search="新能源汽车动力电池系统失效模式的风险评估方法及装置 ZL202210119973.1 宋文燕，何思锐，郑嘉宁，汤宇琦，周才博"><div><div class="pub-badges"><span class="tier-badge">授权国家发明专利</span><span class="tag-pill tag-pill-accent">ZL202210119973.1</span><span class="tag-pill">2022-04-19</span></div><h3 class="pub-title">新能源汽车动力电池系统失效模式的风险评估方法及装置</h3><p class="pub-authors">宋文燕，何思锐，郑嘉宁，汤宇琦，周才博</p></div></article>
-        </div>
-        <div class="thread-banner" style="margin-top:24px;">
-          <div>
-            <strong style="color:#102a4e;">教材专著核实与完整文献检索入口</strong>
-            <span style="color:#334155;margin-left:8px;">另于机械工业出版社出版专著/教材 3 部（具体书名与 2026 Springer 新书计入“4部”口径待课题组核补），完整 80 余篇文献请见右侧档案。</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="https://scholar.google.com/citations?user=AUG8X5wAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar &nearr;</a>
-            <a class="btn btn-secondary btn-sm" href="https://www.researchgate.net/profile/Wenyan_Song2" target="_blank" rel="noopener">ResearchGate &nearr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <script src="data/lab-content.js?v=6.0"></script>
+  <script src="js/main.js?v=6.0"></script>
+  <script>
+    (function () {
+      var filterState = { kw: "", dir: "all", type: "all", year: "all" };
 
+      function initFromUrl() {
+        var p = new URLSearchParams(window.location.search);
+        if (p.get("theme")) filterState.dir = p.get("theme");
+        if (p.get("type")) filterState.type = p.get("type");
+      }
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 class="footer-heading">产业链韧性与智能服务实验室</h4>
-          <p style="margin:0 0 8px;font-size:13.5px;color:#e2e8f0;font-weight:600;">北京航空航天大学经济管理学院</p>
-          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">行为与运作管理系 · 管理科学与工程学科</p>
-          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">北京市海淀区学院路37号 · 北京航空航天大学经济管理学院</p>
-          <p style="margin:0;font-size:13px;">Email: <a href="mailto:songwenyan@buaa.edu.cn" style="color:#93c5fd;">songwenyan@buaa.edu.cn</a></p>
-        </div>
-        <div>
-          <h4 class="footer-heading">科研方向与工具</h4>
-          <ul class="footer-links">
-            <li><a href="research.html">三大研究方向与在研项目</a></li>
-            <li><a href="agents.html">三大决策智能体产品</a></li>
-            <li><a href="publications.html">学术论文、专著与专利</a></li>
-            <li><a href="observatory.html">重点产业链韧性观察（季刊）</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="footer-heading">团队发展与产业合作</h4>
-          <ul class="footer-links">
-            <li><a href="songwenyan.html">宋文燕教授学术主页</a></li>
-            <li><a href="collaboration.html">企业合作与高管课程</a></li>
-            <li><a href="join.html">博士后、博硕招生与访学</a></li>
-            <li><a href="news.html">新闻动态归档</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="footer-heading">官方学术档案入口</h4>
-          <ul class="footer-links">
-            <li><a href="https://sem.buaa.edu.cn/info/1131/12361.htm" target="_blank" rel="noopener">北京航空航天大学教师主页</a></li>
-            <li><a href="https://scholar.google.com/citations?user=AUG8X5wAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar (AUG8X5wAAAAJ)</a></li>
-            <li><a href="https://www.researchgate.net/profile/Wenyan_Song2" target="_blank" rel="noopener">ResearchGate Profile</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 产业链韧性与智能服务实验室 · 北京航空航天大学经济管理学院</span>
-        <span>注：当前页眉及页脚仅作学院文字署名，校徽图形使用按学校规定报批。</span>
-      </div>
-    </div>
-  </footer>
-  <script src="js/main.js?v=b4a2448d13"></script>
-  
+      function renderPubs() {
+        var D = window.LAB_DATA;
+        var lang = LabApp.getLang();
+        var en = lang === "en";
+        var esc = LabApp.esc;
+
+        document.title = (en ? "Publications & Patents" : "学术论文、专著与专利") + " | " + D.meta[lang].labName;
+
+        var allYears = Array.from(new Set(
+          D.publications.map(function (p) { return p.year; }).concat(D.patents.map(function (pt) { return pt.year; }))
+        )).sort().reverse();
+
+        document.getElementById("pubsMain").innerHTML =
+          '<div class="page-header-band">' +
+            '<div class="container">' +
+              '<div class="breadcrumb"><a href="index.html">' + (en ? "Home" : "首页") + '</a> / <span>' + (en ? "Publications" : "学术成果") + '</span></div>' +
+              '<h1 class="display-h2">' + (en ? "Publications, Springer Monograph & Patents" : "代表性论文、学术专著与授权专利") + '</h1>' +
+              '<p class="lead-copy">' + (en
+                ? "Curated FT50, ABS 4, IEEE Transactions articles, 2026 Springer monograph, and authorized national invention patents. Full 80+ archive indexed on Google Scholar."
+                : "收录实验室近年核心期刊论文、Springer 2026 英文专著及 5 项授权国家发明专利；完整 80 余篇文献目录可前往 Google Scholar 与 ResearchGate 检索。") + '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<section class="band">' +
+            '<div class="container">' +
+              '<div class="filter-bar">' +
+                '<input class="filter-control" id="pubSearch" type="text" value="' + esc(filterState.kw) + '" placeholder="' + (en ? "Search title, author, journal, patent ID..." : "搜索标题、作者、期刊或专利号...") + '" />' +
+                '<select class="filter-control" id="pubDir">' +
+                  '<option value="all">' + (en ? "All Directions" : "全部研究方向") + '</option>' +
+                  D.directions.map(function (d) { return '<option value="' + esc(d.id) + '" ' + (filterState.dir === d.id ? "selected" : "") + '>' + esc(en ? d.enTitle : d.zhTitle) + '</option>'; }).join("") +
+                '</select>' +
+                '<select class="filter-control" id="pubType">' +
+                  '<option value="all" ' + (filterState.type === "all" ? "selected" : "") + '>' + (en ? "All Types" : "全部类别") + '</option>' +
+                  '<option value="journal" ' + (filterState.type === "journal" ? "selected" : "") + '>' + (en ? "Journal Papers" : "期刊论文") + '</option>' +
+                  '<option value="book" ' + (filterState.type === "book" ? "selected" : "") + '>' + (en ? "Monograph" : "英文专著") + '</option>' +
+                  '<option value="patent" ' + (filterState.type === "patent" ? "selected" : "") + '>' + (en ? "Invention Patents" : "国家发明专利") + '</option>' +
+                '</select>' +
+                '<select class="filter-control" id="pubYear">' +
+                  '<option value="all">' + (en ? "All Years" : "全部年份") + '</option>' +
+                  allYears.map(function (y) { return '<option value="' + esc(y) + '" ' + (filterState.year === y ? "selected" : "") + '>' + esc(y) + '</option>'; }).join("") +
+                '</select>' +
+                '<button class="btn btn-secondary btn-sm" id="pubReset" type="button">' + (en ? "Reset" : "重置") + '</button>' +
+                '<button class="btn btn-primary btn-sm" id="pubExport" type="button">' + (en ? "Export BibTeX" : "导出筛选 BibTeX") + '</button>' +
+              '</div>' +
+              '<div id="pubCount" style="margin-bottom:16px;font-size:13px;color:var(--ink-500);"></div>' +
+              '<div class="pub-reading-list" id="pubResults"></div>' +
+              '<div class="card-editorial" style="margin-top:28px;background:var(--ivory);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">' +
+                '<div style="font-size:14px;color:var(--ink-800);"><strong>' + (en ? "Complete 80+ Publication Archive" : "完整 80 余篇论文与引用统计") + '</strong> · ' + (en ? "Indexed on Google Scholar & ResearchGate" : "实时同步于 Google Scholar 与 ResearchGate") + '</div>' +
+                '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+                  '<a class="btn btn-primary btn-sm" href="' + esc(D.meta.links.scholar) + '" target="_blank" rel="noopener">Google Scholar &nearr;</a>' +
+                  '<a class="btn btn-secondary btn-sm" href="' + esc(D.meta.links.researchgate) + '" target="_blank" rel="noopener">ResearchGate &nearr;</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>';
+
+        var sEl = document.getElementById("pubSearch");
+        var dEl = document.getElementById("pubDir");
+        var tEl = document.getElementById("pubType");
+        var yEl = document.getElementById("pubYear");
+
+        function renderRows() {
+          var kw = (filterState.kw || "").trim().toLowerCase();
+          var items = [];
+
+          D.publications.forEach(function (p) {
+            if (filterState.dir !== "all" && p.direction !== filterState.dir) return;
+            if (filterState.type !== "all" && p.type !== filterState.type) return;
+            if (filterState.year !== "all" && p.year !== filterState.year) return;
+            var hay = (p.title + " " + p.authors + " " + p.journal + " " + p.year).toLowerCase();
+            if (kw && hay.indexOf(kw) === -1) return;
+            items.push({ kind: "pub", data: p });
+          });
+
+          D.patents.forEach(function (pt) {
+            if (filterState.dir !== "all" && pt.direction !== filterState.dir) return;
+            if (filterState.type !== "all" && filterState.type !== "patent") return;
+            if (filterState.year !== "all" && pt.year !== filterState.year) return;
+            var hay = (pt.zhTitle + " " + pt.enTitle + " " + pt.id + " " + pt.inventorsZh + " " + pt.inventorsEn).toLowerCase();
+            if (kw && hay.indexOf(kw) === -1) return;
+            items.push({ kind: "patent", data: pt });
+          });
+
+          document.getElementById("pubCount").textContent = en
+            ? "Showing " + items.length + " records"
+            : "当前显示 " + items.length + " 条学术成果记录";
+
+          var mount = document.getElementById("pubResults");
+          if (!items.length) {
+            mount.innerHTML = '<div style="padding:36px 0;text-align:center;color:var(--ink-500);">' + (en ? "No matching records." : "未找到匹配记录，请调整筛选条件。") + '</div>';
+            return;
+          }
+
+          mount.innerHTML = items.map(function (entry) {
+            if (entry.kind === "pub") {
+              var p = entry.data;
+              return '<article class="pub-reading-row">' +
+                '<div class="tag-row">' +
+                  '<span class="tag-pill tag-tier">' + esc(en ? p.tierEn : p.tierZh) + '</span>' +
+                  '<span class="tag-pill">' + esc(p.shortVenue) + '</span>' +
+                '</div>' +
+                '<h3><a href="paper.html?id=' + esc(p.id) + '">' + esc(p.title) + '</a></h3>' +
+                '<div style="font-size:13.5px;color:var(--ink-600);">' + esc(p.authors) + ' · <span style="color:var(--ink-500);">' + esc(p.journal) + ' (' + esc(p.venueDetail) + ')</span></div>' +
+                '<p style="margin:4px 0 6px;font-size:13.5px;color:var(--ink-500);">' + esc(en ? p.questionEn : p.questionZh) + '</p>' +
+                '<div style="display:flex;gap:14px;font-size:13px;font-weight:600;flex-wrap:wrap;">' +
+                  '<a style="color:var(--navy);" href="paper.html?id=' + esc(p.id) + '">' + (en ? "Paper Summary & Findings &rarr;" : "查看深度解读与核心发现 &rarr;") + '</a>' +
+                  '<button type="button" data-bib-id="' + esc(p.id) + '" style="background:none;border:none;padding:0;color:var(--teal);font-weight:600;cursor:pointer;font-size:13px;">BibTeX</button>' +
+                '</div>' +
+              '</article>';
+            }
+            var pt = entry.data;
+            return '<article class="pub-reading-row">' +
+              '<div class="tag-row">' +
+                '<span class="tag-pill tag-bronze">' + (en ? "Authorized Patent" : "授权国家发明专利") + '</span>' +
+                '<span class="tag-pill">' + esc(pt.id) + '</span>' +
+                '<span class="tag-pill">' + esc(pt.date) + '</span>' +
+              '</div>' +
+              '<h3>' + esc(en ? pt.enTitle : pt.zhTitle) + '</h3>' +
+              '<div style="font-size:13.5px;color:var(--ink-500);">' + esc(en ? pt.inventorsEn : pt.inventorsZh) + '</div>' +
+            '</article>';
+          }).join("");
+
+          mount.querySelectorAll("[data-bib-id]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var target = D.publications.find(function (x) { return x.id === btn.getAttribute("data-bib-id"); });
+              if (target) LabApp.openBibtexModal(target.bibtex);
+            });
+          });
+        }
+
+        sEl.addEventListener("input", function () { filterState.kw = sEl.value; renderRows(); });
+        dEl.addEventListener("change", function () { filterState.dir = dEl.value; renderRows(); });
+        tEl.addEventListener("change", function () { filterState.type = tEl.value; renderRows(); });
+        yEl.addEventListener("change", function () { filterState.year = yEl.value; renderRows(); });
+        document.getElementById("pubReset").addEventListener("click", function () {
+          filterState = { kw: "", dir: "all", type: "all", year: "all" };
+          renderPubs();
+        });
+        document.getElementById("pubExport").addEventListener("click", function () {
+          var bibs = D.publications.filter(function (p) {
+            if (filterState.dir !== "all" && p.direction !== filterState.dir) return false;
+            if (filterState.type !== "all" && p.type !== filterState.type) return false;
+            if (filterState.year !== "all" && p.year !== filterState.year) return false;
+            var kw = (filterState.kw || "").trim().toLowerCase();
+            if (kw && (p.title + " " + p.authors + " " + p.journal).toLowerCase().indexOf(kw) === -1) return false;
+            return true;
+          }).map(function (p) { return p.bibtex; });
+          if (!bibs.length) {
+            LabApp.showToast(en ? "No papers selected to export." : "当前筛选无论文 BibTeX");
+            return;
+          }
+          LabApp.openBibtexModal(bibs.join("\n\n"));
+        });
+
+        renderRows();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () { initFromUrl(); renderPubs(); });
+      document.addEventListener("lab:langchange", renderPubs);
+    })();
+  </script>
 </body>
 </html>

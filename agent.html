@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能体系统详情 | 产业链韧性与智能服务实验室</title>
+  <link rel="stylesheet" href="css/style.css?v=6.0" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main id="agentDetailMain"></main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="data/lab-content.js?v=6.0"></script>
+  <script src="js/main.js?v=6.0"></script>
+  <script>
+    (function () {
+      function renderAgentDetail() {
+        var D = window.LAB_DATA;
+        var lang = LabApp.getLang();
+        var en = lang === "en";
+        var esc = LabApp.esc;
+
+        var params = new URLSearchParams(window.location.search);
+        var id = params.get("id") || "chainmind";
+        var ag = D.agents.find(function (a) { return a.id === id; }) || D.agents[0];
+        var title = en ? ag.enName : ag.zhName;
+
+        document.title = title + " | " + D.meta[lang].labName;
+
+        var inputs = en ? ag.inputsEn : ag.inputsZh;
+        var outputs = en ? ag.outputsEn : ag.outputsZh;
+        var scenarios = en ? ag.scenariosEn : ag.scenariosZh;
+        var papers = ag.paperIds.map(function (pid) { return D.publications.find(function (p) { return p.id === pid; }); }).filter(Boolean);
+
+        document.getElementById("agentDetailMain").innerHTML =
+          '<div class="page-header-band">' +
+            '<div class="container">' +
+              '<div class="breadcrumb"><a href="index.html">' + (en ? "Home" : "首页") + '</a> / <a href="agents.html">' + (en ? "Agents" : "智能体系统") + '</a> / <span>' + esc(title) + '</span></div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">' +
+                '<div>' +
+                  '<h1 class="display-h2">' + esc(title) + '</h1>' +
+                  '<p style="margin:8px 0 0;font-weight:700;color:var(--bronze);font-size:16px;">' + esc(en ? ag.enPain : ag.zhPain) + '</p>' +
+                '</div>' +
+                '<span class="tag-pill tag-bronze" style="font-size:12.5px;padding:5px 12px;">' + esc(en ? ag.statusEn : ag.statusZh) + '</span>' +
+              '</div>' +
+              '<p class="lead-copy">' + esc(en ? ag.enSubtitle : ag.zhSubtitle) + '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<section class="band">' +
+            '<div class="container split-7-5">' +
+              '<div class="card-editorial">' +
+                '<div class="eyebrow">ARCHITECTURE</div>' +
+                '<h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:21px;color:var(--ink-900);">' + (en ? "Core Modeling & Decision Workflow" : "核心决策架构与推理链路") + '</h2>' +
+                '<div class="agent-schematic" style="margin-bottom:16px;">' + LabApp.renderAgentSchematic(ag.variant, lang) + '</div>' +
+                '<p style="margin:0;font-size:14.5px;color:var(--ink-600);">' + esc(en ? ag.enDesc : ag.zhDesc) + '</p>' +
+              '</div>' +
+              '<div class="card-editorial" style="background:var(--ivory);">' +
+                '<div class="eyebrow">APPLICATIONS</div>' +
+                '<h2 style="margin:0 0 12px;font-family:var(--font-serif);font-size:20px;color:var(--ink-900);">' + (en ? "Industrial Scenarios" : "典型应用场景") + '</h2>' +
+                '<ul class="findings-list" style="margin-bottom:20px;font-size:14px;">' +
+                  scenarios.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") +
+                '</ul>' +
+                '<h3 style="margin:0 0 10px;font-size:15px;color:var(--ink-900);">' + (en ? "Underlying Papers & Patents" : "理论论文与授权专利支撑") + '</h3>' +
+                '<ul class="findings-list" style="font-size:13.5px;margin-bottom:14px;">' +
+                  papers.map(function (p) { return '<li><a style="color:var(--navy);font-weight:600;" href="paper.html?id=' + esc(p.id) + '">' + esc(p.shortVenue) + ': ' + esc(p.title) + ' &rarr;</a></li>'; }).join("") +
+                '</ul>' +
+                '<div class="tag-row">' + ag.patentIds.map(function (pt) { return '<span class="tag-pill tag-tier">' + esc(pt) + '</span>'; }).join("") + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="band band-tint">' +
+            '<div class="container split-6-6">' +
+              '<div class="card-editorial">' +
+                '<div class="eyebrow">INPUTS</div>' +
+                '<h2 style="margin:0 0 12px;font-family:var(--font-serif);font-size:20px;color:var(--ink-900);">' + (en ? "Required Enterprise Inputs" : "系统输入数据") + '</h2>' +
+                '<ul class="findings-list" style="font-size:14px;">' + inputs.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join("") + '</ul>' +
+              '</div>' +
+              '<div class="card-editorial">' +
+                '<div class="eyebrow">OUTPUTS</div>' +
+                '<h2 style="margin:0 0 12px;font-family:var(--font-serif);font-size:20px;color:var(--ink-900);">' + (en ? "Actionable Outputs" : "系统决策输出") + '</h2>' +
+                '<ul class="findings-list" style="font-size:14px;">' + outputs.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join("") + '</ul>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="band" id="pilot">' +
+            '<div class="container" style="max-width:760px;">' +
+              '<form class="card-editorial" id="agentPilotForm">' +
+                '<div class="eyebrow">PILOT INQUIRY</div>' +
+                '<h2 style="margin:0 0 8px;font-family:var(--font-serif);font-size:22px;color:var(--ink-900);">' + (en ? "Request a Demonstration or Pilot" : "预约系统演示与概念验证") + '</h2>' +
+                '<p style="margin:0 0 18px;font-size:13.5px;color:var(--ink-500);">' + (en ? "Response within 2 business days." : "提交后 2 个工作日内由实验室团队回复对接。") + '</p>' +
+                '<input type="hidden" name="topic" value="' + esc(title + (en ? " Pilot" : " 系统演示与试点")) + '" />' +
+                '<div class="split-6-6">' +
+                  '<div class="form-group"><label class="form-label">' + (en ? "Name" : "姓名") + '</label><input class="form-input" name="name" required /></div>' +
+                  '<div class="form-group"><label class="form-label">' + (en ? "Organization & Role" : "单位与职务") + '</label><input class="form-input" name="org" required /></div>' +
+                '</div>' +
+                '<div class="form-group"><label class="form-label">' + (en ? "Business Scenario" : "业务场景简述") + '</label><textarea class="form-input" name="note" rows="3"></textarea></div>' +
+                '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+                  '<button class="btn btn-primary btn-sm" type="submit">' + (en ? "Open Email Client" : "发送预约邮件") + '</button>' +
+                  '<button class="btn btn-secondary btn-sm" type="button" data-copy-inquiry="1">' + (en ? "Copy Message" : "复制正文") + '</button>' +
+                '</div>' +
+              '</form>' +
+            '</div>' +
+          '</section>';
+
+        LabApp.bindInquiryForm(document.getElementById("agentPilotForm"));
+      }
+
+      document.addEventListener("DOMContentLoaded", renderAgentDetail);
+      document.addEventListener("lab:langchange", renderAgentDetail);
+    })();
+  </script>
+</body>
+</html>
