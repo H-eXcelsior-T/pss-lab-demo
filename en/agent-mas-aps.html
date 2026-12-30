@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qunce · MAS-APS | Resilient Supply Chain &amp; Smart Service Lab</title>
+  <meta name="description" content="Orchestrates order, machine, and supplier-constraint agents for human-in-the-loop rescheduling under high-mix demand." />
+  <meta property="og:title" content="Qunce · MAS-APS | Resilient Supply Chain &amp; Smart Service Lab" />
+  <meta property="og:description" content="Orchestrates order, machine, and supplier-constraint agents for human-in-the-loop rescheduling under high-mix demand." />
+  <meta property="og:type" content="website" />
+  <link rel="alternate" hreflang="zh-CN" href="../agent-mas-aps.html" />
+  <link rel="alternate" hreflang="en" href="../en/agent-mas-aps.html" />
+  
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-wrap" href="../en/index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="#102a4e"/><path d="M11 28V12h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2.1-1.2 3.6-3.2 4.2l3.8 7.3h-3.6l-3.3-6.6h-3V28H11zm3.2-9.2h3.7c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1h-3.7v4.2z" fill="#ffffff"/><circle cx="29.5" cy="14" r="3" fill="#9e4722"/><path d="M26 28c1.9 0 4.5-.8 4.5-3.4 0-1.9-1.5-2.7-3.4-3.2l-1.4-.4" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div class="brand-text">
+          <span class="brand-name">Resilient Supply Chain &amp; Smart Service Lab</span>
+          <span class="brand-sub">School of Economics and Management, Beihang University</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="../en/index.html">Home</a><a class="nav-link" href="../en/research.html">Research</a><a class="nav-link active" href="../en/agents.html">Agents</a><a class="nav-link" href="../en/publications.html">Publications</a><a class="nav-link" href="../en/observatory.html">Observatory</a><a class="nav-link" href="../en/songwenyan.html">Prof. Song</a><a class="nav-link" href="../en/collaboration.html">Industry</a>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-link" href="../agent-mas-aps.html" aria-label="Switch language">中文</a>
+        <a class="nav-cta" href="../en/join.html">Join Us</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a class="nav-link" href="../en/index.html">Home</a><a class="nav-link" href="../en/research.html">Research</a><a class="nav-link active" href="../en/agents.html">Agents</a><a class="nav-link" href="../en/publications.html">Publications</a><a class="nav-link" href="../en/observatory.html">Observatory</a><a class="nav-link" href="../en/songwenyan.html">Prof. Song</a><a class="nav-link" href="../en/collaboration.html">Industry</a><a class="nav-link" href="../en/join.html" style="font-weight:700;color:#102a4e;">Join Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+        <div class="page-banner">
+          <div class="container">
+            <div class="breadcrumb"><a href="../en/index.html">Home</a> / <a href="../en/agents.html">Agents</a> / <span>Qunce · MAS-APS</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+              <div>
+                <h1 class="section-title">Qunce · MAS-APS</h1>
+                <p style="margin:6px 0 0;font-weight:700;color:#9e4722;font-size:15.5px;">Enterprise Pain Point: How to schedule high-mix low-volume orders with frequent disruptions?</p>
+              </div>
+              <span class="status-badge status-pilot">Research Prototype · Human-AI Loop in Dev</span>
+            </div>
+            <p class="section-desc">Human-AI collaborative multi-agent production scheduling &amp; smart PSS resource planner</p>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="container grid-2" style="align-items:start;">
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:18px;color:#102a4e;">System Architecture & 60-90s Demo Slot</h2>
+              <svg viewBox="0 0 560 190" width="100%" role="img" aria-label="MAS-APS Human-AI Scheduling Diagram"><rect width="560" height="190" rx="8" fill="#f8fafc"/><rect x="24" y="26" width="124" height="40" rx="5" fill="#102a4e"/><text x="86" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Order Agent</text><rect x="24" y="76" width="124" height="40" rx="5" fill="#1b5e7a"/><text x="86" y="100" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Resource Agent</text><rect x="24" y="126" width="124" height="40" rx="5" fill="#9e4722"/><text x="86" y="150" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Supplier Agent</text><line x1="148" y1="46" x2="210" y2="95" stroke="#64748b" stroke-width="1.6"/><line x1="148" y1="96" x2="210" y2="95" stroke="#64748b" stroke-width="1.6"/><line x1="148" y1="146" x2="210" y2="95" stroke="#64748b" stroke-width="1.6"/><rect x="210" y="50" width="144" height="90" rx="8" fill="#ffffff" stroke="#102a4e" stroke-width="1.8"/><text x="282" y="84" text-anchor="middle" fill="#102a4e" font-size="12" font-weight="700">Human-AI Loop</text><text x="282" y="104" text-anchor="middle" fill="#5b697c" font-size="10">Planner Lock & Tradeoff</text><text x="282" y="120" text-anchor="middle" fill="#1b5e7a" font-size="10">Rush-Order Reschedule</text><line x1="354" y1="95" x2="394" y2="95" stroke="#102a4e" stroke-width="2"/><rect x="394" y="42" width="142" height="106" rx="6" fill="#eef3f8" stroke="#1b5e7a" stroke-width="1.5"/><text x="465" y="64" text-anchor="middle" fill="#102a4e" font-size="11.5" font-weight="700">Executable Gantt</text><rect x="410" y="76" width="70" height="12" rx="3" fill="#102a4e"/><rect x="434" y="96" width="84" height="12" rx="3" fill="#1b5e7a"/><rect x="416" y="116" width="60" height="12" rx="3" fill="#9e4722"/></svg>
+              <div style="margin-top:14px;padding:12px 14px;border:1px dashed #cbd5e1;border-radius:6px;background:#f7f9fc;font-size:13px;color:#5b697c;">
+                Demo Note: Real UI screen captures and a 60–90s walkthrough video will be embedded here once released by the engineering team.
+              </div>
+            </div>
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:18px;color:#102a4e;">Applicable Scenarios</h2>
+              <ul class="findings-list" style="margin-bottom:18px;font-size:14px;">
+                <li>High-mix low-volume aerospace component job shops</li><li>Product-service coupled resource scheduling</li><li>Dynamic rescheduling after material delays or breakdowns</li>
+              </ul>
+              <h3 style="margin:0 0 8px;font-size:15px;color:#102a4e;">Underlying Papers & Patents</h3>
+              <ul class="findings-list" style="font-size:13.5px;margin-bottom:12px;">
+                <li><a href="../en/papers/jams-2026-configurational-fit.html" style="color:#1b5e7a;font-weight:600;">JAMS (2026) · Vol. 54, Issue 5, pp. 1508–1529: When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms &rarr;</a></li><li><a href="../en/papers/jit-2026-digital-servitization.html" style="color:#1b5e7a;font-weight:600;">JIT (2026) · Vol. 41, Issue 2, pp. 126–147: Strategic configurations of digital technologies and servitization business model components &rarr;</a></li><li><a href="../en/papers/ijpr-2026-resilient-pss.html" style="color:#1b5e7a;font-weight:600;">IJPR (2026) · Vol. 64, Issue 13, pp. 5315–5337: Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework &rarr;</a></li>
+              </ul>
+              <div class="tag-row"><span class="tag-pill tag-pill-accent">ZL202210227233.X</span><span class="tag-pill tag-pill-accent">ZL202010568648.4</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section-subtle">
+          <div class="container grid-2">
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:18px;color:#102a4e;">Required Inputs</h2>
+              <ul class="findings-list" style="font-size:14px;">
+                <li>ERP/MES work orders, routings &amp; setup matrices</li><li>Machine availability calendars &amp; bottleneck capacities</li><li>Planner priority overrides &amp; locked order constraints</li>
+              </ul>
+            </div>
+            <div class="card-box">
+              <h2 style="margin:0 0 12px;font-size:18px;color:#102a4e;">Decision Outputs</h2>
+              <ul class="findings-list" style="font-size:14px;">
+                <li>Pareto Gantt schedules balancing makespan &amp; tardiness</li><li>Bottleneck sensitivity explanation for rush orders</li><li>Human-in-the-loop lock-and-reschedule controls</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="pilot">
+          <div class="container" style="max-width:780px;">
+            <form class="card-box" data-inquiry-form="agent" data-email-to="songwenyan@buaa.edu.cn">
+              <h2 style="margin:0 0 8px;font-size:19px;color:#102a4e;">Request a Pilot Demonstration</h2>
+              <p style="margin:0 0 16px;font-size:13.5px;color:#5b697c;">Submit via email client or copy inquiry text. Expected response within 2 business days.</p>
+              <input type="hidden" name="topic" value="Qunce · MAS-APS Pilot Request"/>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Your Name</label>
+                  <input class="form-input" name="name" type="text" required placeholder="Name"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Company / Role</label>
+                  <input class="form-input" name="org" type="text" required placeholder="Organization"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Pain Point & Data Readiness</label>
+                <textarea class="form-input" name="note" rows="3" placeholder="Briefly describe your scenario..."></textarea>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" type="submit">Open Email Client</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-copy-inquiry="1">Copy Message Text</button>
+              </div>
+            </form>
+          </div>
+        </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 class="footer-heading">Resilient Supply Chain &amp; Smart Service Lab</h4>
+          <p style="margin:0 0 8px;font-size:13.5px;color:#e2e8f0;font-weight:600;">School of Economics and Management, Beihang University</p>
+          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">Department of Behavior and Operation Management · Management Science &amp; Engineering</p>
+          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">School of Economics and Management, Beihang University, 37 Xueyuan Road, Beijing 100191, China</p>
+          <p style="margin:0;font-size:13px;">Email: <a href="mailto:songwenyan@buaa.edu.cn" style="color:#93c5fd;">songwenyan@buaa.edu.cn</a></p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Research & Products</h4>
+          <ul class="footer-links">
+            <li><a href="../en/research.html">Research Directions & Grants</a></li>
+            <li><a href="../en/agents.html">Decision Intelligence Agents</a></li>
+            <li><a href="../en/publications.html">Papers, Monograph & Patents</a></li>
+            <li><a href="../en/observatory.html">Supply Chain Resilience Observatory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">People & Collaboration</h4>
+          <ul class="footer-links">
+            <li><a href="../en/songwenyan.html">Prof. Wenyan Song</a></li>
+            <li><a href="../en/collaboration.html">Industry Partnerships & Training</a></li>
+            <li><a href="../en/join.html">Postdoc, PhD & Master Openings</a></li>
+            <li><a href="../en/news.html">News & Milestones</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Verified Academic Profiles</h4>
+          <ul class="footer-links">
+            <li><a href="https://shi.buaa.edu.cn/songwenyan/en/index.htm" target="_blank" rel="noopener">Beihang University Faculty Profile</a></li>
+            <li><a href="https://scholar.google.com/citations?user=AUG8X5wAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar (AUG8X5wAAAAJ)</a></li>
+            <li><a href="https://www.researchgate.net/profile/Wenyan_Song2" target="_blank" rel="noopener">ResearchGate Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Resilient Supply Chain &amp; Smart Service Lab · School of Economics and Management, Beihang University</span>
+        <span>No institutional emblem graphic is used pending approval.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  
+</body>
+</html>

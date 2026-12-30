@@ -1,49 +1,17 @@
-# PSS、可持续运营 课题组主页设计版框架（纯静态 HTML + CSS + JS）
+# 产业链韧性与智能服务实验室官网工程（Static Bilingual Build）
 
-本目录为**设计版网页骨架工程**，专为 **PSS、可持续运营 课题组（管理科学与工程学科）** 定制，**不含任何学校或学院标识（无校徽占位）**，当前保留结构占位文本，待确认版式细节后再填充真实科研数据。
+- **所属单位**：北京航空航天大学经济管理学院（行为与运作管理系）
+- **英文名称**：Resilient Supply Chain & Smart Service Lab (Beihang University SEM)
+- **技术架构**：纯静态预渲染双语 HTML + CSS + JS（无需运行构建服务即可直接部署 GitHub Pages 或北航校内虚拟主机）
+  - 中文根目录：`index.html`、`songwenyan.html`、`research.html`、`agents.html`、`agent-*.html`、`publications.html`、`papers/*.html`、`collaboration.html`、`join.html`、`observatory.html`、`news.html`
+  - 独立英文站目录：`en/` 下完整镜像页面，实现语言彻底隔离、规范 `hreflang` 与 Google Scholar `citation_*` 标签支持
 
----
+## 内容维护与重新生成
 
-## 一、v4.0 综合优化与 CVEO 主页结构对齐要点
+所有公开事实、论文条目、发明专利与双语文本均集中维护于 `data/lab_data.py`。修改数据后执行：
 
-1. **CVEO 同款主页顺序与 5 按钮引导**：
-   - Hero 左侧渐变蒙版 + 右下角摄影署名 + **5 个精准引导按钮**（`论文目录` / `开源与数据` / `软件工具` / `加入我们` / `合作咨询`），无遮挡浮动轮播窗或置顶条。
-   - 紧接 4 项通栏 KPI 指标条，以及与 WHU-CVEO 一致的页面叙事流：核心研究方向（3 栏等高卡片）→ 紧凑新闻列表 → 交互式研究方向与成果图谱 → 代表性学术成果 → 软件与开源数据 → 团队成员与荣誉 → 产学研合作与页脚。
-2. **代表性论文图文双卡 + 多维成果库（`publications.html`）**：
-   - 精选代表性论文配有概念架构 SVG Teaser 图；成果库支持按**期刊论文 / 会议论文 / 发明专利 / 软件著作权** 4 类统计条快速过滤、按**成员姓名**过滤（支持 `?author=` 联动）以及一键**导出当前筛选 BibTeX**。
-3. **开源基准数据集与资助项目库**：
-   - `systems.html#datasets` 收录开源数据集与基准算例占位；`research.html` 收纳方法论四阶段闭环架构图及 `#projects` 基金资助清单。
-4. **可交互成员详情弹窗与折叠荣誉面板（`people.html`）**：
-   - 点击任意成员卡片弹出个人研究简介、参与系统原型及“查看该成员论文 →”直达链接；团队板块内置可折叠“科技奖励、知识产权与学生竞赛荣誉”手风琴。
-5. **Logo 方案 4 与独立系统详情页（`system-detail.html`）**：
-   - 锁定干练商务几何 PS 徽标；4 个原型系统卡片点击可进入对应详情页（`?id=sys-1..4`），展示系统概览、功能模块表、界面效果网格与访问方式。
-
----
-
-## 二、目录结构
-
-```text
-20261225_课题组网页框架/
-├── index.html          # 主页门户（CVEO 对齐序：方向 3 栏 / 新闻 / 图谱 / 论文 / 软件数据 / 团队荣誉 / 合作）
-├── research.html       # 研究图谱（全景图谱 / 方向树）、方法论闭环及基金项目清单 (#projects)
-├── systems.html        # 自研科研软件列表与开源基准数据集 (#datasets)
-├── system-detail.html  # CVEO 风格软件详情页模板（?id=sys-1..4 动态渲染）
-├── publications.html   # 学术成果库（4 类统计条 + 成员筛选 + 批量导出 BibTeX）
-├── people.html         # 团队成员（点击成员弹窗联动论文）、毕业去向与折叠荣誉榜
-├── news.html           # 新闻动态归档
-├── join.html           # 招生要求、产学研合作 (#collab) 与联系邮件生成器
-├── assets/
-│   └── images/
-│       └── hero-bg.jpg # Hero 实景渐变背景图
-├── css/style.css       # 全局设计系统样式表
-├── data/site-data.js   # 全站双语占位数据集中配置（window.LAB_DATA）
-├── js/main.js          # 公共导航/页脚（年报与 Scholar 槽位）、中英切换、图谱组件与弹窗
-└── README.md           # 本说明文档
+```bash
+python scripts/build_site.py
 ```
 
----
-
-## 三、本地预览与 GitHub Pages 上线
-
-- **本地预览 / 发送他人审阅**：直接打包压缩 `20261225_课题组网页框架/` 整个文件夹发送，对方解压后双击 `index.html` 即可离线完整浏览与交互（全站纯静态零跨域依赖）。
-- **GitHub Pages 上线**：新建 `<org>.github.io` 仓库并将目录内容推送至 `main` 分支根目录，在 **Settings → Pages** 选择 `main` / `/ (root)` 保存即可自动上线。
+即可在数秒内重新生成全部中英文静态页面。

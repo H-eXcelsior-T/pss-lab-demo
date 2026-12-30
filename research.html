@@ -3,306 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>研究与项目 · PSS、可持续运营 课题组</title>
+  <title>研究方向与项目 | 产业链韧性与智能服务实验室</title>
+  <meta name="description" content="产业链供应链韧性与安全、数智化转型与智能产品服务系统、质量 4.0 与风险智能及国自然项目清单。" />
+  <meta property="og:title" content="研究方向与项目 | 产业链韧性与智能服务实验室" />
+  <meta property="og:description" content="产业链供应链韧性与安全、数智化转型与智能产品服务系统、质量 4.0 与风险智能及国自然项目清单。" />
+  <meta property="og:type" content="website" />
+  <link rel="alternate" hreflang="zh-CN" href="research.html" />
+  <link rel="alternate" hreflang="en" href="en/research.html" />
+  
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div id="site-header-mount"></div>
-
-  <div class="page-banner">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html" id="bcHome"></a> / <span id="bcCur"></span></div>
-      <h1 class="section-title" id="pageTitle"></h1>
-      <p class="section-desc" id="pageDesc"></p>
-    </div>
-  </div>
-
-  <!-- 1. 科研成果图谱：支持【全景图谱】与【方向树】双视图切换 -->
-  <section class="section">
-    <div class="container">
-      <div class="graph-toolbar">
-        <div>
-          <strong style="color:#1b2a4a;font-size:15px;" id="graphToolbarLabel"></strong>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-wrap" href="index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="#102a4e"/><path d="M11 28V12h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2.1-1.2 3.6-3.2 4.2l3.8 7.3h-3.6l-3.3-6.6h-3V28H11zm3.2-9.2h3.7c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1h-3.7v4.2z" fill="#ffffff"/><circle cx="29.5" cy="14" r="3" fill="#9e4722"/><path d="M26 28c1.9 0 4.5-.8 4.5-3.4 0-1.9-1.5-2.7-3.4-3.2l-1.4-.4" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div class="brand-text">
+          <span class="brand-name">产业链韧性与智能服务实验室</span>
+          <span class="brand-sub">北京航空航天大学经济管理学院</span>
         </div>
-        <div class="view-switcher">
-          <button class="view-tab-btn active" id="viewPanoramaBtn" type="button"></button>
-          <button class="view-tab-btn" id="viewTreeBtn" type="button"></button>
-        </div>
-      </div>
-
-      <div id="panoramaViewWrap" class="panorama-layout">
-        <div class="graph-canvas-card">
-          <div id="knowledgeGraphCanvas"></div>
-          <div class="graph-legend" id="graphLegend"></div>
-        </div>
-        <div class="tree-detail-panel" id="panoramaDetail"></div>
-      </div>
-
-      <div id="treeViewWrap" class="tree-layout" style="display:none;">
-        <aside class="tree-sidebar" id="treeSidebar"></aside>
-        <main class="tree-detail-panel" id="treeDetail"></main>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">首页</a><a class="nav-link active" href="research.html">研究方向</a><a class="nav-link" href="agents.html">智能体产品</a><a class="nav-link" href="publications.html">学术成果</a><a class="nav-link" href="observatory.html">韧性观察</a><a class="nav-link" href="songwenyan.html">导师主页</a><a class="nav-link" href="collaboration.html">企业合作</a>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-link" href="en/research.html" aria-label="Switch language">EN</a>
+        <a class="nav-cta" href="join.html">招贤纳新</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
       </div>
     </div>
-  </section>
-
-  <!-- 2. 研究理念与方法总架构（从主页收敛至此，保持主页轻量化） -->
-  <section class="section section-subtle">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <div class="section-eyebrow">AIMS &amp; METHODOLOGY</div>
-          <h2 class="section-title" id="pillarsHeading"></h2>
-          <p class="section-desc" id="pillarsDesc"></p>
-        </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a class="nav-link" href="index.html">首页</a><a class="nav-link active" href="research.html">研究方向</a><a class="nav-link" href="agents.html">智能体产品</a><a class="nav-link" href="publications.html">学术成果</a><a class="nav-link" href="observatory.html">韧性观察</a><a class="nav-link" href="songwenyan.html">导师主页</a><a class="nav-link" href="collaboration.html">企业合作</a><a class="nav-link" href="join.html" style="font-weight:700;color:#102a4e;">招贤纳新</a>
       </div>
-      <div class="pillars-grid" id="pillarsGrid"></div>
-      <div class="framework-card">
-        <div class="framework-head">
-          <div>
-            <h3 style="margin:0;color:var(--brand-primary);font-size:17px;" id="fwTitle"></h3>
-            <p style="margin:4px 0 0;font-size:13px;color:var(--text-muted);" id="fwSub"></p>
+    </div>
+  </header>
+
+  <main>
+
+    <div class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a> / <span>研究方向与项目</span></div>
+        <h1 class="section-title">三大研究方向、交互图谱与在研项目</h1>
+        <p class="section-desc">点击任意研究节点（桌面端支持键盘 Enter/Space 导航，手机端自动切换为可触控列表视图）即可查看对应代表论文与智能体工具。</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="panorama-layout">
+          <div class="graph-canvas-card">
+            <h2 style="margin:0 0 12px;font-size:17px;color:#102a4e;">研究方向—论文—智能体关联视图</h2>
+            <div id="desktopGraphWrap">
+              <svg viewBox="0 0 680 250" width="100%" role="group" aria-label="Research Knowledge Graph">
+                <rect x="16" y="33" width="186" height="44" rx="6" fill="#102a4e"/><text x="109" y="59" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">01 · 产业链供应链韧性与安全</text><line x1="202" y1="55" x2="240" y2="55" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints" data-graph-node="ejor-2025-hidden-critical-elements"><rect x="240" y="36" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="304" y="59" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">EJOR (2025)</text></g><line x1="202" y1="55" x2="385" y2="55" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework" data-graph-node="ijpr-2026-resilient-pss"><rect x="385" y="36" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="449" y="59" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">IJPR (2026)</text></g><line x1="202" y1="55" x2="530" y2="55" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation" data-graph-node="ejor-2022-critical-factors"><rect x="530" y="36" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="594" y="59" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">EJOR (2022)</text></g><rect x="16" y="108" width="186" height="44" rx="6" fill="#1b5e7a"/><text x="109" y="134" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">02 · 数智化转型与智能产品服务系统</text><line x1="202" y1="130" x2="240" y2="130" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms" data-graph-node="jams-2026-configurational-fit"><rect x="240" y="111" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="304" y="134" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">JAMS (2026)</text></g><line x1="202" y1="130" x2="385" y2="130" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="Strategic configurations of digital technologies and servitization business model components" data-graph-node="jit-2026-digital-servitization"><rect x="385" y="111" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="449" y="134" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">JIT (2026)</text></g><line x1="202" y1="130" x2="530" y2="130" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="Substitution and complementarity dynamics in configurations of sustainable management practices" data-graph-node="ijopm-2022-sustainable-practices"><rect x="530" y="111" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="594" y="134" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">IJOPM (2022)</text></g><rect x="16" y="183" width="186" height="44" rx="6" fill="#9e4722"/><text x="109" y="209" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">03 · 质量 4.0 与风险智能</text><line x1="202" y1="205" x2="240" y2="205" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="A new approach for risk assessment of failure modes considering risk interaction and propagation effects" data-graph-node="ress-2021-fmea-propagation"><rect x="240" y="186" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="304" y="209" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">RESS (2021)</text></g><line x1="202" y1="205" x2="385" y2="205" stroke="#cbd5e1" stroke-width="1.6"/><g class="graph-node" tabindex="0" role="button" aria-label="Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method" data-graph-node="ieee-tr-2017-fmea-cloud"><rect x="385" y="186" width="128" height="38" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.4"/><text x="449" y="209" text-anchor="middle" fill="#102a4e" font-size="11" font-weight="600">IEEE Trans. Re</text></g>
+              </svg>
+            </div>
+            <div class="graph-mobile-list"><button class="graph-mobile-btn" type="button" data-mobile-node="ejor-2025-hidden-critical-elements"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">产业链供应链韧性与安全 · EJOR (2025) · Vol. 327, Issue 2, pp. 592–605</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="ijpr-2026-resilient-pss"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">产业链供应链韧性与安全 · IJPR (2026) · Vol. 64, Issue 13, pp. 5315–5337</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="ejor-2022-critical-factors"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">产业链供应链韧性与安全 · EJOR (2022) · DOI: 10.1016/j.ejor.2022.02.012</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="jams-2026-configurational-fit"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">数智化转型与智能产品服务系统 · JAMS (2026) · Vol. 54, Issue 5, pp. 1508–1529</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="jit-2026-digital-servitization"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">数智化转型与智能产品服务系统 · JIT (2026) · Vol. 41, Issue 2, pp. 126–147</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">Strategic configurations of digital technologies and servitization business model components</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="ijopm-2022-sustainable-practices"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">数智化转型与智能产品服务系统 · IJOPM (2022) · Vol. 42, Issue 11, pp. 1711–1731</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">Substitution and complementarity dynamics in configurations of sustainable management practices</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="springer-2026-smart-pss-ssc"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">数智化转型与智能产品服务系统 · Springer Monograph (2026) · ISBN 978-981-95-5266-5</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">Smart Product-Service Systems and Sustainable Supply Chains Co-design</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="ress-2021-fmea-propagation"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">质量 4.0 与风险智能 · RESS (2021) · Vol. 216, Article 108044</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">A new approach for risk assessment of failure modes considering risk interaction and propagation effects</div></button><button class="graph-mobile-btn" type="button" data-mobile-node="ieee-tr-2017-fmea-cloud"><div style="font-size:11.5px;color:#1b5e7a;font-weight:700;">质量 4.0 与风险智能 · IEEE Trans. Reliability (2017) · Vol. 66, No. 4, pp. 1058–1072</div><div style="font-size:13.5px;font-weight:600;color:#102a4e;margin-top:2px;">Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method</div></button></div>
           </div>
-          <span class="tag-pill tag-pill-accent" id="fwBadge"></span>
+          <aside class="tree-detail-panel" id="graphDetailPanel"></aside>
         </div>
-        <div class="framework-svg-box" id="fwSvgMount"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3. 各方向详细卡片与相关论文跳转 -->
-  <section class="section">
+    <section class="section section-subtle">
+      <div class="container" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="section-header" style="margin-bottom:6px;">
+          <div>
+            <div class="section-eyebrow">PILLARS &amp; CROSSCUTTING THEME</div>
+            <h2 class="section-title">三大方向详述与“人机融合”贯穿主线</h2>
+          </div>
+        </div>
+        <article class="card-box" id="resilience"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span class="direction-num">01</span><h3 style="margin:0;color:#102a4e;font-size:19px;">产业链供应链韧性与安全</h3></div><p style="margin:0 0 8px;font-weight:600;color:#1b5e7a;">复杂关联网络中，关键断供节点与级联风险如何早期识别并实现自适应重构？</p><p style="margin:0 0 12px;color:#334155;">融合复杂网络影响动力学、结构约束建模与自适应韧性框架，服务民用航空、新能源等高端制造产业链安全评估与断供预警。</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" href="papers/ejor-2025-hidden-critical-elements.html">代表论文：EJOR (2025) · 结构约束下隐性关键节点识别</a><a class="btn btn-secondary btn-sm" href="agent-chainmind.html">支撑工具：链脑 · ChainMind（供应链风险预警智能体）</a></div></article><article class="card-box" id="smart-pss"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span class="direction-num">02</span><h3 style="margin:0;color:#102a4e;font-size:19px;">数智化转型与智能产品服务系统</h3></div><p style="margin:0 0 8px;font-weight:600;color:#1b5e7a;">制造企业的数字技术、实体产品与增值服务模块应如何避免盲目叠加，实现精准协同配置？</p><p style="margin:0 0 12px;color:#334155;">揭示产品-服务-数字技术组合的组态适配边界，研究服务化商业模式创新与可持续供应商协同配置优化。</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" href="papers/jams-2026-configurational-fit.html">代表论文：JAMS (2026) · 产品、服务与数字技术组态适配</a><a class="btn btn-secondary btn-sm" href="agent-mas-aps.html">支撑工具：群策 · MAS-APS（多智能体协同排产）</a></div></article><article class="card-box" id="quality-risk"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><span class="direction-num">03</span><h3 style="margin:0;color:#102a4e;font-size:19px;">质量 4.0 与风险智能</h3></div><p style="margin:0 0 8px;font-weight:600;color:#1b5e7a;">面对多源非结构化运维反馈与失效交互，企业 FMEA 与质量控制如何摆脱形式化？</p><p style="margin:0 0 12px;color:#334155;">将云模型、粗糙集、评论语义挖掘与失效风险传播图融入 FMEA 决策流程，提升复杂装备与动力电池全生命周期质量韧性。</p><div style="display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" href="papers/ress-2021-fmea-propagation.html">代表论文：RESS (2021) · 考虑风险交互与传播的 FMEA 方法</a><a class="btn btn-secondary btn-sm" href="agent-fmea.html">支撑工具：见微 · FMEA Agent（智能风险分析助手）</a></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="grants">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">FUNDED GRANTS</div>
+            <h2 class="section-title">公开发布的国家级科研项目</h2>
+            <p class="section-desc">注：严格遵守科研合规与保密要求，仅展示经公开渠道可查的非涉密项目。</p>
+          </div>
+        </div>
+        <div class="pub-list"><article class="pub-item"><div><div class="pub-badges"><span class="tier-badge">国家自然科学基金面上项目</span><span class="tag-pill tag-pill-accent">2025-01 – 2028-12</span><span class="tag-pill">主持</span></div><h3 class="pub-title">关联风险态势下产品服务系统的韧性评估与自适应韧性优化</h3><p class="pub-venue">项目批准号 / 公开标识：72471014</p></div></article><article class="pub-item"><div><div class="pub-badges"><span class="tier-badge">国家自然科学基金项目</span><span class="tag-pill tag-pill-accent">Early / Historical</span><span class="tag-pill">主持</span></div><h3 class="pub-title">产品服务系统需求管理新方法研究（Developing new methods for PSS requirements management）</h3><p class="pub-venue">项目批准号 / 公开标识：NSFC (Public Archive)</p></div></article><article class="pub-item"><div><div class="pub-badges"><span class="tier-badge">国家重点研发计划及国家自然科学基金等</span><span class="tag-pill tag-pill-accent">3+ National Programs</span><span class="tag-pill">主持 / 参与</span></div><h3 class="pub-title">主持/参与包括国家重点研发计划、国家自然科学基金等 3 项以上国家级科研课题（详细公开清单依学校规范持续更新）</h3><p class="pub-venue">项目批准号 / 公开标识：National Key R&amp;D / NSFC</p></div></article></div>
+      </div>
+    </section>
+
+    <section class="section section-subtle" id="international">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">INTERNATIONAL COLLABORATION</div>
+            <h2 class="section-title">国际合作网络与访问/联合培养入口</h2>
+            <p class="section-desc">欢迎海内外学者开展访问研究、博士生联合培养、国际专刊组织与联合基金申报。</p>
+          </div>
+          <a class="section-more" href="join.html">访学与联合培养 &rarr;</a>
+        </div>
+        <div class="grid-3"><article class="card-box"><h3 style="margin:0 0 8px;font-size:16.5px;color:#102a4e;">德国 · 慕尼黑工业大学 (TUM)</h3><p style="margin:0;font-size:13.5px;color:#334155;">宋文燕教授 2016–2017 年于慕尼黑工业大学从事博士后研究，长期围绕智能制造服务、复杂产品开发与质量工程开展合作研究。</p></article><article class="card-box"><h3 style="margin:0 0 8px;font-size:16.5px;color:#102a4e;">瑞典 · 林雪平大学 (Linköping University)</h3><p style="margin:0;font-size:13.5px;color:#334155;">与 Tomohiko Sakao 教授等学者合作在 CIRP Annals (2017)、Journal of Cleaner Production (2017, 2018) 发表可持续产品服务系统核心论文。</p></article><article class="card-box"><h3 style="margin:0 0 8px;font-size:16.5px;color:#102a4e;">美国 · 杜肯大学等北美合作学者</h3><p style="margin:0;font-size:13.5px;color:#334155;">与 Robert Sroufe 教授等学者合作在 IJOPM (2022) 发表可持续运营管理实践互补与替代效应研究。</p></article></div>
+      </div>
+    </section>
+
+    <script id="researchNodesJson" type="application/json">[{"id": "ejor-2025-hidden-critical-elements", "directionId": "resilience", "directionLabel": "产业链供应链韧性与安全", "title": "Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints", "venue": "EJOR (2025) · Vol. 327, Issue 2, pp. 592–605", "summary": "在存在复杂相互关联与物理/组织结构约束的系统（如多层供应链）中，表面看似非核心、却能在级联冲击下引发系统崩溃的“隐性关键要素”如何准确识别？", "finding": "提出了考虑结构约束的影响动力学分析方法，弥补了传统网络中心性指标忽略真实运行约束与非对称传导的不足。", "agentName": "链脑 · ChainMind", "agentUrl": "agent-chainmind.html", "paperUrl": "papers/ejor-2025-hidden-critical-elements.html", "bibtex": "@article{zhou2025identifying,\n  title={Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints},\n  author={Zhou, Caibo and Song, Wenyan and Wang, Huiwen and Wang, Lihong},\n  journal={European Journal of Operational Research},\n  volume={327},\n  number={2},\n  pages={592--605},\n  year={2025}\n}"}, {"id": "ijpr-2026-resilient-pss", "directionId": "resilience", "directionLabel": "产业链供应链韧性与安全", "title": "Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework", "venue": "IJPR (2026) · Vol. 64, Issue 13, pp. 5315–5337", "summary": "面向工业 5.0“以人为本、可持续、强韧性”的要求，复杂产品服务系统（PSS）如何构建动态自适应韧性管理框架？", "finding": "提出了面向工业 5.0 的自适应 PSS 韧性管理框架，整合风险感知识别、人机协同响应与可持续恢复重构环节。", "agentName": "链脑 · ChainMind", "agentUrl": "agent-chainmind.html", "paperUrl": "papers/ijpr-2026-resilient-pss.html", "bibtex": "@article{song2026towards,\n  title={Towards resilient product-service systems in Industry 5.0: a self-adaptive resilience management framework},\n  author={Song, Wenyan and Zhang, T. and Zhou, Caibo},\n  journal={International Journal of Production Research},\n  volume={64},\n  number={13},\n  pages={5315--5337},\n  year={2026}\n}"}, {"id": "ejor-2022-critical-factors", "directionId": "resilience", "directionLabel": "产业链供应链韧性与安全", "title": "Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation", "venue": "EJOR (2022) · DOI: 10.1016/j.ejor.2022.02.012", "summary": "在要素存在异质关联且影响随路径不断衰减的复杂系统中，如何精准排序真正主导系统行为的关键因素？", "finding": "提出了一种同时刻画异质影响关系与跨路径强度衰减机制的系统关键要素识别方法。", "agentName": "链脑 · ChainMind", "agentUrl": "agent-chainmind.html", "paperUrl": "papers/ejor-2022-critical-factors.html", "bibtex": "@article{wang2022identifying,\n  title={Identifying critical factors in systems with interrelated components: A method considering heterogeneous influence and strength attenuation},\n  author={Wang, Qun and Jia, Guozhu and Song, Wenyan},\n  journal={European Journal of Operational Research},\n  year={2022},\n  doi={10.1016/j.ejor.2022.02.012}\n}"}, {"id": "jams-2026-configurational-fit", "directionId": "smart-pss", "directionLabel": "数智化转型与智能产品服务系统", "title": "When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms", "venue": "JAMS (2026) · Vol. 54, Issue 5, pp. 1508–1529", "summary": "制造企业在推进服务化与数智化转型时，产品能力、服务模块与数字技术是否“堆得越多越好”？三者之间存在怎样的组态适配规律？", "finding": "揭示了制造企业中“越多未必越好”的非单调规律：脱离产品与服务业务适配的单纯数字技术叠加不仅无法提升绩效，反而带来协调成本与冗余。", "agentName": "群策 · MAS-APS", "agentUrl": "agent-mas-aps.html", "paperUrl": "papers/jams-2026-configurational-fit.html", "bibtex": "@article{song2026when,\n  title={When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms},\n  author={Song, Wenyan and Zhu, Yue and Zhou, Caibo},\n  journal={Journal of the Academy of Marketing Science},\n  volume={54},\n  number={5},\n  pages={1508--1529},\n  year={2026}\n}"}, {"id": "jit-2026-digital-servitization", "directionId": "smart-pss", "directionLabel": "数智化转型与智能产品服务系统", "title": "Strategic configurations of digital technologies and servitization business model components", "venue": "JIT (2026) · Vol. 41, Issue 2, pp. 126–147", "summary": "不同类型的数字技术战略应如何与服务化商业模式的核心要素组合配套，才能支撑企业成功实现数字化服务化转型？", "finding": "从组态视角解析了物联网感知、数据分析、平台连接等数字技术要素与服务价值主张、交付渠道及收益机制的匹配模式。", "agentName": "群策 · MAS-APS", "agentUrl": "agent-mas-aps.html", "paperUrl": "papers/jit-2026-digital-servitization.html", "bibtex": "@article{song2026strategic,\n  title={Strategic configurations of digital technologies and servitization business model components},\n  author={Song, Wenyan and Zhu, Yue},\n  journal={Journal of Information Technology},\n  volume={41},\n  number={2},\n  pages={126--147},\n  year={2026}\n}"}, {"id": "ijopm-2022-sustainable-practices", "directionId": "smart-pss", "directionLabel": "数智化转型与智能产品服务系统", "title": "Substitution and complementarity dynamics in configurations of sustainable management practices", "venue": "IJOPM (2022) · Vol. 42, Issue 11, pp. 1711–1731", "summary": "企业推行的各类可持续运营管理实践之间，究竟是彼此互补增强还是在特定条件下相互替代？不同实践组合如何影响综合绩效？", "finding": "系统实证剖析了可持续供应链与运营管理实践组合中的替代（Substitution）与互补（Complementarity）动态关系。", "agentName": "链脑 · ChainMind", "agentUrl": "agent-chainmind.html", "paperUrl": "papers/ijopm-2022-sustainable-practices.html", "bibtex": "@article{song2022substitution,\n  title={Substitution and complementarity dynamics in configurations of sustainable management practices},\n  author={Song, Wenyan and Han, Y. H. and Sroufe, R.},\n  journal={International Journal of Operations \\& Production Management},\n  volume={42},\n  number={11},\n  pages={1711--1731},\n  year={2022},\n  doi={10.1108/IJOPM-10-2021-0647}\n}"}, {"id": "springer-2026-smart-pss-ssc", "directionId": "smart-pss", "directionLabel": "数智化转型与智能产品服务系统", "title": "Smart Product-Service Systems and Sustainable Supply Chains Co-design", "venue": "Springer Monograph (2026) · ISBN 978-981-95-5266-5", "summary": "智能产品服务系统（Smart PSS）前端个性化配置，如何与后端可持续供应商网络实现真正的双层协同设计？", "finding": "系统提出了 Smart PSS 与可持续供应链协同设计（Co-design）的理论框架与量化建模体系。", "agentName": "群策 · MAS-APS", "agentUrl": "agent-mas-aps.html", "paperUrl": "papers/springer-2026-smart-pss-ssc.html", "bibtex": "@book{liu2026smart,\n  title={Smart Product-Service Systems and Sustainable Supply Chains Co-design},\n  author={Liu, Lingdi and Song, Wenyan},\n  publisher={Springer},\n  year={2026},\n  isbn={978-981-95-5266-5}\n}"}, {"id": "ress-2021-fmea-propagation", "directionId": "quality-risk", "directionLabel": "质量 4.0 与风险智能", "title": "A new approach for risk assessment of failure modes considering risk interaction and propagation effects", "venue": "RESS (2021) · Vol. 216, Article 108044", "summary": "传统 FMEA 假设各失效模式彼此独立且用简单乘积求 RPN，在复杂系统存在风险交互与级联传播时，如何给出更符合实际后果的风险评估排序？", "finding": "构建了显式刻画失效模式之间交互强度与多步传播效应的风险评估模型，考虑了初始触发强度对风险传播衰减的影响。", "agentName": "见微 · FMEA Agent", "agentUrl": "agent-fmea.html", "paperUrl": "papers/ress-2021-fmea-propagation.html", "bibtex": "@article{wang2021new,\n  title={A new approach for risk assessment of failure modes considering risk interaction and propagation effects},\n  author={Wang, Qun and Jia, Guozhu and Jia, Yuning and Song, Wenyan},\n  journal={Reliability Engineering \\& System Safety},\n  volume={216},\n  pages={108044},\n  year={2021}\n}"}, {"id": "ieee-tr-2017-fmea-cloud", "directionId": "quality-risk", "directionLabel": "质量 4.0 与风险智能", "title": "Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method", "venue": "IEEE Trans. Reliability (2017) · Vol. 66, No. 4, pp. 1058–1072", "summary": "专家评估失效模式时往往同时存在主观模糊性与随机波动，如何将其严谨转化为可靠的风险优先排序？", "finding": "将云模型理论与 PROMETHEE 优序法结合，同时表征专家评价中的模糊性与随机不确定性。", "agentName": "见微 · FMEA Agent", "agentUrl": "agent-fmea.html", "paperUrl": "papers/ieee-tr-2017-fmea-cloud.html", "bibtex": "@article{liu2017failure,\n  title={Failure Mode and Effect Analysis Using Cloud Model Theory and PROMETHEE Method},\n  author={Liu, Hu-Chen and You, Jian-Xin and Song, Wenyan},\n  journal={IEEE Transactions on Reliability},\n  volume={66},\n  number={4},\n  pages={1058--1072},\n  year={2017}\n}"}]</script>
+  </main>
+
+
+  <footer class="site-footer">
     <div class="container">
-      <div class="section-header">
+      <div class="footer-grid">
         <div>
-          <div class="section-eyebrow">RESEARCH THEMES &amp; PROGRAMS</div>
-          <h2 class="section-title" id="allThemesTitle"></h2>
+          <h4 class="footer-heading">产业链韧性与智能服务实验室</h4>
+          <p style="margin:0 0 8px;font-size:13.5px;color:#e2e8f0;font-weight:600;">北京航空航天大学经济管理学院</p>
+          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">行为与运作管理系 · 管理科学与工程学科</p>
+          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">北京市海淀区学院路37号 · 北京航空航天大学经济管理学院</p>
+          <p style="margin:0;font-size:13px;">Email: <a href="mailto:songwenyan@buaa.edu.cn" style="color:#93c5fd;">songwenyan@buaa.edu.cn</a></p>
+        </div>
+        <div>
+          <h4 class="footer-heading">科研方向与工具</h4>
+          <ul class="footer-links">
+            <li><a href="research.html">三大研究方向与在研项目</a></li>
+            <li><a href="agents.html">三大决策智能体产品</a></li>
+            <li><a href="publications.html">学术论文、专著与专利</a></li>
+            <li><a href="observatory.html">重点产业链韧性观察（季刊）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">团队发展与产业合作</h4>
+          <ul class="footer-links">
+            <li><a href="songwenyan.html">宋文燕教授学术主页</a></li>
+            <li><a href="collaboration.html">企业合作与高管课程</a></li>
+            <li><a href="join.html">博士后、博硕招生与访学</a></li>
+            <li><a href="news.html">新闻动态归档</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">官方学术档案入口</h4>
+          <ul class="footer-links">
+            <li><a href="https://sem.buaa.edu.cn/info/1131/12361.htm" target="_blank" rel="noopener">北京航空航天大学教师主页</a></li>
+            <li><a href="https://scholar.google.com/citations?user=AUG8X5wAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar (AUG8X5wAAAAJ)</a></li>
+            <li><a href="https://www.researchgate.net/profile/Wenyan_Song2" target="_blank" rel="noopener">ResearchGate Profile</a></li>
+          </ul>
         </div>
       </div>
-      <div class="themes-list" id="allThemesList"></div>
-    </div>
-  </section>
-
-  <!-- 4. 基金资助与科研项目清单 (#projects) -->
-  <section class="section section-subtle" id="projects">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <div class="section-eyebrow">FUNDED GRANTS &amp; PROJECTS</div>
-          <h2 class="section-title" id="projectsTitle"></h2>
-          <p class="section-desc" id="projectsDesc"></p>
-        </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 产业链韧性与智能服务实验室 · 北京航空航天大学经济管理学院</span>
+        <span>注：当前页眉及页脚仅作学院文字署名，校徽图形使用按学校规定报批。</span>
       </div>
-      <div class="pub-list" id="projectsListMount"></div>
     </div>
-  </section>
-
-  <div id="site-footer-mount"></div>
-
-  <script src="data/site-data.js"></script>
+  </footer>
   <script src="js/main.js"></script>
-  <script>
-    (function () {
-      var D = window.LAB_DATA;
-      var selectedNodeId = D.themes[0].treeNodes[0].id;
-      var viewMode = "panorama";
-
-      function esc(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function findNode(nodeId) {
-        for (var i = 0; i < D.themes.length; i++) {
-          var th = D.themes[i];
-          for (var j = 0; j < th.treeNodes.length; j++) {
-            if (th.treeNodes[j].id === nodeId) return { theme: th, node: th.treeNodes[j] };
-          }
-        }
-        return { theme: D.themes[0], node: D.themes[0].treeNodes[0] };
-      }
-
-      function renderDetailHtml(theme, node, lang) {
-        return '<div class="pub-badges">' +
-            '<span class="tier-badge">' + esc(lang === "zh" ? theme.shortZh : theme.shortEn) + '</span>' +
-            '<span class="tag-pill tag-pill-accent">' + esc(node.venue) + '</span>' +
-          '</div>' +
-          '<h2 style="margin:10px 0 12px;color:#1b3b6f;font-size:21px;">' + esc(lang === "zh" ? node.titleZh : node.titleEn) + '</h2>' +
-          '<p style="margin:0 0 16px;color:#334155;font-size:14.5px;line-height:1.72;">' + esc(lang === "zh" ? node.abstractZh : node.abstractEn) + '</p>' +
-          '<div style="background:#f5f7fb;border:1px solid #e2e8f0;border-radius:6px;padding:12px 16px;margin-bottom:18px;">' +
-            '<strong style="font-size:13px;color:#1b3b6f;">' + (lang === "zh" ? "关联科研软件 / 原型系统：" : "Linked Prototype System: ") + '</strong>' +
-            '<a href="system-detail.html?id=' + esc(node.relatedSystemId || "sys-1") + '" style="color:#1d6fa5;font-weight:600;font-size:13.5px;">' + esc(node.relatedSystem) + ' →</a>' +
-          '</div>' +
-          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-            '<button class="btn btn-primary btn-sm" data-copy-bib-node="' + esc(node.id) + '" type="button">' + (lang === "zh" ? "一键复制 BibTeX" : "Copy BibTeX") + '</button>' +
-            '<button class="btn btn-secondary btn-sm" data-view-bib-node="' + esc(node.id) + '" type="button">' + (lang === "zh" ? "查看引用" : "View Citation") + '</button>' +
-            '<a class="btn btn-secondary btn-sm" href="publications.html?theme=' + esc(theme.id) + '">' + (lang === "zh" ? "该方向全部论文 →" : "All Papers in Theme →") + '</a>' +
-          '</div>';
-      }
-
-      function renderFrameworkSVG(lang) {
-        var zh = lang === "zh";
-        return '<svg viewBox="0 0 980 156" width="100%" style="display:block;font-family:inherit;">' +
-          '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d6fa5"/></marker></defs>' +
-          '<rect x="16" y="24" width="205" height="106" rx="8" fill="#ffffff" stroke="#1b3b6f" stroke-width="1.5"/>' +
-          '<text x="32" y="52" font-size="12" font-weight="700" fill="#1d6fa5">01 · ' + (zh ? "工业运营场景" : "Industrial Context") + '</text>' +
-          '<text x="32" y="76" font-size="13.5" font-weight="700" fill="#1b3b6f">' + (zh ? "复杂产品运维与服务需求" : "Complex PSS & Demand Data") + '</text>' +
-          '<text x="32" y="98" font-size="11.5" fill="#64748b">' + (zh ? "多源工单 / SLA 约束 / 文本挖掘" : "Logs / SLA / Requirement Texts") + '</text>' +
-          '<line x1="221" y1="77" x2="262" y2="77" stroke="#1d6fa5" stroke-width="2" marker-end="url(#arr)"/>' +
-          '<rect x="268" y="24" width="210" height="106" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>' +
-          '<text x="284" y="52" font-size="12" font-weight="700" fill="#0f766e">02 · ' + (zh ? "知识与机理建模" : "Knowledge & Theory") + '</text>' +
-          '<text x="284" y="76" font-size="13.5" font-weight="700" fill="#1b3b6f">' + (zh ? "知识图谱与决策机理" : "KG & Analytical Modeling") + '</text>' +
-          '<text x="284" y="98" font-size="11.5" fill="#64748b">' + (zh ? "事理抽取 / 不确定性刻画 / 博弈" : "Event Graph / Uncertainty / Game") + '</text>' +
-          '<line x1="478" y1="77" x2="519" y2="77" stroke="#1d6fa5" stroke-width="2" marker-end="url(#arr)"/>' +
-          '<rect x="525" y="24" width="205" height="106" rx="8" fill="#ffffff" stroke="#1d6fa5" stroke-width="1.5"/>' +
-          '<text x="541" y="52" font-size="12" font-weight="700" fill="#1d6fa5">03 · ' + (zh ? "运筹优化与智能" : "OR & AI Solvers") + '</text>' +
-          '<text x="541" y="76" font-size="13.5" font-weight="700" fill="#1b3b6f">' + (zh ? "稳健调度与风险评估" : "Robust Optimization & Risk") + '</text>' +
-          '<text x="541" y="98" font-size="11.5" fill="#64748b">' + (zh ? "多目标配置 / FMEA / ESG 权衡" : "Modular Config / FMEA / ESG") + '</text>' +
-          '<line x1="730" y1="77" x2="771" y2="77" stroke="#1d6fa5" stroke-width="2" marker-end="url(#arr)"/>' +
-          '<rect x="777" y="24" width="187" height="106" rx="8" fill="#1b3b6f"/>' +
-          '<text x="793" y="52" font-size="12" font-weight="700" fill="#93c5fd">04 · ' + (zh ? "软件与标准落地" : "Software & Impact") + '</text>' +
-          '<text x="793" y="76" font-size="13.5" font-weight="700" fill="#ffffff">' + (zh ? "科研决策平台与推广" : "Prototype Systems & Pilots") + '</text>' +
-          '<text x="793" y="98" font-size="11.5" fill="#cbd5e1">' + (zh ? "开源基准 / 顶刊发表 / 企业应用" : "Open Data / Papers / Industry") + '</text>' +
-        '</svg>';
-      }
-
-      function renderResearch() {
-        var lang = LabApp.getLang();
-        var zh = lang === "zh";
-        document.getElementById("bcHome").textContent = zh ? "首页" : "Home";
-        document.getElementById("bcCur").textContent = zh ? "研究与项目" : "Research & Projects";
-        document.getElementById("pageTitle").textContent = zh ? "研究图谱、方法体系与资助项目" : "Research Map, Methodology & Funded Projects";
-        document.getElementById("pageDesc").textContent = zh
-          ? "点击知识图谱节点或切换方向树查看成果关联，下方同步展示研究方法总架构、核心研究方向详述与在研资助项目列表。"
-          : "Explore our interactive knowledge graph, methodology pipeline, detailed research pillars, and funded grants.";
-
-        document.getElementById("graphToolbarLabel").textContent = zh
-          ? "点击图谱节点交互查看详情（当前已支持双视图联动）"
-          : "Click any node in the graph to inspect details";
-        document.getElementById("viewPanoramaBtn").textContent = zh ? "全景知识图谱" : "Knowledge Graph";
-        document.getElementById("viewTreeBtn").textContent = zh ? "方向树视图" : "Tree View";
-
-        document.getElementById("viewPanoramaBtn").classList.toggle("active", viewMode === "panorama");
-        document.getElementById("viewTreeBtn").classList.toggle("active", viewMode === "tree");
-        document.getElementById("panoramaViewWrap").style.display = viewMode === "panorama" ? "grid" : "none";
-        document.getElementById("treeViewWrap").style.display = viewMode === "tree" ? "grid" : "none";
-
-        var found = findNode(selectedNodeId);
-        var theme = found.theme;
-        var node = found.node;
-
-        document.getElementById("knowledgeGraphCanvas").innerHTML = LabApp.renderKnowledgeGraphSVG(selectedNodeId, lang);
-        document.getElementById("graphLegend").innerHTML =
-          '<span><i class="legend-dot" style="background:#1b3b6f;"></i>' + (zh ? "课题组核心" : "Group Core") + '</span>' +
-          '<span><i class="legend-dot" style="background:#1d6fa5;"></i>' + (zh ? "一级研究支柱" : "Research Pillar") + '</span>' +
-          '<span><i class="legend-dot" style="background:#c2592b;"></i>' + (zh ? "当前选中子课题" : "Selected Topic") + '</span>' +
-          '<span><i class="legend-dot" style="background:#eaf0f8;border:1px solid #1d6fa5;"></i>' + (zh ? "关联决策软件系统" : "Linked System") + '</span>';
-        document.getElementById("panoramaDetail").innerHTML = renderDetailHtml(theme, node, lang);
-
-        document.querySelectorAll("[data-graph-node]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            selectedNodeId = el.getAttribute("data-graph-node");
-            renderResearch();
-          });
-        });
-
-        var sidebarHtml = "";
-        D.themes.forEach(function (th) {
-          sidebarHtml += '<div class="tree-group-title">' + esc(zh ? th.zhTitle : th.enTitle) + '</div>';
-          th.treeNodes.forEach(function (nd) {
-            var active = nd.id === selectedNodeId;
-            sidebarHtml += '<button class="tree-node-btn ' + (active ? "active" : "") + '" data-node="' + esc(nd.id) + '" type="button">' +
-              esc(zh ? nd.titleZh : nd.titleEn) +
-            '</button>';
-          });
-        });
-        document.getElementById("treeSidebar").innerHTML = sidebarHtml;
-        document.getElementById("treeDetail").innerHTML = renderDetailHtml(theme, node, lang);
-
-        document.querySelectorAll("[data-node]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            selectedNodeId = btn.getAttribute("data-node");
-            renderResearch();
-          });
-        });
-
-        document.querySelectorAll("[data-copy-bib-node]").forEach(function (btn) {
-          btn.addEventListener("click", function () { LabApp.copyText(node.bibtex); });
-        });
-        document.querySelectorAll("[data-view-bib-node]").forEach(function (btn) {
-          btn.addEventListener("click", function () { LabApp.openBibtexModal(node.bibtex); });
-        });
-
-        /* Section 2: Pillars & Methodology Pipeline */
-        document.getElementById("pillarsHeading").textContent = zh ? "研究愿景与四阶段方法闭环" : "Vision & 4-Stage Methodology Loop";
-        document.getElementById("pillarsDesc").textContent = zh
-          ? "立足管理科学与工程学科特色，构建“场景需求抽象 → 知识机理建模 → 运筹与 AI 求解 → 决策平台落地”的闭环研究范式。"
-          : "An integrated MSE research paradigm connecting industrial demand, knowledge modeling, OR/AI solvers, and software impact.";
-        document.getElementById("pillarsGrid").innerHTML = D.pillars.map(function (pl) {
-          return '<div class="pillar-card">' +
-            '<div class="pillar-label">' + esc(pl.code) + '</div>' +
-            '<h3 class="pillar-title">' + esc(zh ? pl.zhTitle : pl.enTitle) + '</h3>' +
-            '<p class="pillar-text">' + esc(zh ? pl.zhDesc : pl.enDesc) + '</p>' +
-          '</div>';
-        }).join("");
-        document.getElementById("fwTitle").textContent = zh ? "数智化运营与 PSS 研究闭环架构" : "Research Methodology Pipeline";
-        document.getElementById("fwSub").textContent = zh ? "[占位：从产业实际问题到管理科学理论与决策软件原型]" : "[Placeholder: From industrial challenges to theory and software]";
-        document.getElementById("fwBadge").textContent = zh ? "管工方法论" : "MSE Pipeline";
-        document.getElementById("fwSvgMount").innerHTML = renderFrameworkSVG(lang);
-
-        /* Section 3: Themes Detail */
-        document.getElementById("allThemesTitle").textContent = zh ? "三大研究方向详细说明" : "Core Research Pillars";
-        document.getElementById("allThemesList").innerHTML = D.themes.map(function (t) {
-          return '<div class="theme-card" id="' + esc(t.id) + '">' +
-            '<div class="theme-num">' + esc(t.num) + '</div>' +
-            '<div>' +
-              '<h3 class="theme-title">' + esc(zh ? t.zhTitle : t.enTitle) + '</h3>' +
-              '<p class="theme-question">' + esc(zh ? t.zhQuestion : t.enQuestion) + '</p>' +
-              '<p class="theme-desc">' + esc(zh ? t.zhDesc : t.enDesc) + '</p>' +
-              '<div class="tag-row">' + t.tags.map(function (tg) { return '<span class="tag-pill">' + esc(tg) + '</span>'; }).join("") + '</div>' +
-            '</div>' +
-            '<div class="theme-actions">' +
-              '<a class="btn btn-secondary btn-sm" href="publications.html?theme=' + esc(t.id) + '">' + (zh ? "相关论文 ↗" : "Papers ↗") + '</a>' +
-            '</div>' +
-          '</div>';
-        }).join("");
-
-        /* Section 4: Funded Projects */
-        document.getElementById("projectsTitle").textContent = zh ? "科研项目与基金资助 [占位]" : "Funded Research Projects [Placeholder]";
-        document.getElementById("projectsDesc").textContent = zh
-          ? "展示国家级基金、省部级重点课题及高端装备企业横向研发项目清单占位。"
-          : "National grants, provincial programs, and industry collaborative R&D project slots.";
-        document.getElementById("projectsListMount").innerHTML = D.projects.map(function (prj) {
-          return '<article class="pub-item">' +
-            '<div>' +
-              '<div class="pub-badges">' +
-                '<span class="tier-badge">' + esc(zh ? prj.levelZh : prj.levelEn) + '</span>' +
-                '<span class="tag-pill tag-pill-accent">' + esc(zh ? prj.statusZh : prj.statusEn) + '</span>' +
-                '<span class="tag-pill">' + esc(prj.period) + '</span>' +
-                '<span class="tag-pill">' + esc(zh ? prj.roleZh : prj.roleEn) + '</span>' +
-              '</div>' +
-              '<h3 class="pub-title">' + esc(zh ? prj.zhTitle : prj.enTitle) + '</h3>' +
-              '<p class="pub-venue">' + esc(prj.code) + '</p>' +
-            '</div>' +
-          '</article>';
-        }).join("");
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        document.getElementById("viewPanoramaBtn").addEventListener("click", function () {
-          viewMode = "panorama";
-          renderResearch();
-        });
-        document.getElementById("viewTreeBtn").addEventListener("click", function () {
-          viewMode = "tree";
-          renderResearch();
-        });
-        renderResearch();
-      });
-      document.addEventListener("lab:langchange", renderResearch);
-    })();
-  </script>
+  
 </body>
 </html>

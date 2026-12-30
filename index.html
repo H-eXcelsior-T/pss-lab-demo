@@ -3,537 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PSS、可持续运营 课题组 | 产品服务系统与数智化运营</title>
+  <title>产业链韧性与智能服务实验室 | 北京航空航天大学经济管理学院</title>
+  <meta name="description" content="产业链韧性与智能服务实验室 (北京航空航天大学经济管理学院): 帮助制造企业看清供应链风险、管好质量、用好 AI。" />
+  <meta property="og:title" content="产业链韧性与智能服务实验室 | 北京航空航天大学经济管理学院" />
+  <meta property="og:description" content="产业链韧性与智能服务实验室 (北京航空航天大学经济管理学院): 帮助制造企业看清供应链风险、管好质量、用好 AI。" />
+  <meta property="og:type" content="website" />
+  <link rel="alternate" hreflang="zh-CN" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en/index.html" />
+  
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div id="site-header-mount"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-wrap" href="index.html">
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="#102a4e"/><path d="M11 28V12h7.2c3.2 0 5.3 1.7 5.3 4.5 0 2.1-1.2 3.6-3.2 4.2l3.8 7.3h-3.6l-3.3-6.6h-3V28H11zm3.2-9.2h3.7c1.6 0 2.6-.8 2.6-2.1s-1-2.1-2.6-2.1h-3.7v4.2z" fill="#ffffff"/><circle cx="29.5" cy="14" r="3" fill="#9e4722"/><path d="M26 28c1.9 0 4.5-.8 4.5-3.4 0-1.9-1.5-2.7-3.4-3.2l-1.4-.4" fill="none" stroke="#93c5fd" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div class="brand-text">
+          <span class="brand-name">产业链韧性与智能服务实验室</span>
+          <span class="brand-sub">北京航空航天大学经济管理学院</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html">首页</a><a class="nav-link" href="research.html">研究方向</a><a class="nav-link" href="agents.html">智能体产品</a><a class="nav-link" href="publications.html">学术成果</a><a class="nav-link" href="observatory.html">韧性观察</a><a class="nav-link" href="songwenyan.html">导师主页</a><a class="nav-link" href="collaboration.html">企业合作</a>
+      </nav>
+      <div class="header-actions">
+        <a class="lang-link" href="en/index.html" aria-label="Switch language">EN</a>
+        <a class="nav-cta" href="join.html">招贤纳新</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a class="nav-link active" href="index.html">首页</a><a class="nav-link" href="research.html">研究方向</a><a class="nav-link" href="agents.html">智能体产品</a><a class="nav-link" href="publications.html">学术成果</a><a class="nav-link" href="observatory.html">韧性观察</a><a class="nav-link" href="songwenyan.html">导师主页</a><a class="nav-link" href="collaboration.html">企业合作</a><a class="nav-link" href="join.html" style="font-weight:700;color:#102a4e;">招贤纳新</a>
+      </div>
+    </div>
+  </header>
 
   <main>
-    <!-- Hero Banner (CVEO-inspired clean left-to-right gradient, 5 guide buttons) -->
+
     <section class="hero-banner">
-      <div class="hero-bg-layer" id="heroBgLayer" style="background-image: url('assets/images/hero-bg.jpg');"></div>
+      <div class="hero-bg-layer" style="background-image: url('assets/images/hero-bg.jpg');"></div>
       <div class="hero-overlay"></div>
       <div class="hero-inner">
         <div class="container">
           <div class="hero-content">
-            <div class="hero-eyebrow" id="heroTagline"></div>
-            <h1 class="hero-title" id="heroTitle"></h1>
-            <div class="hero-subtitle" id="heroSubtitle"></div>
-            <p class="hero-desc" id="heroDesc"></p>
-            <div class="hero-actions" id="heroActions"></div>
+            <span class="hero-affiliation">北京航空航天大学经济管理学院 · 行为与运作管理系 · 管理科学与工程学科</span>
+            <h1 class="hero-title">产业链韧性与智能服务实验室</h1>
+            <p class="hero-value-prop">帮助制造企业看清供应链风险、管好质量、用好 AI。</p>
+            <p class="hero-desc">聚焦产业链供应链韧性与安全、数智化转型与智能产品服务系统（Smart PSS）、质量 4.0 与风险智能，将管理科学理论建模与多智能体决策支持原型结合。</p>
+            <div class="hero-actions">
+              <a class="btn-hero-solid" href="collaboration.html">企业合作与咨询</a>
+              <a class="btn-hero-glass" href="publications.html">代表成果与论文</a>
+            </div>
           </div>
-          <div class="hero-credit" id="heroCreditMount"></div>
         </div>
       </div>
-    </section>
-
-    <!-- 4-Column KPI Strip -->
-    <section class="kpi-strip">
-      <div class="container">
-        <div class="kpi-grid" id="kpiMount"></div>
-      </div>
-    </section>
-
-    <!-- Section 1 (White): 3-Column Research Directions (CVEO 01 | 02 | 03) -->
+    </section><section class="kpi-strip"><div class="container"><div class="kpi-grid"><a class="kpi-card" href="publications.html"><div class="kpi-value">80+</div><div class="kpi-label">发表学术论文</div><div class="kpi-source">Google Scholar 引用 6,600+ · H 指数 45（2026-12）</div></a><a class="kpi-card" href="research.html#grants"><div class="kpi-value">3+</div><div class="kpi-label">国家级科研项目</div><div class="kpi-source">含国自然面上 72471014、国家重点研发计划等</div></a><a class="kpi-card" href="publications.html?type=patent"><div class="kpi-value">5 项</div><div class="kpi-label">授权国家发明专利</div><div class="kpi-source">覆盖供应链配置、FMEA 风险评估与服务需求识别</div></a><a class="kpi-card" href="songwenyan.html"><div class="kpi-value">6 年</div><div class="kpi-label">连续高被引与前 2% 学者</div><div class="kpi-source">2020–2025 爱思唯尔中国高被引学者 / 斯坦福前 2% 榜单</div></a></div></div></section>
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
             <div class="section-eyebrow">RESEARCH DIRECTIONS</div>
-            <h2 class="section-title" id="sec1Title">核心研究方向</h2>
-            <p class="section-desc" id="sec1Sub"></p>
+            <h2 class="section-title">三大核心研究方向</h2>
+            <p class="section-desc">每个方向严格对应“一个核心问题 + 一篇代表作 + 一个智能体决策工具”，形成从机理建模到决策原型的闭环。</p>
           </div>
-          <a class="section-more" href="research.html" id="sec1Link">研究图谱 →</a>
+          <a class="section-more" href="research.html">研究图谱与项目 &rarr;</a>
         </div>
-        <div class="themes-three-col" id="themesMount"></div>
+        <div class="grid-3"><article class="direction-card"><div class="direction-head"><span class="direction-num">01</span><h3 style="margin:0;font-size:17.5px;color:#102a4e;">产业链供应链韧性与安全</h3></div><p class="direction-q">复杂关联网络中，关键断供节点与级联风险如何早期识别并实现自适应重构？</p><p style="margin:0;font-size:13.5px;color:#5b697c;">融合复杂网络影响动力学、结构约束建模与自适应韧性框架，服务民用航空、新能源等高端制造产业链安全评估与断供预警。</p><div class="tag-row"><span class=tag-pill>EJOR 2025</span><span class=tag-pill>IJPR 2026</span><span class=tag-pill>国自然 72471014</span></div><div class="direction-links"><a href="papers/ejor-2025-hidden-critical-elements.html">代表论文：EJOR (2025) · 结构约束下隐性关键节点识别 &rarr;</a><a href="agent-chainmind.html">支撑工具：链脑 · ChainMind（供应链风险预警智能体） &rarr;</a></div></article><article class="direction-card"><div class="direction-head"><span class="direction-num">02</span><h3 style="margin:0;font-size:17.5px;color:#102a4e;">数智化转型与智能产品服务系统</h3></div><p class="direction-q">制造企业的数字技术、实体产品与增值服务模块应如何避免盲目叠加，实现精准协同配置？</p><p style="margin:0;font-size:13.5px;color:#5b697c;">揭示产品-服务-数字技术组合的组态适配边界，研究服务化商业模式创新与可持续供应商协同配置优化。</p><div class="tag-row"><span class=tag-pill>JAMS 2026</span><span class=tag-pill>JIT 2026</span><span class=tag-pill>Springer 2026 专著</span></div><div class="direction-links"><a href="papers/jams-2026-configurational-fit.html">代表论文：JAMS (2026) · 产品、服务与数字技术组态适配 &rarr;</a><a href="agent-mas-aps.html">支撑工具：群策 · MAS-APS（多智能体协同排产） &rarr;</a></div></article><article class="direction-card"><div class="direction-head"><span class="direction-num">03</span><h3 style="margin:0;font-size:17.5px;color:#102a4e;">质量 4.0 与风险智能</h3></div><p class="direction-q">面对多源非结构化运维反馈与失效交互，企业 FMEA 与质量控制如何摆脱形式化？</p><p style="margin:0;font-size:13.5px;color:#5b697c;">将云模型、粗糙集、评论语义挖掘与失效风险传播图融入 FMEA 决策流程，提升复杂装备与动力电池全生命周期质量韧性。</p><div class="tag-row"><span class=tag-pill>RESS 2021</span><span class=tag-pill>IEEE Trans. Reliab.</span><span class=tag-pill>2 项授权专利</span></div><div class="direction-links"><a href="papers/ress-2021-fmea-propagation.html">代表论文：RESS (2021) · 考虑风险交互与传播的 FMEA 方法 &rarr;</a><a href="agent-fmea.html">支撑工具：见微 · FMEA Agent（智能风险分析助手） &rarr;</a></div></article></div>
+        <div class="thread-banner">
+          <div>
+            <strong style="color:#102a4e;">贯穿主线：人机融合与智能决策</strong>
+            <span style="color:#334155;margin-left:8px;">以群策 · MAS-APS 多智能体排产为核心载体，让领域专家经验与多智能体算法协同决策。</span>
+          </div>
+          <a class="btn btn-primary btn-sm" href="agent-mas-aps.html">查看群策 MAS-APS &rarr;</a>
+        </div>
       </div>
     </section>
-
-    <!-- Section 2 (Subtle): Compact News & Updates List -->
     <section class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">NEWS &amp; UPDATES</div>
-            <h2 class="section-title" id="sec2Title">新闻与近期动态</h2>
-            <p class="section-desc" id="sec2Sub"></p>
+            <div class="section-eyebrow">DECISION INTELLIGENCE AGENTS</div>
+            <h2 class="section-title">三大工业智能决策体原型</h2>
+            <p class="section-desc">面向供应链预警、质量 FMEA 风险控制与多品种排产三大真实企业难题（如实标注研究原型进度，团队正补充界面实拍演示）。</p>
           </div>
-          <a class="section-more" href="news.html" id="sec2Link">新闻归档 →</a>
+          <a class="section-more" href="agents.html">智能体总览 &rarr;</a>
         </div>
-        <div class="compact-news-list" id="newsMount"></div>
+        <div class="grid-3"><article class="agent-card"><div class="agent-visual"><svg viewBox="0 0 560 190" width="100%" role="img" aria-label="ChainMind Network Architecture"><rect width="560" height="190" rx="8" fill="#f8fafc"/><line x1="115" y1="95" x2="235" y2="55" stroke="#94a3b8" stroke-width="1.8"/><line x1="115" y1="95" x2="235" y2="135" stroke="#9e4722" stroke-width="2.2"/><line x1="275" y1="55" x2="405" y2="95" stroke="#1b5e7a" stroke-width="1.8"/><line x1="275" y1="135" x2="405" y2="95" stroke="#9e4722" stroke-width="2.2" stroke-dasharray="5 3"/><rect x="28" y="72" width="110" height="46" rx="6" fill="#102a4e"/><text x="83" y="92" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">多级配套企业</text><text x="83" y="108" text-anchor="middle" fill="#cbd5e1" font-size="10">BOM 与产能网</text><rect x="200" y="28" width="136" height="48" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.6"/><text x="268" y="49" text-anchor="middle" fill="#102a4e" font-size="11.5" font-weight="700">结构约束建模</text><text x="268" y="65" text-anchor="middle" fill="#5b697c" font-size="10">交期与替代弹性</text><rect x="200" y="112" width="136" height="48" rx="6" fill="#9e4722"/><text x="268" y="133" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">隐性关键瓶颈</text><text x="268" y="149" text-anchor="middle" fill="#fde68a" font-size="10">级联风险排序</text><rect x="392" y="70" width="140" height="50" rx="6" fill="#1b5e7a"/><text x="462" y="92" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">韧性重构预案</text><text x="462" y="108" text-anchor="middle" fill="#e0f2fe" font-size="10">备选切换与缓冲</text></svg></div><div class="agent-body"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:18px;color:#102a4e;">链脑 · ChainMind</h3><span class="status-badge status-proto">研究原型 · 企业试点对接中</span></div><div style="font-size:13px;font-weight:600;color:#9e4722;">解决企业痛点：关键供应商断供怎么提前预警？</div><p style="margin:0;font-size:13.5px;color:#5b697c;">基于结构约束影响动力学与复杂网络级联模型，识别隐藏高中心性薄弱节点并辅助制定多源替代预案。</p><div class="agent-foot"><span style="font-size:12px;color:#5b697c;">依托 3 篇代表论文 · 1 项专利</span><a class="btn btn-primary btn-sm" href="agent-chainmind.html">进入产品专页 &rarr;</a></div></div></article><article class="agent-card"><div class="agent-visual"><svg viewBox="0 0 560 190" width="100%" role="img" aria-label="FMEA Risk Propagation Diagram"><rect width="560" height="190" rx="8" fill="#f8fafc"/><rect x="24" y="34" width="144" height="52" rx="6" fill="#ffffff" stroke="#102a4e" stroke-width="1.5"/><text x="96" y="56" text-anchor="middle" fill="#102a4e" font-size="11.5" font-weight="700">运维台账与评论</text><text x="96" y="72" text-anchor="middle" fill="#5b697c" font-size="10">语义隐患抽取</text><rect x="24" y="108" width="144" height="52" rx="6" fill="#ffffff" stroke="#1b5e7a" stroke-width="1.5"/><text x="96" y="130" text-anchor="middle" fill="#102a4e" font-size="11.5" font-weight="700">云模型专家评价</text><text x="96" y="146" text-anchor="middle" fill="#5b697c" font-size="10">模糊与随机刻画</text><line x1="168" y1="60" x2="218" y2="95" stroke="#1b5e7a" stroke-width="1.8"/><line x1="168" y1="134" x2="218" y2="95" stroke="#1b5e7a" stroke-width="1.8"/><rect x="218" y="62" width="140" height="66" rx="6" fill="#102a4e"/><text x="288" y="88" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">风险传播图引擎</text><text x="288" y="106" text-anchor="middle" fill="#cbd5e1" font-size="10">耦合交互与衰减</text><line x1="358" y1="95" x2="396" y2="95" stroke="#9e4722" stroke-width="2"/><rect x="396" y="54" width="140" height="82" rx="6" fill="#9e4722"/><text x="466" y="86" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">动态风险重排</text><text x="466" y="105" text-anchor="middle" fill="#fde68a" font-size="10">消除 RPN 同分盲区</text><text x="466" y="121" text-anchor="middle" fill="#fde68a" font-size="10">阻断连锁失效</text></svg></div><div class="agent-body"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:18px;color:#102a4e;">见微 · FMEA Agent</h3><span class="status-badge status-proto">研究原型 · 算法模块可演示</span></div><div style="font-size:13px;font-weight:600;color:#9e4722;">解决企业痛点：FMEA 表格怎么不流于形式？</div><p style="margin:0;font-size:13.5px;color:#5b697c;">打通历史失效台账与售后/互联网评论文本，自动提取风险诱因并计算交互传播后的综合风险优先级。</p><div class="agent-foot"><span style="font-size:12px;color:#5b697c;">依托 2 篇代表论文 · 2 项专利</span><a class="btn btn-primary btn-sm" href="agent-fmea.html">进入产品专页 &rarr;</a></div></div></article><article class="agent-card"><div class="agent-visual"><svg viewBox="0 0 560 190" width="100%" role="img" aria-label="MAS-APS Human-AI Scheduling Diagram"><rect width="560" height="190" rx="8" fill="#f8fafc"/><rect x="24" y="26" width="124" height="40" rx="5" fill="#102a4e"/><text x="86" y="50" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">订单需求智能体</text><rect x="24" y="76" width="124" height="40" rx="5" fill="#1b5e7a"/><text x="86" y="100" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">产线资源智能体</text><rect x="24" y="126" width="124" height="40" rx="5" fill="#9e4722"/><text x="86" y="150" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">供应链协同智能体</text><line x1="148" y1="46" x2="210" y2="95" stroke="#64748b" stroke-width="1.6"/><line x1="148" y1="96" x2="210" y2="95" stroke="#64748b" stroke-width="1.6"/><line x1="148" y1="146" x2="210" y2="95" stroke="#64748b" stroke-width="1.6"/><rect x="210" y="50" width="144" height="90" rx="8" fill="#ffffff" stroke="#102a4e" stroke-width="1.8"/><text x="282" y="84" text-anchor="middle" fill="#102a4e" font-size="12" font-weight="700">人机协同谈判排程</text><text x="282" y="104" text-anchor="middle" fill="#5b697c" font-size="10">人工锁定 + 帕累托寻优</text><text x="282" y="120" text-anchor="middle" fill="#1b5e7a" font-size="10">动态插单快速重排</text><line x1="354" y1="95" x2="394" y2="95" stroke="#102a4e" stroke-width="2"/><rect x="394" y="42" width="142" height="106" rx="6" fill="#eef3f8" stroke="#1b5e7a" stroke-width="1.5"/><text x="465" y="64" text-anchor="middle" fill="#102a4e" font-size="11.5" font-weight="700">可执行调度甘特图</text><rect x="410" y="76" width="70" height="12" rx="3" fill="#102a4e"/><rect x="434" y="96" width="84" height="12" rx="3" fill="#1b5e7a"/><rect x="416" y="116" width="60" height="12" rx="3" fill="#9e4722"/></svg></div><div class="agent-body"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><h3 style="margin:0;font-size:18px;color:#102a4e;">群策 · MAS-APS</h3><span class="status-badge status-pilot">研究原型 · 人机协同框架研发中</span></div><div style="font-size:13px;font-weight:600;color:#9e4722;">解决企业痛点：多品种小批量与动态插单怎么排产？</div><p style="margin:0;font-size:13.5px;color:#5b697c;">由订单智能体、设备资源智能体与供应链约束智能体协同博弈，在急单插单与工艺约束下输出可解释、可微调排程方案。</p><div class="agent-foot"><span style="font-size:12px;color:#5b697c;">依托 3 篇代表论文 · 2 项专利</span><a class="btn btn-primary btn-sm" href="agent-mas-aps.html">进入产品专页 &rarr;</a></div></div></article></div>
       </div>
     </section>
-
-    <!-- Section 3 (White): Interactive Knowledge Graph -->
-    <section class="section" id="knowledge-graph-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">RESEARCH KNOWLEDGE GRAPH</div>
-            <h2 class="section-title" id="sec3Title">研究方向与科研成果图谱</h2>
-            <p class="section-desc" id="sec3Sub"></p>
-          </div>
-          <a class="section-more" href="research.html" id="sec3Link">图谱与方向树 →</a>
-        </div>
-        <div class="panorama-layout">
-          <div class="graph-canvas-card">
-            <div id="graphCanvasMount"></div>
-            <div class="graph-legend" id="graphLegendMount"></div>
-          </div>
-          <aside class="tree-detail-panel" id="graphDetailMount"></aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4 (Subtle): Representative Publications (2 Featured Teasers + List) -->
-    <section class="section section-subtle">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-eyebrow">REPRESENTATIVE PUBLICATIONS</div>
-            <h2 class="section-title" id="sec4Title">代表性学术成果</h2>
-            <p class="section-desc" id="sec4Sub"></p>
-          </div>
-          <a class="section-more" href="publications.html" id="sec4Link">浏览全部论文 →</a>
-        </div>
-        <div class="featured-pubs-grid" id="featuredPubsMount"></div>
-        <div class="pub-list" id="compactPubsMount"></div>
-      </div>
-    </section>
-
-    <!-- Section 5 (White): Software Systems & Open Benchmark Datasets -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">SOFTWARE &amp; DATASETS</div>
-            <h2 class="section-title" id="sec5Title">科研软件平台与开源基准</h2>
-            <p class="section-desc" id="sec5Sub"></p>
+            <div class="section-eyebrow">SELECTED FINDINGS</div>
+            <h2 class="section-title">三项代表作与核心发现</h2>
+            <p class="section-desc">不止罗列题目，为每篇代表作提供单页深度解读，包含科学问题、核心发现与企业管理启示（含 Springer 2026 新书）。</p>
           </div>
-          <a class="section-more" href="systems.html" id="sec5Link">全部软件与数据 →</a>
+          <a class="section-more" href="publications.html">全部论文与专利 &rarr;</a>
         </div>
-        <div class="systems-grid" id="systemsMount"></div>
-        <div class="datasets-grid" id="datasetsMount" style="margin-top: 22px;"></div>
+        <div class="grid-3"><article class="finding-card"><div class="pub-badges"><span class="tier-badge">ABS 4 期刊</span><span class="tag-pill tag-pill-accent">2025</span></div><h3 style="margin:0;font-size:16px;color:#102a4e;line-height:1.45;">Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints</h3><div style="font-size:12.5px;color:#5b697c;">Caibo Zhou, Wenyan Song*, Huiwen Wang, Lihong Wang · EJOR (2025) · Vol. 327, Issue 2, pp. 592–605</div><div class="finding-takeaway"><strong>核心发现：</strong>提出了考虑结构约束的影响动力学分析方法，弥补了传统网络中心性指标忽略真实运行约束与非对称传导的不足。</div><p style="margin:0;font-size:13.5px;color:#334155;"><strong>管理启示：</strong>企业排查供应链风险不能只看“年采购金额最大”或“直接供应商数量最多”的一级节点，应建立基于真实约束与传导路径的隐性关键要素诊断清单。</p><div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e2e8f0;"><a class="btn btn-primary btn-sm" href="papers/ejor-2025-hidden-critical-elements.html">查看论文深度解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{zhou2025identifying,
+  title={Identifying hidden critical elements in interconnected systems: An influence dynamics analysis approach considering structural constraints},
+  author={Zhou, Caibo and Song, Wenyan and Wang, Huiwen and Wang, Lihong},
+  journal={European Journal of Operational Research},
+  volume={327},
+  number={2},
+  pages={592--605},
+  year={2025}
+}">BibTeX</button></div></article><article class="finding-card"><div class="pub-badges"><span class="tier-badge">FT50 · ABS 4* 期刊</span><span class="tag-pill tag-pill-accent">2026</span></div><h3 style="margin:0;font-size:16px;color:#102a4e;line-height:1.45;">When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms</h3><div style="font-size:12.5px;color:#5b697c;">Wenyan Song, Yue Zhu, Caibo Zhou · JAMS (2026) · Vol. 54, Issue 5, pp. 1508–1529</div><div class="finding-takeaway"><strong>核心发现：</strong>揭示了制造企业中“越多未必越好”的非单调规律：脱离产品与服务业务适配的单纯数字技术叠加不仅无法提升绩效，反而带来协调成本与冗余。</div><p style="margin:0;font-size:13.5px;color:#334155;"><strong>管理启示：</strong>对制造企业数字化负责人而言，在立项工业互联网或 AI 工具前，应先审视现有服务交付机制与产品基础是否形成匹配组态，避免过度投资。</p><div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e2e8f0;"><a class="btn btn-primary btn-sm" href="papers/jams-2026-configurational-fit.html">查看论文深度解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{song2026when,
+  title={When more is not better: Configurational fit of product, service and digital technologies in manufacturing firms},
+  author={Song, Wenyan and Zhu, Yue and Zhou, Caibo},
+  journal={Journal of the Academy of Marketing Science},
+  volume={54},
+  number={5},
+  pages={1508--1529},
+  year={2026}
+}">BibTeX</button></div></article><article class="finding-card"><div class="pub-badges"><span class="tier-badge">SCI Q1 权威期刊</span><span class="tag-pill tag-pill-accent">2021</span></div><h3 style="margin:0;font-size:16px;color:#102a4e;line-height:1.45;">A new approach for risk assessment of failure modes considering risk interaction and propagation effects</h3><div style="font-size:12.5px;color:#5b697c;">Qun Wang, Guozhu Jia, Yuning Jia, Wenyan Song* · RESS (2021) · Vol. 216, Article 108044</div><div class="finding-takeaway"><strong>核心发现：</strong>构建了显式刻画失效模式之间交互强度与多步传播效应的风险评估模型，考虑了初始触发强度对风险传播衰减的影响。</div><p style="margin:0;font-size:13.5px;color:#334155;"><strong>管理启示：</strong>研发与质量团队编写 DFMEA/PFMEA 时，不能将表格每一行孤立打分，需要建立故障关联矩阵以抓出真正“牵一发动全身”的隐患源头。</p><div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #e2e8f0;"><a class="btn btn-primary btn-sm" href="papers/ress-2021-fmea-propagation.html">查看论文深度解读 &rarr;</a><button class="btn btn-secondary btn-sm" type="button" data-bib-text="@article{wang2021new,
+  title={A new approach for risk assessment of failure modes considering risk interaction and propagation effects},
+  author={Wang, Qun and Jia, Guozhu and Jia, Yuning and Song, Wenyan},
+  journal={Reliability Engineering \&amp; System Safety},
+  volume={216},
+  pages={108044},
+  year={2021}
+}">BibTeX</button></div></article></div>
       </div>
     </section>
-
-    <!-- Section 6 (Subtle): Team, Placements & Collapsible Honors -->
     <section class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">TEAM &amp; HONORS</div>
-            <h2 class="section-title" id="sec6Title">研究团队、培养去向与荣誉</h2>
-            <p class="section-desc" id="sec6Sub"></p>
+            <div class="section-eyebrow">INDUSTRY ENGAGEMENT &amp; OBSERVATORY</div>
+            <h2 class="section-title">企业合作方向与季度公共观察</h2>
+            <p class="section-desc">聚焦联合研发、专题咨询与高管培训三类合作，并筹备发布《重点产业链韧性观察》季刊公共数据产品。</p>
           </div>
-          <a class="section-more" href="people.html" id="sec6Link">全部成员 →</a>
+          <a class="section-more" href="collaboration.html">合作阶梯与表单 &rarr;</a>
         </div>
-        <div id="piMount"></div>
-        <div class="placement-grid" id="placementMount" style="margin-top: 20px;"></div>
-        <div class="accordion-box" id="honorsAccordion"></div>
+        <div class="grid-3"><article class="card-box" style="display:flex;flex-direction:column;gap:8px;"><h3 style="margin:0;font-size:16.5px;color:#102a4e;">工业制造数智化转型与智能服务配置协同方案</h3><p style="margin:0;font-size:13.5px;color:#5b697c;"><strong>场景背景：</strong>面向大型离散制造与智能装备企业转型期“产品智能化、服务同质化、交付协同难”痛点。</p><p style="margin:0;font-size:13.5px;color:#334155;"><strong>解决路径：</strong>运用产品-服务-数字技术组态适配模型与多目标双层协同配置框架。</p><p style="margin:auto 0 0;padding-top:10px;border-top:1px dashed #e2e8f0;font-size:13px;color:#1b5e7a;font-weight:600;">交付物：业务模块配置评估报告、智能制造服务诊断蓝图及核心算法原型脚本。</p></article><article class="card-box" style="display:flex;flex-direction:column;gap:8px;"><h3 style="margin:0;font-size:16.5px;color:#102a4e;">关键产品失效模式与动力电池质量风险评估</h3><p style="margin:0;font-size:13.5px;color:#5b697c;"><strong>场景背景：</strong>针对复杂机电产品与动力电池研发/运维环节传统 FMEA 依赖主观打分且忽视级联失效的问题。</p><p style="margin:0;font-size:13.5px;color:#334155;"><strong>解决路径：</strong>结合云模型不确定性评价、评论语义挖掘与失效传播图排序算法（支撑专利 ZL202210119973.1 等）。</p><p style="margin:auto 0 0;padding-top:10px;border-top:1px dashed #e2e8f0;font-size:13px;color:#1b5e7a;font-weight:600;">交付物：定制化 FMEA 风险重排序模型、交互传播图谱输出报告与见微·FMEA Agent 试用环境。</p></article><article class="card-box" style="display:flex;flex-direction:column;gap:8px;"><h3 style="margin:0;font-size:16.5px;color:#102a4e;">高管培训与标杆企业专题讲座</h3><p style="margin:0;font-size:13.5px;color:#5b697c;"><strong>场景背景：</strong>面向制造业、核电、航天及科技企业中高层研发与供应链管理骨干，梳理运营韧性与数智决策落地路径。</p><p style="margin:0;font-size:13.5px;color:#334155;"><strong>解决路径：</strong>围绕供应链风险预警、质量 4.0、产品服务系统创新开展案例拆解与工具研讨（曾为华为、航天五院、中广核等开展授课或咨询交流）。</p><p style="margin:auto 0 0;padding-top:10px;border-top:1px dashed #e2e8f0;font-size:13px;color:#1b5e7a;font-weight:600;">交付物：半天至两天定制内训课程包、企业现状诊断简报及联合研究可行性路线图。</p></article></div>
+        <div class="thread-banner" style="background:#ffffff;border-color:#cbd5e1;">
+          <div>
+            <strong style="color:#102a4e;">公共研究产品预告：《重点产业链韧性观察》（季刊双语先导栏）</strong>
+            <span style="color:#5b697c;margin-left:8px;">首期以民用航空产业链为试点，采用“1 个综合压力指数 + 3 维分析框架 + 1 页方法解读”。</span>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="observatory.html">查看观察专栏 &rarr;</a>
+        </div>
       </div>
     </section>
-
-    <!-- Section 7 (White): Industry Collaboration & Academic Exchange -->
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">INDUSTRY COLLABORATION</div>
-            <h2 class="section-title" id="sec7Title">产学研合作与学术交流</h2>
-            <p class="section-desc" id="sec7Sub"></p>
+            <div class="section-eyebrow">PRINCIPAL INVESTIGATOR &amp; NEWS</div>
+            <h2 class="section-title">课题组负责人、招贤纳新与动态</h2>
           </div>
-          <a class="section-more" href="join.html#collab" id="sec7Link">合作咨询 →</a>
+          <a class="section-more" href="news.html">新闻归档 &rarr;</a>
         </div>
-        <div class="impact-grid" id="impactMount"></div>
+        <div class="pi-home-grid">
+          <div class="pi-compact-card">
+            <div class="avatar-slot">
+              宋文燕教授<br/>高清证件照位
+            </div>
+            <div>
+              <h3 style="margin:0 0 4px;font-size:20px;color:#102a4e;">宋文燕 教授 · 博士生导师</h3>
+              <div style="font-size:13px;font-weight:600;color:#1b5e7a;margin-bottom:10px;">北京航空航天大学经济管理学院</div>
+              <p style="margin:0 0 14px;font-size:13.5px;color:#334155;">北京航空航天大学经济管理学院教授、博士生导师，上海交通大学工学博士、德国慕尼黑工业大学（TUM）博士后。2020–2025 连续 6 年入选爱思唯尔“中国高被引学者”及斯坦福“全球前 2% 顶尖科学家”。</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-primary btn-sm" href="songwenyan.html">宋老师独立主页 &rarr;</a>
+                <a class="btn btn-secondary btn-sm" href="join.html">博士后 / 博硕招生入口 &rarr;</a>
+              </div>
+            </div>
+          </div>
+          <div class="compact-news-list">
+            <a class="compact-news-row" href="papers/jams-2026-configurational-fit.html"><span style="font-size:12.5px;font-weight:700;color:#5b697c;">2026-10</span><div style="font-size:13.5px;font-weight:600;color:#102a4e;">与朱玥、周才博合作论文发表于国际权威期刊 JAMS（FT50 / ABS 4*）</div><span style="color:#1b5e7a;font-weight:700;">&rarr;</span></a><a class="compact-news-row" href="publications.html"><span style="font-size:12.5px;font-weight:700;color:#5b697c;">2026-06</span><div style="font-size:13.5px;font-weight:600;color:#102a4e;">数字技术与服务化商业模式战略组态研究发表于 JIT（ABS 4）与 IJPR（ABS 3）</div><span style="color:#1b5e7a;font-weight:700;">&rarr;</span></a><a class="compact-news-row" href="papers/springer-2026-smart-pss-ssc.html"><span style="font-size:12.5px;font-weight:700;color:#5b697c;">2026-02</span><div style="font-size:13.5px;font-weight:600;color:#102a4e;">与刘羚迪合著英文专著由 Springer 正式出版（Smart PSS 与可持续供应链协同设计）</div><span style="color:#1b5e7a;font-weight:700;">&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <div id="site-footer-mount"></div>
 
-  <script src="data/site-data.js"></script>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 class="footer-heading">产业链韧性与智能服务实验室</h4>
+          <p style="margin:0 0 8px;font-size:13.5px;color:#e2e8f0;font-weight:600;">北京航空航天大学经济管理学院</p>
+          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">行为与运作管理系 · 管理科学与工程学科</p>
+          <p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">北京市海淀区学院路37号 · 北京航空航天大学经济管理学院</p>
+          <p style="margin:0;font-size:13px;">Email: <a href="mailto:songwenyan@buaa.edu.cn" style="color:#93c5fd;">songwenyan@buaa.edu.cn</a></p>
+        </div>
+        <div>
+          <h4 class="footer-heading">科研方向与工具</h4>
+          <ul class="footer-links">
+            <li><a href="research.html">三大研究方向与在研项目</a></li>
+            <li><a href="agents.html">三大决策智能体产品</a></li>
+            <li><a href="publications.html">学术论文、专著与专利</a></li>
+            <li><a href="observatory.html">重点产业链韧性观察（季刊）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">团队发展与产业合作</h4>
+          <ul class="footer-links">
+            <li><a href="songwenyan.html">宋文燕教授学术主页</a></li>
+            <li><a href="collaboration.html">企业合作与高管课程</a></li>
+            <li><a href="join.html">博士后、博硕招生与访学</a></li>
+            <li><a href="news.html">新闻动态归档</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">官方学术档案入口</h4>
+          <ul class="footer-links">
+            <li><a href="https://sem.buaa.edu.cn/info/1131/12361.htm" target="_blank" rel="noopener">北京航空航天大学教师主页</a></li>
+            <li><a href="https://scholar.google.com/citations?user=AUG8X5wAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar (AUG8X5wAAAAJ)</a></li>
+            <li><a href="https://www.researchgate.net/profile/Wenyan_Song2" target="_blank" rel="noopener">ResearchGate Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 产业链韧性与智能服务实验室 · 北京航空航天大学经济管理学院</span>
+        <span>注：当前页眉及页脚仅作学院文字署名，校徽图形使用按学校规定报批。</span>
+      </div>
+    </div>
+  </footer>
   <script src="js/main.js"></script>
-  <script>
-    (function () {
-      var selectedNodeId = "pss-1";
-      var honorsOpen = false;
-
-      function esc(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function renderHero(lang) {
-        var D = window.LAB_DATA;
-        var b = D.brand[lang];
-        document.getElementById("heroTagline").textContent = b.tagline;
-        document.getElementById("heroTitle").textContent = b.heroTitle;
-        document.getElementById("heroSubtitle").textContent = b.heroSubtitle;
-        document.getElementById("heroDesc").textContent = b.heroDesc;
-        document.getElementById("heroCreditMount").textContent = b.photoCredit;
-
-        var btns = lang === "zh" ? [
-          { label: "论文目录", href: "publications.html", primary: true },
-          { label: "开源与数据", href: "systems.html#datasets", primary: false },
-          { label: "软件工具", href: "systems.html", primary: false },
-          { label: "加入我们", href: "join.html", primary: false },
-          { label: "合作咨询", href: "join.html#collab", primary: false }
-        ] : [
-          { label: "Publications", href: "publications.html", primary: true },
-          { label: "Open Datasets", href: "systems.html#datasets", primary: false },
-          { label: "Software Tools", href: "systems.html", primary: false },
-          { label: "Join Us", href: "join.html", primary: false },
-          { label: "Collaboration", href: "join.html#collab", primary: false }
-        ];
-
-        document.getElementById("heroActions").innerHTML = btns.map(function (btn) {
-          var cls = btn.primary ? "btn-hero-solid" : "btn-hero-glass";
-          return '<a class="' + cls + '" href="' + btn.href + '">' + esc(btn.label) + '</a>';
-        }).join("");
-      }
-
-      function renderSectionHeaders(lang) {
-        var zh = lang === "zh";
-        document.getElementById("sec1Title").textContent = zh ? "核心研究方向" : "Core Research Directions";
-        document.getElementById("sec1Sub").textContent = zh
-          ? "[占位：围绕智能产品服务系统、数智化知识管理与可持续质量运营管理三大主线开展基础理论与原型系统研究。]"
-          : "[Placeholder: Modeling and prototype systems across smart PSS configuration, knowledge engineering, and sustainable operations.]";
-        document.getElementById("sec1Link").textContent = zh ? "研究图谱 →" : "Research Graph →";
-
-        document.getElementById("sec2Title").textContent = zh ? "新闻与近期动态" : "News & Updates";
-        document.getElementById("sec2Sub").textContent = zh
-          ? "[占位：课题组最新论文录用、决策软件发布、科研项目立项及招生进展。]"
-          : "[Placeholder: Recent paper acceptances, software releases, grants, and recruitment notices.]";
-        document.getElementById("sec2Link").textContent = zh ? "新闻归档 →" : "All News →";
-
-        document.getElementById("sec3Title").textContent = zh ? "研究方向与科研成果图谱" : "Research Knowledge Graph";
-        document.getElementById("sec3Sub").textContent = zh
-          ? "点击图谱中的一级方向或子研究节点，右侧动态联展核心科学问题、代表性论文与对应决策软件原型。"
-          : "Click any cluster or sub-topic node to inspect research questions, key papers, and linked prototypes.";
-        document.getElementById("sec3Link").textContent = zh ? "图谱与方向树 →" : "Full Explorer →";
-
-        document.getElementById("sec4Title").textContent = zh ? "代表性学术成果" : "Representative Publications";
-        document.getElementById("sec4Sub").textContent = zh
-          ? "[占位：近五年管理科学与工程、工业工程领域高水平期刊论文与知识产权成果选粹。]"
-          : "[Placeholder: Selected high-impact journal articles and intellectual property from the past five years.]";
-        document.getElementById("sec4Link").textContent = zh ? "浏览全部论文 →" : "All Publications →";
-
-        document.getElementById("sec5Title").textContent = zh ? "科研软件平台与开源基准" : "Software Tools & Open Benchmarks";
-        document.getElementById("sec5Sub").textContent = zh
-          ? "[占位：点击软件卡片查看系统详情页与可复现接口，下方同步开放研究算例与知识图谱基准数据集。]"
-          : "[Placeholder: Click any software card for full details; open benchmark datasets are listed below.]";
-        document.getElementById("sec5Link").textContent = zh ? "全部软件与数据 →" : "All Tools & Data →";
-
-        document.getElementById("sec6Title").textContent = zh ? "研究团队、培养去向与荣誉" : "Team, Placements & Honors";
-        document.getElementById("sec6Sub").textContent = zh
-          ? "[占位：导师简介、毕业成员发展去向，以及可折叠展开的科研奖项与代表性竞赛获奖清单。]"
-          : "[Placeholder: Principal investigator, alumni placements, and expandable honors & competition awards.]";
-        document.getElementById("sec6Link").textContent = zh ? "全部成员 →" : "All Members →";
-
-        document.getElementById("sec7Title").textContent = zh ? "产学研合作与学术交流" : "Industry Collaboration & Exchange";
-        document.getElementById("sec7Sub").textContent = zh
-          ? "[占位：面向复杂装备制造与新能源运维场景，欢迎高校学者、企业研发团队洽谈课题联合申报与原型验证。]"
-          : "[Placeholder: Open for joint research proposals, benchmark evaluation, and enterprise decision system pilots.]";
-        document.getElementById("sec7Link").textContent = zh ? "合作咨询 →" : "Contact & Collab →";
-      }
-
-      function renderKPIs(lang) {
-        var D = window.LAB_DATA;
-        document.getElementById("kpiMount").innerHTML = D.kpis.map(function (k) {
-          return '<a class="kpi-card" href="' + esc(k.href) + '">' +
-            '<div class="kpi-value">' + esc(k.value) + '</div>' +
-            '<div class="kpi-label">' + esc(lang === "zh" ? k.zh : k.en) + '</div>' +
-          '</a>';
-        }).join("");
-      }
-
-      function renderThemes(lang) {
-        var D = window.LAB_DATA;
-        document.getElementById("themesMount").innerHTML = D.themes.map(function (t) {
-          return '<article class="theme-col-card">' +
-            '<div class="theme-col-head">' +
-              '<span class="theme-col-num">' + esc(t.num) + '</span>' +
-              '<h3 class="theme-title" style="margin:0;font-size:18px;">' + esc(lang === "zh" ? t.zhTitle : t.enTitle) + '</h3>' +
-            '</div>' +
-            '<a class="theme-question" href="research.html#' + esc(t.id) + '">' +
-              esc(lang === "zh" ? t.zhQuestion : t.enQuestion) + ' →' +
-            '</a>' +
-            '<p class="theme-desc">' + esc(lang === "zh" ? t.zhDesc : t.enDesc) + '</p>' +
-            '<div class="tag-row" style="margin-top:auto;">' +
-              t.tags.map(function (tag) { return '<span class="tag-pill">' + esc(tag) + '</span>'; }).join("") +
-            '</div>' +
-          '</article>';
-        }).join("");
-      }
-
-      function renderNews(lang) {
-        var D = window.LAB_DATA;
-        document.getElementById("newsMount").innerHTML = D.news.map(function (n) {
-          return '<a class="compact-news-row" href="' + esc(n.link) + '">' +
-            '<span style="font-size:13px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + esc(n.date) + '</span>' +
-            '<span class="tag-pill tag-pill-accent" style="justify-content:center;">' + esc(lang === "zh" ? n.categoryZh : n.categoryEn) + '</span>' +
-            '<div style="min-width:0;">' +
-              '<div style="font-size:14.5px;font-weight:700;color:var(--brand-primary);">' + esc(lang === "zh" ? n.titleZh : n.titleEn) + '</div>' +
-              '<div style="font-size:13px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(lang === "zh" ? n.summaryZh : n.summaryEn) + '</div>' +
-            '</div>' +
-            '<span style="color:var(--brand-secondary);font-weight:700;">→</span>' +
-          '</a>';
-        }).join("");
-      }
-
-      function findNodeById(nodeId) {
-        var themes = window.LAB_DATA.themes;
-        for (var i = 0; i < themes.length; i++) {
-          for (var j = 0; j < themes[i].treeNodes.length; j++) {
-            if (themes[i].treeNodes[j].id === nodeId) {
-              return { theme: themes[i], node: themes[i].treeNodes[j] };
-            }
-          }
-        }
-        return { theme: themes[0], node: themes[0].treeNodes[0] };
-      }
-
-      function renderKnowledgeGraph(lang) {
-        var canvas = document.getElementById("graphCanvasMount");
-        canvas.innerHTML = window.LabApp.renderKnowledgeGraphSVG(selectedNodeId, lang);
-
-        document.getElementById("graphLegendMount").innerHTML =
-          '<span><i class="legend-dot" style="background:#1b3b6f;"></i>' + (lang === "zh" ? "课题组核心" : "Group Core") + '</span>' +
-          '<span><i class="legend-dot" style="background:#1d6fa5;"></i>' + (lang === "zh" ? "一级研究支柱" : "Research Pillar") + '</span>' +
-          '<span><i class="legend-dot" style="background:#c2592b;"></i>' + (lang === "zh" ? "当前选中子课题" : "Selected Topic") + '</span>' +
-          '<span><i class="legend-dot" style="background:#eaf0f8;border:1px solid #1d6fa5;"></i>' + (lang === "zh" ? "关联决策软件系统" : "Linked System") + '</span>';
-
-        canvas.querySelectorAll("[data-graph-node]").forEach(function (el) {
-          el.addEventListener("click", function () {
-            selectedNodeId = el.getAttribute("data-graph-node");
-            renderKnowledgeGraph(lang);
-          });
-        });
-
-        var found = findNodeById(selectedNodeId);
-        var theme = found.theme;
-        var node = found.node;
-        var detailMount = document.getElementById("graphDetailMount");
-        detailMount.innerHTML =
-          '<div class="pub-badges">' +
-            '<span class="tier-badge">' + esc(theme.num) + ' · ' + esc(lang === "zh" ? theme.shortZh : theme.shortEn) + '</span>' +
-            '<span class="tag-pill tag-pill-accent">' + esc(node.venue) + '</span>' +
-          '</div>' +
-          '<h3 style="margin:10px 0 10px;color:var(--brand-primary);font-size:19px;">' + esc(lang === "zh" ? node.titleZh : node.titleEn) + '</h3>' +
-          '<p style="margin:0 0 14px;color:var(--text-body);font-size:14px;line-height:1.7;">' + esc(lang === "zh" ? node.abstractZh : node.abstractEn) + '</p>' +
-          '<div style="background:var(--bg-subtle);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:16px;font-size:13px;">' +
-            '<div style="margin-bottom:4px;"><strong style="color:var(--brand-primary);">' + (lang === "zh" ? "所属方向：" : "Theme: ") + '</strong>' + esc(lang === "zh" ? theme.zhTitle : theme.enTitle) + '</div>' +
-            '<div><strong style="color:var(--brand-primary);">' + (lang === "zh" ? "支撑原型：" : "Prototype: ") + '</strong>' + esc(node.relatedSystem) + '</div>' +
-          '</div>' +
-          '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-            '<a class="btn btn-primary btn-sm" href="system-detail.html?id=' + esc(node.relatedSystemId || "sys-1") + '">' + (lang === "zh" ? "查看关联系统 →" : "View Prototype →") + '</a>' +
-            '<button class="btn btn-secondary btn-sm" type="button" id="graphBibBtn">' + (lang === "zh" ? "查看 BibTeX" : "BibTeX") + '</button>' +
-          '</div>';
-
-        document.getElementById("graphBibBtn").addEventListener("click", function () {
-          window.LabApp.openBibtexModal(node.bibtex);
-        });
-      }
-
-      function renderPublications(lang) {
-        var D = window.LAB_DATA;
-        var featured = D.publications.filter(function (p) { return p.featured; });
-        var rest = D.publications.filter(function (p) { return !p.featured; });
-
-        var featMount = document.getElementById("featuredPubsMount");
-        featMount.innerHTML = featured.map(function (p) {
-          return '<article class="featured-pub-card">' +
-            '<div class="pub-teaser-box">' + window.LabApp.renderSystemMockupSVG(p.teaserVariant || "graph", lang) + '</div>' +
-            '<div>' +
-              '<div class="pub-badges">' +
-                '<span class="tier-badge">' + esc(p.tier) + '</span>' +
-                '<span class="tag-pill tag-pill-accent">' + esc(p.year) + ' · ' + esc(lang === "zh" ? p.themeLabelZh : p.themeLabelEn) + '</span>' +
-              '</div>' +
-              '<h3 class="pub-title" style="font-size:15.5px;margin-bottom:6px;">' + esc(p.title) + '</h3>' +
-              '<p class="pub-authors">' + esc(p.authors) + '</p>' +
-              '<p class="pub-venue" style="margin-bottom:12px;">' + esc(p.venue) + '</p>' +
-              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-                '<button class="btn btn-secondary btn-sm" type="button" data-bib-id="' + esc(p.id) + '">' + (lang === "zh" ? "BibTeX 引用" : "BibTeX") + '</button>' +
-                '<a class="btn btn-primary btn-sm" href="publications.html?theme=' + esc(p.theme) + '">' + (lang === "zh" ? "同方向成果 →" : "Related →") + '</a>' +
-              '</div>' +
-            '</div>' +
-          '</article>';
-        }).join("");
-
-        var listMount = document.getElementById("compactPubsMount");
-        listMount.innerHTML = rest.map(function (p) {
-          return '<article class="pub-item">' +
-            '<div>' +
-              '<div class="pub-badges">' +
-                '<span class="tier-badge">' + esc(p.tier) + '</span>' +
-                '<span class="tag-pill">' + esc(lang === "zh" ? p.pubTypeZh : p.pubTypeEn) + '</span>' +
-                '<span class="tag-pill tag-pill-accent">' + esc(p.year) + ' · ' + esc(lang === "zh" ? p.themeLabelZh : p.themeLabelEn) + '</span>' +
-              '</div>' +
-              '<h3 class="pub-title">' + esc(p.title) + '</h3>' +
-              '<p class="pub-authors">' + esc(p.authors) + '</p>' +
-              '<p class="pub-venue">' + esc(p.venue) + '</p>' +
-            '</div>' +
-            '<div class="pub-actions">' +
-              '<button class="btn btn-secondary btn-sm" type="button" data-bib-id="' + esc(p.id) + '">' + (lang === "zh" ? "BibTeX 引用" : "BibTeX") + '</button>' +
-            '</div>' +
-          '</article>';
-        }).join("");
-
-        [featMount, listMount].forEach(function (container) {
-          container.querySelectorAll("[data-bib-id]").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              var pid = btn.getAttribute("data-bib-id");
-              var target = D.publications.find(function (item) { return item.id === pid; });
-              if (target) window.LabApp.openBibtexModal(target.bibtex);
-            });
-          });
-        });
-      }
-
-      function renderSystemsAndDatasets(lang) {
-        var D = window.LAB_DATA;
-        document.getElementById("systemsMount").innerHTML = D.systems.slice(0, 2).map(function (s) {
-          var statusCls = s.statusType === "public" ? "status-public" : (s.statusType === "campus" ? "status-campus" : "status-dev");
-          var feats = (lang === "zh" ? s.featuresZh : s.featuresEn).slice(0, 3);
-          return '<article class="system-card">' +
-            '<a class="system-preview" href="system-detail.html?id=' + esc(s.id) + '" style="display:block;">' +
-              window.LabApp.renderSystemMockupSVG(s.mockupVariant, lang) +
-              '<span class="system-preview-hint">' + (lang === "zh" ? "进入系统详情页 →" : "Open Detail Page →") + '</span>' +
-            '</a>' +
-            '<div class="system-body">' +
-              '<div class="system-head">' +
-                '<h3 class="system-title"><a href="system-detail.html?id=' + esc(s.id) + '">' + esc(lang === "zh" ? s.zhTitle : s.enTitle) + '</a></h3>' +
-                '<span class="status-badge ' + statusCls + '">' + esc(lang === "zh" ? s.statusZh : s.statusEn) + '</span>' +
-              '</div>' +
-              '<p class="system-desc">' + esc(lang === "zh" ? s.zhDesc : s.enDesc) + '</p>' +
-              '<ul class="system-features">' +
-                feats.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join("") +
-              '</ul>' +
-              '<div class="system-foot">' +
-                '<div class="tag-row">' + s.tags.slice(0, 3).map(function (t) { return '<span class="tag-pill tag-pill-accent">' + esc(t) + '</span>'; }).join("") + '</div>' +
-                '<a class="btn btn-primary btn-sm" href="system-detail.html?id=' + esc(s.id) + '">' + (lang === "zh" ? "查看详情 →" : "Details →") + '</a>' +
-              '</div>' +
-            '</div>' +
-          '</article>';
-        }).join("");
-
-        document.getElementById("datasetsMount").innerHTML = D.datasets.map(function (d) {
-          return '<article class="dataset-card">' +
-            '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;">' +
-              '<span class="tag-pill tag-pill-accent">' + esc(lang === "zh" ? d.typeZh : d.typeEn) + '</span>' +
-              '<span class="tag-pill">' + esc(d.size) + ' · ' + esc(d.license) + '</span>' +
-            '</div>' +
-            '<h4 style="margin:0;font-size:15.5px;color:var(--brand-primary);line-height:1.4;">' + esc(lang === "zh" ? d.zhTitle : d.enTitle) + '</h4>' +
-            '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.65;flex:1;">' + esc(lang === "zh" ? d.zhDesc : d.enDesc) + '</p>' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--border-light);font-size:12.5px;">' +
-              '<span style="color:var(--text-muted);">Ref: ' + esc(d.relatedPub) + '</span>' +
-              '<a href="systems.html#datasets" style="color:var(--brand-secondary);font-weight:600;">' + (lang === "zh" ? "查看算例说明 →" : "Inspect →") + '</a>' +
-            '</div>' +
-          '</article>';
-        }).join("");
-      }
-
-      function renderTeamAndHonors(lang) {
-        var D = window.LAB_DATA;
-        var pi = D.people.pi;
-        document.getElementById("piMount").innerHTML =
-          '<div class="pi-card">' +
-            '<div class="avatar-placeholder">' + (lang === "zh" ? "导师照片<br/>预留位" : "PI Photo<br/>Slot") + '</div>' +
-            '<div>' +
-              '<h3 style="margin:0 0 4px;font-size:21px;color:var(--brand-primary);">' + esc(lang === "zh" ? pi.nameZh : pi.nameEn) + '</h3>' +
-              '<div style="margin:0 0 10px;font-size:13.5px;font-weight:600;color:var(--brand-secondary);">' + esc(lang === "zh" ? pi.titleZh : pi.titleEn) + '</div>' +
-              '<p style="margin:0 0 14px;font-size:14px;color:var(--text-body);line-height:1.7;">' + esc(lang === "zh" ? pi.bioZh : pi.bioEn) + '</p>' +
-              '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-                '<a class="btn btn-primary btn-sm" href="people.html">' + (lang === "zh" ? "查看完整团队 (" + D.people.members.length + "+ 成员占位)" : "All Members (" + D.people.members.length + "+)") + '</a>' +
-                '<a class="btn btn-secondary btn-sm" href="join.html">' + (lang === "zh" ? "2027 招生说明" : "2027 Admissions") + '</a>' +
-              '</div>' +
-            '</div>' +
-          '</div>';
-
-        document.getElementById("placementMount").innerHTML = D.people.placements.map(function (pl) {
-          var content = Array.isArray(pl.items)
-            ? '<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text-muted);">' + pl.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join("") + '</ul>'
-            : '<p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.65;">' + esc(pl.items) + '</p>';
-          return '<div class="placement-card">' +
-            '<h4 style="margin:0 0 8px;color:var(--brand-primary);">' + esc(lang === "zh" ? pl.zhTitle : pl.enTitle) + '</h4>' +
-            content +
-          '</div>';
-        }).join("");
-
-        var acc = document.getElementById("honorsAccordion");
-        acc.innerHTML =
-          '<button class="accordion-trigger" type="button" id="honorsToggleBtn">' +
-            '<span>' + (lang === "zh" ? "科技奖励、知识产权与学生竞赛荣誉（" + D.honors.length + " 项占位 · 点击展开）" : "Awards, IP & Student Competitions (" + D.honors.length + " · Click to Expand)") + '</span>' +
-            '<span>' + (honorsOpen ? "▲" : "▼") + '</span>' +
-          '</button>' +
-          '<div class="accordion-panel ' + (honorsOpen ? "open" : "") + '" id="honorsPanel">' +
-            D.honors.map(function (h) {
-              return '<div class="honor-row">' +
-                '<span style="font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;">' + esc(h.year) + '</span>' +
-                '<span class="tag-pill tag-pill-accent" style="justify-content:center;">' + esc(lang === "zh" ? h.typeZh : h.typeEn) + '</span>' +
-                '<span style="color:var(--text-body);">' + esc(lang === "zh" ? h.titleZh : h.titleEn) + '</span>' +
-              '</div>';
-            }).join("") +
-          '</div>';
-
-        document.getElementById("honorsToggleBtn").addEventListener("click", function () {
-          honorsOpen = !honorsOpen;
-          renderTeamAndHonors(lang);
-        });
-      }
-
-      function renderImpact(lang) {
-        var zh = lang === "zh";
-        var partners = zh
-          ? ["[合作单位占位 1：高端装备制造集团]", "[合作单位占位 2：能源运维与电网企业]", "[合作单位占位 3：工业互联网与智能制造研究院]", "[合作高校/国际联合实验室占位 4]"]
-          : ["[Partner Slot 1: Heavy Equipment Group]", "[Partner Slot 2: Energy & Grid Operations]", "[Partner Slot 3: Industrial Internet Institute]", "[Partner Slot 4: Academic Co-Lab]"];
-
-        document.getElementById("impactMount").innerHTML =
-          '<div class="card-box">' +
-            '<h3 style="margin:0 0 10px;color:var(--brand-primary);font-size:18px;">' + (zh ? "面向真实产业痛点的数智化决策支持" : "Decision Support for Real Industrial Pain Points") + '</h3>' +
-            '<p style="color:var(--text-body);font-size:14px;line-height:1.75;margin:0 0 16px;">' +
-              (zh
-                ? "[占位：课题组长期围绕复杂工业装备智能运维、产品服务系统协同配置与产业链绿色韧性，开展联合科研、基准评测与决策软件原型定制合作。]"
-                : "[Placeholder: Our group collaborates with manufacturing and energy enterprises on smart PSS configuration, predictive maintenance, and ESG analytics.]") +
-            '</p>' +
-            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
-              '<a class="btn btn-primary btn-sm" href="join.html#collab">' + (zh ? "发起合作咨询 →" : "Inquire Collaboration →") + '</a>' +
-              '<a class="btn btn-secondary btn-sm" href="research.html#projects">' + (zh ? "查看在研项目 →" : "Funded Projects →") + '</a>' +
-            '</div>' +
-          '</div>' +
-          '<div class="card-box">' +
-            '<h3 style="margin:0 0 12px;color:var(--brand-primary);font-size:18px;">' + (zh ? "联合研发与合作单位占位" : "Industry & Academic Partner Slots") + '</h3>' +
-            '<div class="partner-logo-grid">' +
-              partners.map(function (p) { return '<div class="partner-slot">' + esc(p) + '</div>'; }).join("") +
-            '</div>' +
-          '</div>';
-      }
-
-      function renderAll(lang) {
-        renderHero(lang);
-        renderSectionHeaders(lang);
-        renderKPIs(lang);
-        renderThemes(lang);
-        renderNews(lang);
-        renderKnowledgeGraph(lang);
-        renderPublications(lang);
-        renderSystemsAndDatasets(lang);
-        renderTeamAndHonors(lang);
-        renderImpact(lang);
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        renderAll(window.LabApp.getLang());
-      });
-      document.addEventListener("lab:langchange", function (e) {
-        renderAll(e.detail.lang);
-      });
-    })();
-  </script>
+  
 </body>
 </html>
