@@ -338,22 +338,39 @@ button, input, select, textarea {
 }
 
 .hero-h1 {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: clamp(30px, 3.8vw, 48px);
+  font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--white);
-  max-width: 760px;
+  max-width: 780px;
+}
+
+.hero-subname {
+  margin: 0 0 4px;
+  font-size: clamp(17px, 1.8vw, 22px);
+  font-weight: 600;
+  color: #e8f1fb;
+  letter-spacing: 0.02em;
+}
+
+.hero-en-caps {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(200, 220, 242, 0.82);
 }
 
 .hero-lead {
-  margin: 0 0 12px;
-  font-size: clamp(17px, 1.75vw, 21px);
+  margin: 0 0 10px;
+  font-size: clamp(16px, 1.55vw, 19px);
   font-weight: 500;
-  color: #e8f1fb;
-  line-height: 1.5;
+  color: #ffffff;
+  line-height: 1.55;
   max-width: 680px;
 }
 

@@ -50,9 +50,9 @@
       '<svg class="brand-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
         '<rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="#003d79"/>' +
         '<rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>' +
-        '<text x="20" y="19.5" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" letter-spacing="0.8" font-family="system-ui,-apple-system,sans-serif">RS</text>' +
+        '<text x="20" y="19.5" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" letter-spacing="0.8" font-family="system-ui,-apple-system,sans-serif">RO</text>' +
         '<line x1="10" y1="22.5" x2="30" y2="22.5" stroke="#60a5fa" stroke-width="1.2"/>' +
-        '<text x="20" y="32" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-weight="700" letter-spacing="1.4" font-family="system-ui,-apple-system,sans-serif">ID</text>' +
+        '<text x="20" y="32" text-anchor="middle" fill="#dbeafe" font-size="9.5" font-weight="700" letter-spacing="1.4" font-family="system-ui,-apple-system,sans-serif">DI</text>' +
       '</svg>'
     );
   }
@@ -132,7 +132,7 @@
             '<div class="footer-grid">' +
               '<div>' +
                 '<h4 class="footer-heading">' + esc(m.labName) + '</h4>' +
-                '<p style="margin:0 0 6px;font-size:13.5px;color:#e2e8f0;font-weight:600;">' + esc(m.affiliation) + '</p>' +
+                '<p style="margin:0 0 6px;font-size:13.5px;color:#e2e8f0;font-weight:600;">' + esc(m.fullName) + ' · ' + esc(m.affiliation) + '</p>' +
                 '<p style="margin:0 0 8px;font-size:13px;color:#94a3b8;">' + esc(m.address) + '</p>' +
                 '<p style="margin:0;font-size:13px;">Email: <a href="mailto:' + esc(D.meta.email) + '" style="color:#93c5fd;">' + esc(D.meta.email) + '</a></p>' +
               '</div>' +
@@ -366,7 +366,7 @@
       e.preventDefault();
       var en = getLang() === "en";
       var topic = (form.querySelector("[name=topic]") || {}).value || "";
-      var subject = en ? "[RSID Inquiry] " + topic : "[RSID 课题组联系] " + topic;
+      var subject = en ? "[RODI Inquiry] " + topic : "[RODI 课题组联系] " + topic;
       window.location.href = "mailto:" + emailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(buildBody());
     });
 

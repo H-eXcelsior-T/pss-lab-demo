@@ -43,7 +43,7 @@
       id: "core",
       kind: "core",
       cluster: "all",
-      label: en ? "RSID Core" : "RSID 课题组",
+      label: en ? "RODI Core" : "RODI 课题组",
       sublabel: en ? "Beihang SEM" : "北航经管",
       title: D.meta[lang].labName,
       subtitle: D.meta[lang].affiliation,

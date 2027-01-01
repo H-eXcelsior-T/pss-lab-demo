@@ -10,26 +10,30 @@
 window.LAB_DATA = {
   meta: {
     zh: {
-      labName: "韧性系统与智能决策课题组",
-      shortName: "韧性系统与智能决策课题组",
-      acronym: "RSID",
+      labName: "北航 RODI 课题组",
+      fullName: "韧性运营与智能决策课题组",
+      enCaps: "RESILIENT OPERATIONS & DECISION INTELLIGENCE",
+      shortName: "RODI 课题组",
+      acronym: "RODI",
       affiliation: "北京航空航天大学经济管理学院",
       department: "管理科学与工程",
       heroLead: "帮助制造企业看清供应链风险、管好质量、用好 AI。",
       heroDesc: "围绕产业链供应链韧性与安全、数智化转型与智能产品服务系统（Smart PSS）、质量 4.0 与风险智能，开展管理科学机理建模与人机协同智能决策系统研究。",
       address: "北京市海淀区学院路 37 号 · 北京航空航天大学经济管理学院",
-      copyright: "© 2026 韧性系统与智能决策课题组（RSID）· 北京航空航天大学经济管理学院"
+      copyright: "© 2026 北航 RODI 课题组（韧性运营与智能决策课题组）· 北京航空航天大学经济管理学院"
     },
     en: {
-      labName: "Resilient Systems & Intelligent Decisions (RSID) Research Group",
-      shortName: "RSID Research Group",
-      acronym: "RSID",
+      labName: "Beihang RODI Research Group",
+      fullName: "Resilient Operations & Decision Intelligence",
+      enCaps: "RESILIENT OPERATIONS & DECISION INTELLIGENCE",
+      shortName: "RODI Research Group",
+      acronym: "RODI",
       affiliation: "School of Economics and Management, Beihang University",
       department: "Management Science & Engineering",
       heroLead: "We study how manufacturers build resilient supply chains and create value from digital services.",
       heroDesc: "Advancing analytical modeling and human-AI collaborative decision systems across supply chain resilience, digital servitization & Smart PSS, and Quality 4.0 risk intelligence.",
       address: "School of Economics and Management, Beihang University, 37 Xueyuan Road, Beijing 100191, China",
-      copyright: "© 2026 Resilient Systems & Intelligent Decisions (RSID) Research Group · Beihang University SEM"
+      copyright: "© 2026 Beihang RODI Research Group (Resilient Operations & Decision Intelligence) · Beihang University SEM"
     },
     email: "songwenyan@buaa.edu.cn",
     emailAlt: "wenyansong@foxmail.com",
