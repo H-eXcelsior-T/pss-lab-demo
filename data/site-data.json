@@ -6,25 +6,26 @@
       "enCaps": "RESILIENT OPERATIONS & DECISION INTELLIGENCE",
       "shortName": "RODI 课题组",
       "acronym": "RODI",
-      "affiliation": "北京航空航天大学经济管理学院",
+      "affiliation": "北京航空航天大学",
       "department": "管理科学与工程",
       "heroLead": "帮助制造企业看清供应链风险、管好质量、用好 AI。",
       "heroDesc": "围绕产业链供应链韧性与安全、数智化转型与智能产品服务系统（Smart PSS）、质量 4.0 与风险智能，开展管理科学机理建模与人机协同智能决策系统研究。",
-      "address": "北京市海淀区学院路 37 号 · 北京航空航天大学经济管理学院",
-      "copyright": "© 2026 北航 RODI 课题组（韧性运营与智能决策课题组）· 北京航空航天大学经济管理学院"
+      "address": "北京市海淀区学院路 37 号 · 北京航空航天大学",
+      "copyright": "© 2026 北航 RODI 课题组（韧性运营与智能决策课题组）· 北京航空航天大学"
     },
     "en": {
-      "labName": "Beihang RODI Research Group",
-      "fullName": "Resilient Operations & Decision Intelligence",
+      "labName": "Resilient Operations & Decision Intelligence",
+      "heroKickerEn": "RODI · BEIHANG UNIVERSITY",
+      "fullName": "Beihang RODI Research Group",
       "enCaps": "RESILIENT OPERATIONS & DECISION INTELLIGENCE",
       "shortName": "RODI Research Group",
       "acronym": "RODI",
-      "affiliation": "School of Economics and Management, Beihang University",
+      "affiliation": "Beihang University",
       "department": "Management Science & Engineering",
       "heroLead": "We study how manufacturers build resilient supply chains and create value from digital services.",
       "heroDesc": "Advancing analytical modeling and human-AI collaborative decision systems across supply chain resilience, digital servitization & Smart PSS, and Quality 4.0 risk intelligence.",
-      "address": "School of Economics and Management, Beihang University, 37 Xueyuan Road, Beijing 100191, China",
-      "copyright": "© 2026 Beihang RODI Research Group (Resilient Operations & Decision Intelligence) · Beihang University SEM"
+      "address": "Beihang University, 37 Xueyuan Road, Beijing 100191, China",
+      "copyright": "© 2026 RODI Research Group (Resilient Operations & Decision Intelligence) · Beihang University"
     },
     "email": "songwenyan@buaa.edu.cn",
     "emailAlt": "wenyansong@foxmail.com",
@@ -789,16 +790,16 @@
     "enName": "Prof. Wenyan Song",
     "zhTitle": "教授 · 博士生导师",
     "enTitle": "Professor & PhD Supervisor",
-    "zhShortBio": "北京航空航天大学经济管理学院教授、博士生导师，上海交通大学工业工程工学博士，德国慕尼黑工业大学（TUM）博士后。2020–2025 连续六年入选爱思唯尔“中国高被引学者”与斯坦福大学“全球前 2% 顶尖科学家”。",
-    "enShortBio": "Professor and PhD Supervisor at the School of Economics and Management, Beihang University (PhD in Industrial Engineering, Shanghai Jiao Tong University; Postdoc, Technical University of Munich). Named Elsevier China Highly Cited Researcher and Stanford World's Top 2% Scientist for six consecutive years (2020–2025).",
+    "zhShortBio": "北京航空航天大学教授、博士生导师，上海交通大学工业工程工学博士，德国慕尼黑工业大学（TUM）博士后。2020–2025 连续六年入选爱思唯尔“中国高被引学者”与斯坦福大学“全球前 2% 顶尖科学家”。",
+    "enShortBio": "Professor and PhD Supervisor at Beihang University (PhD in Industrial Engineering, Shanghai Jiao Tong University; Postdoc, Technical University of Munich). Named Elsevier China Highly Cited Researcher and Stanford World's Top 2% Scientist for six consecutive years (2020–2025).",
     "zhLongBio": "长期聚焦产业链供应链韧性与安全、数智化转型、智能产品服务系统（Smart PSS）、人机协同与智能决策、质量 4.0 与可靠性研究。迄今在 JAMS（FT50）、JIT、IJOPM、EJOR、RESS、IEEE Trans. Reliability、IJPR、CIRP Annals 等权威期刊发表学术论文 80 余篇，Google Scholar 引用 6,600 余次、H 指数 45；于 Springer 及机械工业出版社出版学术专著与教材 4 部，获授权国家发明专利 5 项。",
     "enLongBio": "His research centers on industrial supply chain resilience and security, digital transformation, Smart Product-Service Systems (Smart PSS), human-AI collaborative decision-making, and Quality 4.0 risk engineering. He has authored over 80 peer-reviewed articles in JAMS (FT50), JIT, IJOPM, EJOR, RESS, IEEE Trans. Reliability, IJPR, and CIRP Annals with 6,600+ Google Scholar citations (H-index 45), published a Springer monograph (2026) and three Chinese books/textbooks, and holds five authorized national invention patents.",
     "career": [
       {
         "period": "2022 – 至今",
         "enPeriod": "2022 – Present",
-        "zh": "北京航空航天大学 经济管理学院 教授、博士生导师",
-        "en": "Professor & PhD Supervisor, School of Economics and Management, Beihang University"
+        "zh": "北京航空航天大学 教授、博士生导师",
+        "en": "Professor & PhD Supervisor, Beihang University"
       },
       {
         "period": "2016 – 2017",
@@ -809,8 +810,8 @@
       {
         "period": "2014 – 2022",
         "enPeriod": "2014 – 2022",
-        "zh": "北京航空航天大学 经济管理学院 讲师、副教授、长聘副教授",
-        "en": "Lecturer, Associate Professor & Tenured Associate Professor, SEM, Beihang University"
+        "zh": "北京航空航天大学 讲师、副教授、长聘副教授",
+        "en": "Lecturer, Associate Professor & Tenured Associate Professor, Beihang University"
       },
       {
         "period": "2010 – 2014",

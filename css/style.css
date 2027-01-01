@@ -348,6 +348,29 @@ button, input, select, textarea {
   max-width: 780px;
 }
 
+.hero-kicker-en {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 241, 251, 0.92);
+  margin-bottom: 14px;
+}
+
+.hero-kicker-en::before {
+  display: none;
+}
+
+.hero-h1-en {
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 4.1vw, 54px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  max-width: 780px;
+}
+
 .hero-subname {
   margin: 0 0 4px;
   font-size: clamp(17px, 1.8vw, 22px);

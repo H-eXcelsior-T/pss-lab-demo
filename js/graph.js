@@ -44,7 +44,7 @@
       kind: "core",
       cluster: "all",
       label: en ? "RODI Core" : "RODI 课题组",
-      sublabel: en ? "Beihang SEM" : "北航经管",
+      sublabel: en ? "Beihang Univ." : "北航",
       title: D.meta[lang].labName,
       subtitle: D.meta[lang].affiliation,
       desc: D.meta[lang].heroDesc,
