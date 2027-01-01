@@ -158,6 +158,7 @@
                 '<ul class="footer-links">' +
                   '<li><a href="' + esc(en ? D.meta.links.buaaEn : D.meta.links.buaaZh) + '" target="_blank" rel="noopener">' + (en ? "Beihang Faculty Profile" : "北航官方教师主页") + '</a></li>' +
                   '<li><a href="' + esc(D.meta.links.scholar) + '" target="_blank" rel="noopener">Google Scholar</a></li>' +
+                  '<li><a href="' + esc(D.meta.links.orcid || "https://orcid.org/0000-0001-9889-6017") + '" target="_blank" rel="noopener">ORCID</a></li>' +
                   '<li><a href="' + esc(D.meta.links.researchgate) + '" target="_blank" rel="noopener">ResearchGate</a></li>' +
                 '</ul>' +
               '</div>' +

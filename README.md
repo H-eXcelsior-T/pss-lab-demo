@@ -6,42 +6,45 @@
 
 ---
 
-## 目录结构
+## 一、日常更新与跨届维护（零依赖工具箱）
 
-```text
-├── index.html          # 课题组主页（非对称编辑排版 + 动态知识图谱）
-├── research.html       # 核心研究方向、交互图谱、国家级项目与国际合作
-├── agents.html         # 工业决策智能体系统总览（支持任意扩展数量）
-├── agent.html          # 智能体详情页（?id=chainmind | fmea | mas-aps）
-├── publications.html   # 论文、专著与授权专利多维检索与 BibTeX 导出
-├── paper.html          # 单篇代表作与专著深度解读页（?id=<slug>）
-├── songwenyan.html     # 宋文燕教授个人学术主页
-├── collaboration.html  # 企业合作路径、专项咨询与高管课程
-├── join.html           # 博士后、博硕研究生、访问学者与本科科研助理招募
-├── news.html           # 实验室动态归档
-├── data/
-│   └── lab-content.js  # 全站唯一数据配置文件（核心维护入口）
-├── css/style.css       # 全局样式系统
-├── js/
-│   ├── main.js         # 导航、页脚、中英切换、弹窗与表单
-│   └── graph.js        # 交互式动效科研知识图谱引擎
-└── assets/images/      # 视觉素材目录
-```
+本仓库内置了基于 Python 3 标准库的长期维护工具（**无需 `pip install`，无需 API Key**），后续接手维护的同学克隆仓库后即可直接运行：
+
+- **Windows 一键启动**：双击 [tools/启动课题组网站维护工具.bat](tools/启动课题组网站维护工具.bat)
+- **命令行启动**：`python tools/update_site.py`
+- **完整交接文档**：详见 [MAINTAINER_HANDOVER.md](MAINTAINER_HANDOVER.md)
+
+支持功能：
+1. 按宋文燕教授 ORCID（`0000-0001-9889-6017`）自动调用 **OpenAlex API** 同步最新公开论文（安全去重、绝不覆盖历史中文解读）；
+2. 输入任意 **DOI** 调用 **CrossRef API** 一键生成规范论文条目与 BibTeX；
+3. 交互式录入国家发明专利、科研项目、新工业智能体系统与新闻动态；
+4. 自动将 `data/site-data.json` 编译为 `data/lab-content.js`、自动刷新全站防缓存版本号（`?v=<hash>`）并一键推送至 GitHub。
 
 ---
 
-## 日常内容更新维护指南（无需改动任何 HTML 代码）
+## 二、目录结构
 
-全站所有论文、专利、项目、智能体与新闻均集中存放在 **`data/lab-content.js`**。后续维护无需任何构建工具，可直接在本地编辑推送，或直接在 GitHub 网页端打开 `data/lab-content.js` 点击右上角铅笔图标（Edit）在线修改并 Commit：
-
-1. **新增一篇论文 / 专著**：
-   - 在 `data/lab-content.js` 的 `publications` 数组顶部复制粘贴一条对象，填写 `id`、`direction`（`"resilience"` / `"smart-pss"` / `"quality-risk"`）、`title`、`authors`、`journal`、`findingsZh/En`、`agentId`、`bibtex`。
-   - **自动联动**：提交后，成果检索库、单篇论文深度解读页（`paper.html?id=<新id>`）以及**首页与研究页的动态知识图谱节点及连线**全部自动生成，无需手动改图谱或新建 HTML 文件。
-2. **新增一项国家发明专利 / 科研项目**：
-   - 在 `patents` 或 `grants` 数组顶部追加一条记录并指定 `direction`，成果库、项目表与知识图谱自动同步更新。
-3. **新增一条课题组新闻**：
-   - 在 `news` 数组顶部追加一条记录，首页动态栏与新闻归档页自动置顶展示。
-4. **更新顶栏核心指标（如引用量、H 指数、论文总数）**：
-   - 修改 `kpis` 数组中的对应数字与日期标注即可全站同步。
-5. **避免浏览器缓存提示**：
-   - 如修改了 `css/style.css`、`js/main.js` 或 `data/lab-content.js` 希望老访客立即生效，可在各 HTML 中将 `?v=6.0` 批量递增为 `?v=6.1` 后提交推送。
+```text
+├── index.html                        # 课题组主页（非对称编辑排版 + 动态知识图谱）
+├── research.html                     # 核心研究方向、交互图谱、国家级项目与国际合作
+├── agents.html                       # 工业决策智能体系统总览（支持任意扩展数量）
+├── agent.html                        # 智能体详情页（?id=chainmind | fmea | mas-aps ...）
+├── publications.html                 # 论文、专著与授权专利多维检索与 BibTeX 导出
+├── paper.html                        # 单篇代表作与专著深度解读页（?id=<slug>）
+├── songwenyan.html                   # 宋文燕教授个人学术主页
+├── collaboration.html                # 企业合作路径、专项咨询与高管课程
+├── join.html                         # 博士后、博硕研究生、访问学者与本科科研助理招募
+├── news.html                         # 课题组动态归档
+├── data/
+│   ├── site-data.json                # 全站唯一规范 JSON 数据源（维护工具直接读写）
+│   └── lab-content.js                # 编译后的浏览器离线可用数据包（自动生成）
+├── tools/
+│   ├── update_site.py                # 零依赖论文同步、录入、编译与发布主脚本
+│   └── 启动课题组网站维护工具.bat       # Windows 双击启动入口
+├── css/style.css                     # 北航蓝单色系全局样式表
+├── js/
+│   ├── main.js                       # 导航、页脚、中英切换、弹窗与表单
+│   └── graph.js                      # 桌面/手机双布局动效知识图谱引擎
+├── assets/images/                    # 视觉素材目录（hero-bg.jpg, prof-song.jpg）
+└── MAINTAINER_HANDOVER.md            # 跨届交接与长期维护手册
+```
